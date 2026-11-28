@@ -1691,7 +1691,7 @@ async function loadOrbCenter(){
    db.from("swiper_shop_wallets").select("points").eq("user_id",user.id).maybeSingle()
   ]);
   if(inventoryResult.error)throw inventoryResult.error;if(equippedResult.error)throw equippedResult.error;if(packResult.error)throw packResult.error;if(walletResult.error)throw walletResult.error;
-  const walletPoints=Number(walletResult.data?.points)||0;$("orbWalletBalance").textContent=walletPoints.toLocaleString()+" coins";updateOrbPackCost();
+  orbWalletBalanceExact=parseOrbWalletPoints(walletResult.data?.points);$("orbWalletBalance").textContent=orbWalletBalanceExact.toLocaleString()+" coins";updateOrbPackCost();
   orbPackCache=packResult.data||[];
   const rows=inventoryResult.data||[],ids=[...new Set(rows.map(x=>x.orb_id))];
   let defs=[];
@@ -1708,9 +1708,11 @@ async function loadOrbCenter(){
   orbSetStatus("");
  }catch(error){orbSetStatus(error.message||"Could not load your orb inventory.",true)}
 }
+let orbWalletBalanceExact=0n;
+function parseOrbWalletPoints(value){try{const raw=String(value??"0").trim();return /^\\d+$/.test(raw)?BigInt(raw):0n}catch{return 0n}}
 const MAX_PACK_LUCK=922337203685477580n;
 const readPackLuck=value=>{try{const raw=String(value??"").trim();if(!/^[0-9]+$/.test(raw))return 1n;const n=BigInt(raw);return n>=1n?(n>MAX_PACK_LUCK?MAX_PACK_LUCK:n):1n}catch{return 1n}};
-function updateOrbPackCost(){const luck=readPackLuck($("orbLuck")?.value),cost=luck*10n;const balanceText=(document.getElementById("orbWalletBalance")?.textContent||"").replace(/[^0-9]/g,"");const balance=BigInt(balanceText||"0");if($("orbLuckValue"))$("orbLuckValue").textContent=luck+"×";if($("orbPackCost"))$("orbPackCost").textContent=cost.toLocaleString()+" coins";if($("orbBuyPack"))$("orbBuyPack").disabled=!user||isSwiperGuestSession()||balance<cost}
+function updateOrbPackCost(){const luck=readPackLuck($("orbLuck")?.value),cost=luck*10n;if($("orbLuckValue"))$("orbLuckValue").textContent=luck+"×";if($("orbPackCost"))$("orbPackCost").textContent=cost.toLocaleString()+" coins";if($("orbBuyPack"))$("orbBuyPack").disabled=!user||isSwiperGuestSession()||orbWalletBalanceExact<cost}
 let orbDropRateTimer=null,orbDropRateRequest=0;
 async function updateOrbDropRates(){
  const panel=$("orbDropRates");if(!panel)return;
@@ -1731,7 +1733,7 @@ async function updateOrbDropRates(){
  }catch(error){if(request===orbDropRateRequest)panel.textContent="Could not load exact drop chances: "+(error?.message||"Please retry.")}
 }
 function queueOrbDropRates(){clearTimeout(orbDropRateTimer);orbDropRateTimer=setTimeout(updateOrbDropRates,180)}
-function setOrbLuck(value){const field=$("orbLuck");const luck=readPackLuck(value);field.value=luck.toString();updateOrbPackCost();queueOrbDropRates()}$("orbLuck").addEventListener("input",()=>{const field=$("orbLuck");if(field.value==="")return;const parsed=readPackLuck(field.value);if(parsed.toString()!==field.value)field.value=parsed.toString();updateOrbPackCost();queueOrbDropRates()});$("orbLuckDown").addEventListener("click",()=>setOrbLuck(readPackLuck($("orbLuck").value)-1n));$("orbLuckUp").addEventListener("click",()=>setOrbLuck(readPackLuck($("orbLuck").value)+1n));$("orbLuckMax").addEventListener("click",()=>{const balanceText=($("orbWalletBalance")?.textContent||"").replace(/[^0-9]/g,"");const affordable=BigInt(balanceText||"0")/10n;setOrbLuck(affordable>MAX_PACK_LUCK?MAX_PACK_LUCK:affordable<1n?1n:affordable)});
+function setOrbLuck(value){const field=$("orbLuck");const luck=readPackLuck(value);field.value=luck.toString();updateOrbPackCost();queueOrbDropRates()}$("orbLuck").addEventListener("input",()=>{const field=$("orbLuck");if(field.value==="")return;const parsed=readPackLuck(field.value);if(parsed.toString()!==field.value)field.value=parsed.toString();updateOrbPackCost();queueOrbDropRates()});$("orbLuckDown").addEventListener("click",()=>setOrbLuck(readPackLuck($("orbLuck").value)-1n));$("orbLuckUp").addEventListener("click",()=>setOrbLuck(readPackLuck($("orbLuck").value)+1n));$("orbLuckMax").addEventListener("click",()=>{const affordable=orbWalletBalanceExact/10n;setOrbLuck(affordable>MAX_PACK_LUCK?MAX_PACK_LUCK:affordable<1n?1n:affordable)});
 $("orbBuyPack").addEventListener("click",async()=>{const button=$("orbBuyPack");button.disabled=true;button.textContent="Buying…";try{const luck=readPackLuck($("orbLuck").value);const {data,error}=await db.rpc("swiper_shop_buy_pack",{p_quantity:1,p_luck:luck.toString()});if(error)throw error;await loadOrbCenter();orbSetStatus("Bought one Orb Pack with "+luck+"× luck for "+Number(data.points_spent||0).toLocaleString()+" coins.");}catch(error){orbSetStatus(error.message||"Could not buy an Orb Pack.",true)}finally{button.textContent="Buy 1 pack";updateOrbPackCost()}});
 $("orbInventoryGrid").addEventListener("click",async e=>{
  const button=e.target.closest("[data-orb-equip]");if(!button)return;
