@@ -2682,11 +2682,19 @@ function showShopReveal(){
     return Array.from(bytes,b=>alphabet[b%alphabet.length]).join("");
   }
   let finished=false,attempt=0,activeScript=null,recoveryShown=false,practiceSelected=false,retryTimer=null;
+  // Use the explicit browser UMD bundle first. Do not load esm.sh here:
+  // this loader creates classic script tags and needs window.supabase, not ESM exports.
   const sources=[
+    "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js",
+    "https://unpkg.com/@supabase/supabase-js@2.119.2/dist/umd/supabase.js",
     "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2",
-    "https://unpkg.com/@supabase/supabase-js@2",
-    "https://esm.sh/@supabase/supabase-js@2"
+    "https://unpkg.com/@supabase/supabase-js@2"
   ];
+  const sourceFailures=[];
+  function noteSourceFailure(url,reason){
+    sourceFailures.push(url.replace(/^https?:\\/\\//,"")+" — "+String(reason||"failed").slice(0,100));
+    if(sourceFailures.length>8)sourceFailures.shift();
+  }
   function showStartupError(title,detail){
     if(finished||practiceSelected)return;
     const code=makeErrorCode();
@@ -2820,7 +2828,7 @@ function showShopReveal(){
     if(window.supabase&&boot())return;
     if(activeScript){activeScript.remove();activeScript=null}
     if(attempt>=sources.length){
-      showStartupError("Swiper could not load its required app library","Swiper tried three independent CDN sources, but none provided a working online service client.");
+      showStartupError("Swiper could not load its required app library","The Supabase browser library could not be loaded. Attempts: "+(sourceFailures.join(" | ")||"No CDN response was received.")+". The database itself is online; check whether this browser or network blocks these script hosts.");
       attempt=0;
       if(retryTimer)clearTimeout(retryTimer);
       retryTimer=setTimeout(()=>{retryTimer=null;if(!finished&&!practiceSelected&&!window.__swiperBooted)loadNextSource()},2000);
@@ -2832,16 +2840,20 @@ function showShopReveal(){
     let settled=false;
     const timer=setTimeout(()=>{
       if(settled||finished||window.__swiperBooted)return;
-      settled=true;script.remove();loadNextSource();
+      settled=true;noteSourceFailure(url,"script request timed out after 6.5 seconds");script.remove();activeScript=null;loadNextSource();
     },6500);
     script.onload=()=>{
       if(settled||finished)return;
       settled=true;clearTimeout(timer);
-      if(!boot())loadNextSource();
+      if(!window.supabase||typeof window.supabase.createClient!=="function"){
+        noteSourceFailure(url,"loaded without the expected browser client");
+        script.remove();activeScript=null;loadNextSource();return;
+      }
+      if(!boot()){noteSourceFailure(url,"client loaded, but Swiper initialization failed");loadNextSource()}
     };
     script.onerror=()=>{
       if(settled||finished)return;
-      settled=true;clearTimeout(timer);script.remove();loadNextSource();
+      settled=true;clearTimeout(timer);noteSourceFailure(url,"browser blocked or failed the script request");script.remove();activeScript=null;loadNextSource();
     };
     script.src=url;script.async=true;script.crossOrigin="anonymous";
     document.head.appendChild(script);
