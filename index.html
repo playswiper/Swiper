@@ -2692,7 +2692,7 @@ function showShopReveal(){
   ];
   const sourceFailures=[];
   function noteSourceFailure(url,reason){
-    sourceFailures.push(url.replace(/^https?:\\/\\//,"")+" — "+String(reason||"failed").slice(0,100));
+    sourceFailures.push(url.replace("https://","").replace("http://","")+" — "+String(reason||"failed").slice(0,100));
     if(sourceFailures.length>8)sourceFailures.shift();
   }
   function showStartupError(title,detail){
