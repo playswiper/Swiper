@@ -1700,7 +1700,7 @@ async function updateOrbDropRates(){
  if(!user||isSwiperGuestSession()){panel.textContent="Sign in to see exact drop chances.";return}
  const request=++orbDropRateRequest;panel.textContent="Calculating exact drop chances at "+luck+"× luck…";
  try{
-  const {data,error}=await db.rpc("swiper_orb_drop_rates",{p_luck:luck});
+  const {data,error}=await db.rpc("swiper_orb_drop_rates",{p_luck:luck.toString()});
   if(error)throw error;if(request!==orbDropRateRequest)return;
   const rows=Array.isArray(data)?data:[];
   const formatChance=value=>Number(value).toLocaleString(undefined,{maximumSignificantDigits:6});
