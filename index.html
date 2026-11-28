@@ -1709,7 +1709,7 @@ async function loadOrbCenter(){
  }catch(error){orbSetStatus(error.message||"Could not load your orb inventory.",true)}
 }
 let orbWalletBalanceExact=0n;
-function parseOrbWalletPoints(value){try{const raw=String(value??"0").trim();return /^\\d+$/.test(raw)?BigInt(raw):0n}catch{return 0n}}
+function parseOrbWalletPoints(value){try{const raw=String(value??"0").trim();return /^[0-9]+$/.test(raw)?BigInt(raw):0n}catch{return 0n}}
 const MAX_PACK_LUCK=922337203685477580n;
 const readPackLuck=value=>{try{const raw=String(value??"").trim();if(!/^[0-9]+$/.test(raw))return 1n;const n=BigInt(raw);return n>=1n?(n>MAX_PACK_LUCK?MAX_PACK_LUCK:n):1n}catch{return 1n}};
 function updateOrbPackCost(){const luck=readPackLuck($("orbLuck")?.value),cost=luck*10n;if($("orbLuckValue"))$("orbLuckValue").textContent=luck+"×";if($("orbPackCost"))$("orbPackCost").textContent=cost.toLocaleString()+" coins";if($("orbBuyPack"))$("orbBuyPack").disabled=!user||isSwiperGuestSession()||orbWalletBalanceExact<cost}
