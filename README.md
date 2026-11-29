@@ -1,50 +1,39 @@
 # Swiper
 
-Swiper is an independent arcade game about timing, focus, and making the right move. Switch lanes to avoid spikes, improve your runs, challenge the bot, play online when matches are available, and create or play community levels.
+Swiper is a browser-based arcade game about timing, focus, and making the right move. Switch lanes to avoid spikes, improve your runs, challenge the bot, play online when matches are available, and create or play community levels.
 
-<div align="center">
+## Play
 
-[![Play Swiper](https://img.shields.io/badge/PLAY-ONLINE-68AFFF?style=for-the-badge&logo=googlechrome&logoColor=07111E)](https://playswiper.com)
-[![Windows Desktop](https://img.shields.io/badge/DOWNLOAD-WINDOWS%20DESKTOP-F2C66D?style=for-the-badge&logo=windows&logoColor=17120A)](https://github.com/playswiper/Swiper/releases/latest/download/Swiper-Windows.zip)
+Open the game homepage: [Play Swiper](./)
 
-**[⬇ Download Swiper for Windows (.ZIP)](https://github.com/playswiper/Swiper/releases/latest/download/Swiper-Windows.zip)**
+## Game guide and information
 
-Extract the ZIP, open the extracted folder, and run `Swiper.exe`.
+- [How to Play](./how-to-play.html)
+- [About Swiper](./about.html)
+- [Community Guidelines](./community-guidelines.html)
+- [Contact and Support](./contact.html)
 
-</div>
+## Policies
 
-## Choose how to play
+- [Privacy Policy](./privacy.html)
+- [Terms of Use](./terms.html)
 
-- **Browser:** [Play Swiper online](https://playswiper.com).
-- **Windows desktop:** download the ZIP above, extract it, and run `Swiper.exe`.
-- **Offline practice:** the Windows app includes a self-contained local practice game when the network is unavailable. Its best score is saved on that computer; it does not submit fake online results.
-
-## Online features
+## Features
 
 - Practice and bot gameplay
 - Online quick-play matchmaking and multiplayer lobbies
 - Community level editor and browser
-- Player profiles, orbs, shop, and score features
-- Leaderboards and reporting tools
+- Player profiles and score features
+- Leaderboards
+- Reporting for players, community levels, and scores
+- Responsive browser interface for mobile and desktop
 
-Online features require an internet connection; some require an account. Matchmaking availability depends on other players being online.
+Some online features require an account and an internet connection. Availability of matchmaking depends on other players being online.
 
-## Windows desktop edition
+## Community and safety
 
-See [Download/README.md](Download/README.md) for installation, desktop controls, offline behavior, and build instructions. The Windows ZIP is published through the repository's desktop release workflow.
+Players are expected to follow the [Community Guidelines](./community-guidelines.html). The game includes reporting tools for player, level, and score reports. Reports are requests for review and do not automatically establish that a rule was broken.
 
-## Apple App Store release preparation
+## Project
 
-**$1,100 in project funding is needed before Swiper's planned Apple App Store release.** This estimated budget supports development, testing, compliance preparation, and release work. It is not an Apple fee and does not guarantee approval. Apple's developer-program enrollment and any applicable fees are separate.
-
-## Guides and policies
-
-- [How to Play](how-to-play.html)
-- [Gameplay Guide](gameplay-guide.html)
-- [About Swiper](about.html)
-- [Community Guidelines](community-guidelines.html)
-- [Contact and Support](contact.html)
-- [Privacy Policy](privacy.html)
-- [Terms of Use](terms.html)
-
-Swiper is an evolving independent project. Features and availability may change as it is maintained and improved.
+Swiper is an evolving independent game project. Features and availability may change as the game is maintained and improved.
