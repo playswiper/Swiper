@@ -2,8 +2,10 @@ name: Build Swiper Windows desktop release
 
 on:
   push:
-    tags:
-      - "desktop-v*"
+    branches: [main]
+    paths:
+      - "Download/**"
+      - ".github/workflows/desktop-release.yml"
   workflow_dispatch:
 
 permissions:
@@ -19,11 +21,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-          cache-dependency-path: Download/package-lock.json
       - name: Install dependencies
         working-directory: Download
-        run: npm install
+        run: npm install --no-audit --no-fund
       - name: Package Windows application
         working-directory: Download
         run: npm run build:win
