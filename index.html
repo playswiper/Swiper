@@ -4194,7 +4194,7 @@ body.swiper-orb-reveal-open{overflow:hidden!important;overscroll-behavior:none!i
 
 
 
-<style id="swiper-adsterra-style">.swiper-adsterra{box-sizing:border-box;width:min(100%,980px);margin:24px auto 16px;padding:12px;border:1px solid #263241;border-radius:15px;background:#090d13;color:#8793a3;text-align:center;clear:both}.swiper-adsterra-label{display:block;margin:0 0 9px;font:600 10px Fredoka,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#718096}.swiper-adsterra-native,.swiper-adsterra-display{display:flex;justify-content:center;align-items:center;min-height:50px;overflow:hidden}.swiper-adsterra-display iframe{max-width:100%;border:0}.swiper-adsterra-desktop{display:none}@media(min-width:760px){.swiper-adsterra-desktop{display:flex}.swiper-adsterra-mobile{display:none}}@media(max-width:759px){.swiper-adsterra{width:calc(100% - 24px);margin:18px auto 12px;padding:9px}}</style><script id="swiper-adsterra-shop-loader">(()=>{const p=document.getElementById('shopPanel');if(!p||window.__swiperShopAdObserver)return;let done=false;const mount=()=>{if(done||p.hidden||!p.getClientRects().length||getComputedStyle(p).display==='none')return;done=true;const r=document.createElement('section');r.className='swiper-adsterra';r.setAttribute('aria-label','Sponsored content');r.innerHTML='<span class="swiper-adsterra-label">Sponsored</span><div class="swiper-adsterra-native"></div><div class="swiper-adsterra-display"></div>';p.appendChild(r);const nativeHost=r.querySelector('.swiper-adsterra-native');const box=document.createElement('div');box.id='container-dd52ce95f9c489993402ccbad0d787d1';nativeHost.appendChild(box);const native=document.createElement('script');native.async=true;native.setAttribute('fetchpriority','high');native.setAttribute('data-cfasync','false');native.src='https://bauval.org/21/dd52ce95f9c489993402ccbad0d787d1';nativeHost.appendChild(native);const mobile=matchMedia('(max-width:759px)').matches;const key=mobile?'2313201feb92773bca3c23f1e7c1f220':'0be903322ed929f9dec1d91cb395094d',w=mobile?320:300,h=mobile?50:250;const host=r.querySelector('.swiper-adsterra-display');host.style.minHeight=h+'px';const config=document.createElement('script');config.text='window.atOptions={key:'+JSON.stringify(key)+',format:"iframe",height:'+h+',width:'+w+',params:{}};';host.appendChild(config);const banner=document.createElement('script');banner.setAttribute('data-cfasync','false');banner.src='https://bauval.org/22/'+key;host.appendChild(banner)};window.__swiperShopAdObserver=new MutationObserver(mount);window.__swiperShopAdObserver.observe(p,{attributes:true,attributeFilter:['class','style','hidden']});document.addEventListener('click',()=>setTimeout(mount,100),{passive:true});mount()})();</script>
+<!-- Shop advertising removed: Shop remains ad-free. -->
 
 
 <style id="swiper-gameplay-ad-style">
@@ -4213,17 +4213,84 @@ body.playing-fullscreen .layout.view-game>main>.arena{flex:1 1 auto!important;mi
 </style>
 <div id="swiperAdblockNotice" role="alert" aria-live="assertive">Swiper needs its ads enabled to play. Please disable your ad blocker for playswiper.com, then retry.<br><button type="button" id="swiperAdblockRetry" class="secondary">Check again</button></div>
 <script id="swiper-gameplay-ad-loader">
-(()=>{const top=document.getElementById('swiperGameplayAdStrip'),bottom=document.getElementById('swiperGameplayAdBottom'),home=document.getElementById('swiperHomepageAd'),notice=document.getElementById('swiperAdblockNotice');if(!top||!bottom||!home||!notice||window.__swiperGameplayAdWatch)return;
-const key='2313201feb92773bca3c23f1e7c1f220';let state='checking',adsMounted=false,checkTimer=null;
-const playIds=new Set(['menuPractice','menuBot','menuQuick','overlayStart','start']);
-const setNotice=(show)=>{notice.style.display=show?'block':'none';};
-const mountBanner=(slot)=>{if(!slot||slot.dataset.loaded)return;slot.dataset.loaded='1';const cfg=document.createElement('script');cfg.text='window.atOptions={key:'+JSON.stringify(key)+',format:"iframe",height:50,width:320,params:{}};';slot.appendChild(cfg);const s=document.createElement('script');s.async=false;s.setAttribute('data-cfasync','false');s.src='https://bauval.org/22/'+key;slot.appendChild(s);};
-const mountAds=()=>{if(adsMounted)return;adsMounted=true;mountBanner(document.getElementById('swiper-game-ad-slot'));mountBanner(document.getElementById('swiper-game-ad-bottom-slot'));mountBanner(document.getElementById('swiper-home-ad-slot'));};
-const refreshVisibility=()=>{const active=document.body.classList.contains('playing-fullscreen');top.hidden=!active;bottom.hidden=!active;home.hidden=active||!document.getElementById('mainMenu')?.getClientRects().length;};
-const check=()=>{state='checking';setNotice(false);if(checkTimer)clearTimeout(checkTimer);const probe=document.createElement('script');probe.async=true;probe.setAttribute('data-cfasync','false');probe.src='https://bauval.org/22/'+key;let settled=false;const finish=(ok)=>{if(settled)return;settled=true;clearTimeout(checkTimer);probe.remove();state=ok?'clear':'blocked';setNotice(!ok);if(ok)mountAds();};probe.onload=()=>finish(true);probe.onerror=()=>finish(false);document.head.appendChild(probe);checkTimer=setTimeout(()=>finish(false),7000);};
-document.addEventListener('click',e=>{const target=e.target instanceof Element?e.target.closest('button'):null;if(!target||!playIds.has(target.id))return;if(state!=='clear'){e.preventDefault();e.stopImmediatePropagation();setNotice(true);if(state==='checking')notice.firstChild.textContent='Checking ad availability… Please wait a moment. ';}},true);
-document.getElementById('swiperAdblockRetry')?.addEventListener('click',check);
-window.__swiperGameplayAdWatch=new MutationObserver(refreshVisibility);window.__swiperGameplayAdWatch.observe(document.body,{attributes:true,attributeFilter:['class']});refreshVisibility();check();
+(()=> {
+ const top=document.getElementById('swiperGameplayAdStrip');
+ const bottom=document.getElementById('swiperGameplayAdBottom');
+ const home=document.getElementById('swiperHomepageAd');
+ const notice=document.getElementById('swiperAdblockNotice');
+ if(!top||!bottom||!home||!notice||window.__swiperGameplayAdWatch)return;
+
+ const key='2313201feb92773bca3c23f1e7c1f220';
+ let state='checking',adsMounted=false,loadingPromise=null;
+ const playIds=new Set(['menuPractice','menuBot','menuQuick','overlayStart','start']);
+ const setNotice=show=>{notice.style.display=show?'block':'none';};
+
+ const loadBanner=async(slot)=>{
+  if(!slot||slot.dataset.loaded==='1')return true;
+  slot.dataset.loading='1';
+  for(let attempt=0;attempt<2;attempt++){
+   const cfg=document.createElement('script');
+   cfg.text='window.atOptions={key:'+JSON.stringify(key)+',format:"iframe",height:50,width:320,params:{}};';
+   slot.appendChild(cfg);
+   const loaded=await new Promise(resolve=>{
+    const script=document.createElement('script');
+    let settled=false;
+    const finish=ok=>{if(settled)return;settled=true;clearTimeout(timer);script.onload=script.onerror=null;resolve(ok);};
+    const timer=setTimeout(()=>finish(false),9000);
+    script.async=false;
+    script.setAttribute('data-cfasync','false');
+    script.onload=()=>finish(true);
+    script.onerror=()=>finish(false);
+    script.src='https://bauval.org/22/'+key;
+    slot.appendChild(script);
+   });
+   if(loaded){slot.dataset.loaded='1';delete slot.dataset.loading;return true;}
+   if(attempt===0)await new Promise(resolve=>setTimeout(resolve,1200));
+  }
+  delete slot.dataset.loading;
+  return false;
+ };
+
+ const mountAds=()=>{
+  if(loadingPromise)return loadingPromise;
+  loadingPromise=(async()=>{
+   const first=await loadBanner(document.getElementById('swiper-home-ad-slot'));
+   if(!first){state='blocked';setNotice(true);return false;}
+   state='clear';setNotice(false);
+   await loadBanner(document.getElementById('swiper-game-ad-slot'));
+   await loadBanner(document.getElementById('swiper-game-ad-bottom-slot'));
+   adsMounted=true;
+   return true;
+  })().finally(()=>{loadingPromise=null;});
+  return loadingPromise;
+ };
+
+ const refreshVisibility=()=>{
+  const active=document.body.classList.contains('playing-fullscreen');
+  top.hidden=!active;
+  bottom.hidden=!active;
+  const menu=document.getElementById('mainMenu');
+  home.hidden=active||!menu||!menu.getClientRects().length;
+ };
+
+ const check=async()=>{
+  state='checking';setNotice(false);
+  const ok=await mountAds();
+  if(!ok){state='blocked';setNotice(true);}
+ };
+ document.addEventListener('click',e=>{
+  const target=e.target instanceof Element?e.target.closest('button'):null;
+  if(!target||!playIds.has(target.id))return;
+  if(state!=='clear'||!adsMounted){
+   e.preventDefault();e.stopImmediatePropagation();setNotice(true);
+   if(state==='checking')notice.firstChild.textContent='Loading the ads needed to play… Please wait. ';
+  }
+ },true);
+ document.getElementById('swiperAdblockRetry')?.addEventListener('click',check);
+ window.__swiperGameplayAdWatch=new MutationObserver(refreshVisibility);
+ window.__swiperGameplayAdWatch.observe(document.body,{attributes:true,attributeFilter:['class']});
+ refreshVisibility();
+ check();
 })();
 </script>
 
