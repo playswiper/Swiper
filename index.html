@@ -2607,7 +2607,7 @@ async function swiperLoadShopExtended(){
  setShopStatus("Loading your item collection…");
  try{
   const [walletRes,crateRes,dailyRes,catalogRes,inventoryRes]=await Promise.all([
-   db.from("swiper_shop_wallets").select("points").eq("user_id",user.id).maybeSingle(),
+   db.from("swiper_shop_wallets").select("points,updated_at").eq("user_id",user.id).maybeSingle(),
    db.from("swiper_shop_crates").select("id,crate_type,luck_multiplier,created_at").eq("user_id",user.id).is("opened_at",null).order("created_at",{ascending:true}),
    db.from("swiper_daily_reward_state").select("last_claim_date,streak_days").eq("user_id",user.id).maybeSingle(),
    db.from("swiper_shop_catalog").select("item_id,name,category,description,icon,rarity,price,effect_value,sort_order").eq("active",true).eq("category","item").order("sort_order"),
@@ -2618,6 +2618,8 @@ async function swiperLoadShopExtended(){
   if(!/^[0-9]+$/.test(walletRaw))throw new Error("Your live account wallet returned an invalid coin balance.");
   const walletPoints=BigInt(walletRaw);
   document.getElementById("shopPointsBalance").textContent=walletPoints.toLocaleString()+" coins";
+  const walletMeta="Live Supabase wallet · Account "+String(user.id).slice(-8)+(walletRes.data?.updated_at?" · Updated "+new Date(walletRes.data.updated_at).toLocaleString():"");
+  document.getElementById("shopPointsBalance").title=walletMeta;
   orbWalletBalanceExact=walletPoints;
   if(document.getElementById("orbWalletBalance"))document.getElementById("orbWalletBalance").textContent=walletPoints.toLocaleString()+" coins";
   if(document.getElementById("shopDollarWallet"))document.getElementById("shopDollarWallet").textContent="Wallet: "+walletPoints.toLocaleString()+" coins";
