@@ -1247,6 +1247,8 @@ body.swiper-offline-mode #swiperReaderModeNotice{
 <details><summary>Where can I get help?</summary><p>Visit the <a class="guide-link" href="contact.html">Contact page</a> for account, gameplay, or privacy questions.</p></details>
 </div>
 </div>
+<section id="swiperHomepageAdFifth" class="swiper-home-ad" aria-label="Additional third-party sponsored advertisement"><span class="swiper-game-ad-label">ADVERTISEMENT - THIRD-PARTY CONTENT</span><button class="swiper-ad-info" type="button" aria-label="Ad safety information" aria-expanded="false">i</button><span class="swiper-ad-warning" hidden>External advertisers are not verified by Swiper - be cautious with downloads, offers, payment requests, and personal information</span><div id="swiper-home-fifth-ad-slot"></div></section>
+<section id="swiperHomepageAdSixth" class="swiper-home-ad" aria-label="Additional third-party sponsored advertisement"><span class="swiper-game-ad-label">ADVERTISEMENT - THIRD-PARTY CONTENT</span><button class="swiper-ad-info" type="button" aria-label="Ad safety information" aria-expanded="false">i</button><span class="swiper-ad-warning" hidden>External advertisers are not verified by Swiper - be cautious with downloads, offers, payment requests, and personal information</span><div id="swiper-home-sixth-ad-slot"></div></section>
 </section>
 <section class="menu-screen hidden quick-play-screen" id="matchScreen"><button class="secondary nav-back" id="matchCancel">← Main menu</button><div class="menu-tag">Online matchmaking</div><div class="menu-logo" style="font-size:clamp(30px,6vw,52px)">QUICK PLAY</div><p class="small">Choose a match size to start searching.</p><div class="quick-size-grid"><button class="primary quick-size" data-quick-size="1">1v1</button><button class="primary quick-size" data-quick-size="2">2v2</button><button class="primary quick-size" data-quick-size="3">3v3</button><button class="primary quick-size" data-quick-size="4">4v4</button><button class="primary quick-size" data-quick-size="5">5v5</button></div><div class="match-spinner hidden" id="matchSpinner" aria-hidden="true"></div><h2 class="hidden" id="matchSearchingTitle" style="font-size:24px;margin:16px 0 6px">Looking for a match…</h2><div class="match-time hidden" id="matchElapsed">Time elapsed: 00:00</div><p class="small" id="matchStatus">Choose a size to search for players.</p><div class="match-mic-tools"><button type="button" class="secondary" id="matchMicButton">🎙 Enable microphone</button><span class="small" id="matchMicStatus" role="status">Microphone stays muted until you unmute it in the match.</span></div><button class="secondary" id="matchCancelBottom">Cancel search</button></section><section class="menu-screen hidden" id="onlineLobbyScreen"><button class="secondary nav-back" id="onlineLobbyBack">← Main menu</button><div class="menu-tag">Multiplayer</div><div class="menu-logo" style="font-size:clamp(30px,6vw,52px)">ONLINE PLAY</div><p>Create a lobby for friends or join an open lobby.</p><div class="field"><label for="lobbyMode">Game mode</label><select id="lobbyMode"><option value="1v1">1v1</option><option value="teams">Teams (2v2+)</option></select></div><div class="field"><label for="lobbyTeamSize">Lobby size</label><select id="lobbyTeamSize"><option value="1">1v1 Solo</option><option value="2">2v2</option><option value="3">3v3</option><option value="4">4v4</option><option value="5">5v5</option></select></div><button class="primary" id="createLobby">Create lobby</button><div class="sectionhead"><h2>Open lobbies</h2><button class="secondary" id="refreshLobbies">Refresh</button></div><div id="lobbyList" class="lobby-list">Loading open lobbies…</div><p class="small" id="lobbyStatus" role="status"></p></section>
 <div class="layout menu-hidden"><main class="panel">
@@ -4225,8 +4227,8 @@ body.playing-fullscreen .layout.view-game>main>.arena{flex:1 1 auto!important;mi
 <script id="swiper-gameplay-ad-loader">
 (()=> {
  document.addEventListener('click',event=>{const button=event.target.closest('.swiper-ad-info');if(!button)return;const warning=button.parentElement.querySelector('.swiper-ad-warning');if(!warning)return;const open=warning.hidden;warning.hidden=!open;button.setAttribute('aria-expanded',String(open));});
- const top=document.getElementById('swiperGameplayAdStrip'),bottom=document.getElementById('swiperGameplayAdBottom'),home=document.getElementById('swiperHomepageAd'),extra=document.getElementById('swiperHomepageAdExtra'),third=document.getElementById('swiperHomepageAdThird'),fourth=document.getElementById('swiperHomepageAdFourth'),notice=document.getElementById('swiperAdblockNotice');
- if(!top||!bottom||!home||!extra||!third||!fourth||!notice||window.__swiperGameplayAdWatch)return;
+ const top=document.getElementById('swiperGameplayAdStrip'),bottom=document.getElementById('swiperGameplayAdBottom'),home=document.getElementById('swiperHomepageAd'),extra=document.getElementById('swiperHomepageAdExtra'),third=document.getElementById('swiperHomepageAdThird'),fourth=document.getElementById('swiperHomepageAdFourth'),fifth=document.getElementById('swiperHomepageAdFifth'),sixth=document.getElementById('swiperHomepageAdSixth'),notice=document.getElementById('swiperAdblockNotice');
+ if(!top||!bottom||!home||!extra||!third||!fourth||!fifth||!sixth||!notice||window.__swiperGameplayAdWatch)return;
  const key='2313201feb92773bca3c23f1e7c1f220';let state='checking',adsMounted=false,loadingPromise=null;
  const playIds=new Set(['menuPractice','menuBot','menuQuick','overlayStart','start']);
  const setNotice=show=>{notice.style.display=show?'block':'none';};
@@ -4254,6 +4256,8 @@ body.playing-fullscreen .layout.view-game>main>.arena{flex:1 1 auto!important;mi
    await loadBanner(document.getElementById('swiper-home-extra-ad-slot'));
    await loadBanner(document.getElementById('swiper-home-third-ad-slot'));
    await loadBanner(document.getElementById('swiper-home-fourth-ad-slot'));
+   await loadBanner(document.getElementById('swiper-home-fifth-ad-slot'));
+   await loadBanner(document.getElementById('swiper-home-sixth-ad-slot'));
    await loadBanner(document.getElementById('swiper-game-ad-slot'));
    await loadBanner(document.getElementById('swiper-game-ad-bottom-slot'));
    adsMounted=true;return true;
@@ -4264,7 +4268,7 @@ body.playing-fullscreen .layout.view-game>main>.arena{flex:1 1 auto!important;mi
   const active=document.body.classList.contains('playing-fullscreen');
   top.hidden=!active;bottom.hidden=!active;
   const menu=document.getElementById('mainMenu'),visible=!!menu&&menu.getClientRects().length>0;
-  home.hidden=active||!visible;extra.hidden=active||!visible;third.hidden=active||!visible;fourth.hidden=active||!visible;
+  home.hidden=active||!visible;extra.hidden=active||!visible;third.hidden=active||!visible;fourth.hidden=active||!visible;fifth.hidden=active||!visible;sixth.hidden=active||!visible;
  };
  const check=async()=>{state='checking';setNotice(false);const ok=await mountAds();if(!ok){state='blocked';setNotice(true)}};
  document.addEventListener('click',e=>{
