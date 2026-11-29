@@ -35,7 +35,7 @@ See [Download/README.md](Download/README.md) for installation, desktop controls,
 
 ## Apple App Store release preparation
 
-Swiper's current project funding target is **$1,100 before the planned Apple App Store release**. This is an estimated project budget for development, testing, compliance preparation, and release work. It is not an Apple fee and does not guarantee approval. Apple's developer-program enrollment and any applicable fees are separate.
+**$1,100 in project funding is needed before Swiper's planned Apple App Store release.** This estimated budget supports development, testing, compliance preparation, and release work. It is not an Apple fee and does not guarantee approval. Apple's developer-program enrollment and any applicable fees are separate.
 
 ## Guides and policies
 
