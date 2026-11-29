@@ -6,6 +6,7 @@ function parseKeyMap(name: string): Record<string,string> {
 const publishableMap=parseKeyMap("SUPABASE_PUBLISHABLE_KEYS");
 const secretMap=parseKeyMap("SUPABASE_SECRET_KEYS");
 const SERVICE_KEY=secretMap["default"]??Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")??Deno.env.get("SUPABASE_SECRET_KEY")??"";
+const SERVICE_AUTH=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")??Deno.env.get("SUPABASE_SECRET_KEY")??SERVICE_KEY;
 const PUBLIC_KEYS=[
   publishableMap["default"],...Object.values(publishableMap),
   Deno.env.get("SUPABASE_ANON_KEY"),Deno.env.get("SUPABASE_PUBLISHABLE_KEY"),
@@ -30,7 +31,7 @@ async function hmac(value:string){
 }
 async function serviceRpc(name:string,args:Record<string,unknown>){
  const r=await fetch(`${SUPABASE_URL}/rest/v1/rpc/${name}`,{
-  method:"POST",headers:{"apikey":SERVICE_KEY,"Content-Type":"application/json","Accept":"application/json"},
+  method:"POST",headers:{"apikey":SERVICE_KEY,"Authorization":"Bearer "+SERVICE_AUTH,"Content-Type":"application/json","Accept":"application/json"},
   body:JSON.stringify(args),
  });
  const raw=await r.text();let data:unknown=null;try{data=raw?JSON.parse(raw):null}catch{}
