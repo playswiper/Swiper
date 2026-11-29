@@ -40,10 +40,12 @@ jobs:
           name: Swiper-Windows
           path: Download/dist/Swiper-Windows.zip
           if-no-files-found: error
-      - name: Publish tagged desktop release
-        if: startsWith(github.ref, 'refs/tags/')
+      - name: Publish latest desktop ZIP
         uses: softprops/action-gh-release@v2
         with:
-          name: Swiper Desktop ${{ github.ref_name }}
+          tag_name: desktop-build-${{ github.run_number }}
+          name: Swiper Desktop · Build ${{ github.run_number }}
+          target_commitish: main
+          make_latest: true
           generate_release_notes: true
           files: Download/dist/Swiper-Windows.zip
