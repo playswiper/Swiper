@@ -1248,11 +1248,11 @@ body.swiper-offline-mode #swiperReaderModeNotice{
 <div class="gamehead"><div><div class="eyebrow">SWIPER</div><h2 id="modeTitle">Practice run</h2></div><div class="scores"><div class="scorebox"><strong id="score">0</strong><span>Score</span></div><div class="scorebox"><strong id="best">0</strong><span>Best</span></div><button class="secondary options-trigger" id="optionsButton" aria-label="Game options" aria-expanded="false">•••</button></div></div>
 <div class="options-menu hidden" id="optionsMenu"><button class="secondary" id="optionPause">Pause</button><button class="secondary" id="optionRestart">Restart</button><div class="field hidden" id="difficultyWrap"><label for="difficulty">Bot difficulty</label><select id="difficulty"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option><option value="expert">Expert</option><option value="impossible">Impossible</option></select></div><button class="secondary" id="optionModes">Change mode</button><button class="secondary" id="optionExit">Main menu</button></div>
 <div id="tournamentHud" class="tournament-hud hidden" aria-live="polite"></div>
-<div id="teamHud" class="team-hud hidden"><button type="button" id="toggleTeamBoard" class="secondary team-board-toggle" aria-expanded="true">Hide leaderboard</button><div id="teamBoard" class="team-board" aria-live="polite"></div></div><div class="arena" id="arena" aria-label="Swiper up or down to change lanes">
+<div id="teamHud" class="team-hud hidden"><button type="button" id="toggleTeamBoard" class="secondary team-board-toggle" aria-expanded="true">Hide leaderboard</button><div id="teamBoard" class="team-board" aria-live="polite"></div></div><div id="swiperGameplayAdStrip" aria-label="Sponsored ad" hidden><span class="swiper-game-ad-label">AD</span><div id="swiper-game-ad-slot"></div></div>
+<div class="arena" id="arena" aria-label="Swiper up or down to change lanes">
 <video class="arena-video hidden" id="arenaVideo" loop playsinline aria-label="Arena background video"></video><div class="midline"></div><div id="betaGameplayHud" class="beta-gameplay-hud hidden" aria-live="off"><div><small>FPS</small><b id="betaFps">0</b></div></div><div id="betaSwipeEffect" class="beta-swipe-effect hidden" aria-hidden="true"><span id="betaSwipeArrow">↑</span><b id="betaSwipeReadout">0 px</b></div><div class="runner ghost-runner hidden" id="bestGhost" aria-hidden="true"></div><div class="runner" id="player"></div><div class="runner bot hidden" id="bot"></div><div class="lane-control-buttons" id="laneControlButtons" aria-label="Movement controls"><button type="button" class="lane-control" id="moveLaneUp" aria-label="Move to top lane">↑</button><button type="button" class="lane-control" id="moveLaneDown" aria-label="Move to bottom lane">↓</button></div>
 <div class="overlay" id="overlay"><div class="overlay-inner"><div class="eyebrow">Ready?</div><h3 id="overlayTitle">Stay on the move.</h3><p id="overlayText">Swipe up or down to dodge spikes.</p><button class="primary" id="overlayStart">Start game</button><button class="secondary" id="swiperReconnectUnlock" type="button" hidden>Reconnect &amp; Unlock Everything</button></div></div>
 </div>
-<div id="swiperGameplayAdStrip" aria-label="Sponsored ad" hidden><span class="swiper-game-ad-label">AD</span><div id="swiper-game-ad-slot"></div></div>
 <div class="controls game-controls"><button class="primary" id="start">Start game</button></div>
 <button id="swiperPracticeOnlyRetryDatabase" type="button" hidden>↻ Retry database connection</button>
 <p class="small" id="runNote">Practice best score saves on this device. Sign in to submit scores online.</p>
@@ -4195,8 +4195,8 @@ body.swiper-orb-reveal-open{overflow:hidden!important;overscroll-behavior:none!i
 
 
 <style id="swiper-gameplay-ad-style">
-/* A reserved 50px footer keeps the ad outside the live playfield. */
-#swiperGameplayAdStrip{display:none;box-sizing:border-box;flex:0 0 50px;width:100%;height:50px;min-height:50px;align-items:center;justify-content:center;gap:7px;padding:0 8px;overflow:hidden;background:#080d15;border-top:1px solid #263241;z-index:5}
+/* A reserved 50px top strip keeps the ad outside the live playfield. */
+#swiperGameplayAdStrip{display:none;box-sizing:border-box;flex:0 0 50px;width:100%;height:50px;min-height:50px;align-items:center;justify-content:center;gap:7px;padding:0 8px;overflow:hidden;background:#080d15;border-bottom:1px solid #263241;z-index:5}
 #swiperGameplayAdStrip[hidden]{display:none!important}
 #swiperGameplayAdStrip #swiper-game-ad-slot{width:320px;height:50px;max-width:calc(100vw - 42px);overflow:hidden;display:flex;align-items:center;justify-content:center}
 #swiperGameplayAdStrip iframe{max-width:100%;border:0}
