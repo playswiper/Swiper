@@ -4187,6 +4187,36 @@ body.swiper-orb-reveal-open{overflow:hidden!important;overscroll-behavior:none!i
  window.addEventListener('online',()=>setTimeout(checkOnline,1200));
 })();
 </script>
+
+<style id="swiper-adsterra-style">
+.swiper-adsterra{box-sizing:border-box;width:min(100%,1000px);margin:28px auto 18px;padding:14px;border:1px solid #263241;border-radius:16px;background:#090d13;color:#8793a3;text-align:center;clear:both;contain:layout style}
+.swiper-adsterra-label{display:block;margin:0 0 9px;font:600 10px/1.2 Fredoka,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#718096}
+.swiper-adsterra-native{min-height:80px;display:flex;justify-content:center;align-items:center;overflow:hidden}
+.swiper-adsterra-display{display:flex;justify-content:center;align-items:center;min-height:50px;overflow:hidden}
+.swiper-adsterra-display iframe{max-width:100%;border:0}
+.swiper-adsterra-desktop{display:none}
+@media(min-width:760px){.swiper-adsterra{max-width:980px}.swiper-adsterra-desktop{display:flex}.swiper-adsterra-mobile{display:none}}
+@media(max-width:759px){.swiper-adsterra{width:calc(100% - 24px);margin:20px auto 14px;padding:10px}.swiper-adsterra-native{min-height:60px}}
+@media(prefers-reduced-motion:reduce){.swiper-adsterra *{animation:none!important;transition:none!important}}
+</style>
+<script id="swiper-adsterra-shop-loader">
+(()=> {
+ const panel=document.getElementById('shopPanel'); if(!panel||window.__swiperShopAdObserver) return;
+ let loaded=false;
+ const visible=()=>{const s=getComputedStyle(panel);return s.display!=='none'&&s.visibility!=='hidden'&&!panel.hidden&&panel.getClientRects().length>0};
+ const mount=()=>{
+  if(loaded||!visible())return; loaded=true;
+  const root=document.createElement('section');root.className='swiper-adsterra';root.setAttribute('aria-label','Sponsored content');
+  root.innerHTML='<span class="swiper-adsterra-label">Sponsored</span><div class="swiper-adsterra-display swiper-adsterra-desktop"></div><div class="swiper-adsterra-display swiper-adsterra-mobile"></div>';
+  panel.appendChild(root);
+  const unit=(host,key,w,h)=>{const c=document.createElement('script');c.text='window.atOptions={key:'+JSON.stringify(key)+',format:"iframe",height:'+h+',width:'+w+',params:{}};';host.appendChild(c);const s=document.createElement('script');s.async=true;s.setAttribute('data-cfasync','false');s.src='https://bauval.org/22/'+key;host.appendChild(s)};
+  unit(root.querySelector('.swiper-adsterra-desktop'),'0be903322ed929f9dec1d91cb395094d',300,250);
+  unit(root.querySelector('.swiper-adsterra-mobile'),'2313201feb92773bca3c23f1e7c1f220',320,50);
+ };
+ window.__swiperShopAdObserver=new MutationObserver(mount);window.__swiperShopAdObserver.observe(panel,{attributes:true,attributeFilter:['class','style','hidden']});
+ document.addEventListener('click',()=>setTimeout(mount,80),{passive:true});
+})();
+</script>
 </body></html>
 
 <style id="swiper-radio-mini-final-layout">
