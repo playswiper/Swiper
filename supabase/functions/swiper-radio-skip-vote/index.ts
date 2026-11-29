@@ -2,13 +2,14 @@ const SUPABASE_URL=Deno.env.get("SUPABASE_URL")??"";
 function keyMap(name:string):Record<string,string>{try{const v=JSON.parse(Deno.env.get(name)??"{}");return v&&typeof v==="object"?v:{}}catch{return {}}}
 const secretMap=keyMap("SUPABASE_SECRET_KEYS"),publishableMap=keyMap("SUPABASE_PUBLISHABLE_KEYS");
 const SERVICE_KEY=secretMap.default??Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")??Deno.env.get("SUPABASE_SECRET_KEY")??"";
+const SERVICE_AUTH=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")??Deno.env.get("SUPABASE_SECRET_KEY")??SERVICE_KEY;
 const PUBLIC_KEYS=[publishableMap.default,...Object.values(publishableMap),Deno.env.get("SUPABASE_ANON_KEY"),Deno.env.get("SUPABASE_PUBLISHABLE_KEY"),"sb_publishable_z70GOIzu3F_xdxdJiVa48A_SqvrA6-b"].filter((v):v is string=>typeof v==="string"&&v.length>0);
 const origins=new Set(["https://www.playswiper.com","https://playswiper.com","http://localhost:3000","http://127.0.0.1:5500"]);
 const cors=(o:string|null)=>({"Access-Control-Allow-Origin":o&&origins.has(o)?o:"https://www.playswiper.com","Access-Control-Allow-Headers":"authorization, x-client-info, apikey, content-type","Access-Control-Allow-Methods":"POST, OPTIONS","Access-Control-Max-Age":"86400","Vary":"Origin"});
 function reply(o:string|null,s:number,b:Record<string,unknown>){return new Response(JSON.stringify(b),{status:s,headers:{...cors(o),"Content-Type":"application/json","Cache-Control":"no-store"}})}
 async function hmac(v:string){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(SERVICE_KEY),{name:"HMAC",hash:"SHA-256"},false,["sign"]);const x=await crypto.subtle.sign("HMAC",k,new TextEncoder().encode(v));return [...new Uint8Array(x)].map(b=>b.toString(16).padStart(2,"0")).join("")}
 function uuidFromHex(h:string){const x=h.slice(0,32).split("");x[12]="4";x[16]=((parseInt(x[16],16)&3)|8).toString(16);const s=x.join("");return s.slice(0,8)+"-"+s.slice(8,12)+"-"+s.slice(12,16)+"-"+s.slice(16,20)+"-"+s.slice(20)}
-async function rest(path:string,init:RequestInit={}){const r=await fetch(SUPABASE_URL+"/rest/v1/"+path,{...init,headers:{"apikey":SERVICE_KEY,"Content-Type":"application/json","Accept":"application/json",...(init.headers??{})}});const raw=await r.text();let data:unknown=null;try{data=raw?JSON.parse(raw):null}catch{}return {ok:r.ok,status:r.status,data}}
+async function rest(path:string,init:RequestInit={}){const r=await fetch(SUPABASE_URL+"/rest/v1/"+path,{...init,headers:{"apikey":SERVICE_KEY,"Authorization":"Bearer "+SERVICE_AUTH,"Content-Type":"application/json","Accept":"application/json",...(init.headers??{})}});const raw=await r.text();let data:unknown=null;try{data=raw?JSON.parse(raw):null}catch{}return {ok:r.ok,status:r.status,data}}
 async function rpc(name:string,args:Record<string,unknown>){const r=await rest("rpc/"+name,{method:"POST",body:JSON.stringify(args)});if(!r.ok)throw new Error("Radio backend request failed.");return r.data}
 Deno.serve(async(req:Request)=>{
  const origin=req.headers.get("origin");
