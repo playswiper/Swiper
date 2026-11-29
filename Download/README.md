@@ -41,4 +41,4 @@ The desktop app is an early Windows build. It is not an Apple App Store build.
 
 ## Apple App Store release preparation
 
-The current project funding target is **$1,100 before the planned Apple App Store release**. This is Swiper's estimated project budget for release preparation, testing, compliance work, and supporting development—not a fee charged by Apple, and not a guarantee of App Store approval. Apple's developer-program enrollment and any applicable fees are separate and must be checked with Apple at release time.
+**$1,100 in project funding is needed before Swiper's planned Apple App Store release.** This estimated budget covers release preparation, testing, compliance work, and supporting development. It is not a fee charged by Apple and does not guarantee App Store approval. Apple's developer-program enrollment and any applicable fees are separate and must be checked with Apple at release time.
