@@ -1,0 +1,41 @@
+{
+  "name": "swiper-desktop",
+  "version": "1.0.0",
+  "description": "Swiper desktop app with online play and local offline practice",
+  "main": "main.cjs",
+  "author": "playswiper",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win dir --x64"
+  },
+  "devDependencies": {
+    "electron": "^36.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.playswiper.desktop",
+    "productName": "Swiper",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "offline.html",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "dir",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Swiper-Setup-${version}.${ext}"
+    },
+    "electronVersion": "36.0.0"
+  }
+}
