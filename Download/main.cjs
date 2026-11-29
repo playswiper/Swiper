@@ -10,6 +10,16 @@ function isSafeExternal(url) {
   catch { return false; }
 }
 
+function isTrustedAppUrl(url) {
+  try {
+    const host = new URL(url).hostname.toLowerCase();
+    return host === "playswiper.com" ||
+      host.endsWith(".playswiper.com") ||
+      host === "upghyzhawctughyojwpo.supabase.co" ||
+      ["accounts.google.com", "appleid.apple.com", "github.com", "www.facebook.com"].includes(host);
+  } catch { return false; }
+}
+
 async function loadOffline(reason = "connection-unavailable") {
   if (!mainWindow || mainWindow.isDestroyed() || loadingOffline) return;
   loadingOffline = true;
@@ -53,7 +63,7 @@ function createWindow() {
   mainWindow.once("ready-to-show", () => mainWindow.show());
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
     try {
-      if (new URL(url).origin === new URL(ONLINE_URL).origin) {
+      if (isTrustedAppUrl(url)) {
         mainWindow.loadURL(url);
       } else if (isSafeExternal(url)) {
         shell.openExternal(url);
@@ -65,7 +75,7 @@ function createWindow() {
     const current = mainWindow.webContents.getURL();
     if (url.startsWith("file:")) return;
     try {
-      if (new URL(url).origin === new URL(ONLINE_URL).origin) return;
+      if (isTrustedAppUrl(url)) return;
     } catch {}
     event.preventDefault();
     if (isSafeExternal(url)) shell.openExternal(url);
