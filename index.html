@@ -1633,6 +1633,9 @@ async function loadSwiperShop(){
 
 async function loadShopFundraisingGoal(){
  const root=$("swiperFundraiser");if(!root||!db)return;
+ if(!window.__swiperFundraiserRealtime&&typeof db.channel==="function"){
+  window.__swiperFundraiserRealtime=db.channel("swiper-fundraising-live").on("postgres_changes",{event:"UPDATE",schema:"public",table:"swiper_fundraising_goal",filter:"id=eq.1"},()=>loadShopFundraisingGoal()).subscribe();
+ }
  try{
   const {data,error}=await db.from("swiper_fundraising_goal").select("goal_amount,amount_raised,order_count").eq("id",1).single();
   if(error)throw error;
