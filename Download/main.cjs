@@ -52,15 +52,23 @@ function createWindow() {
 
   mainWindow.once("ready-to-show", () => mainWindow.show());
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
-    if (isSafeExternal(url)) shell.openExternal(url);
+    try {
+      if (new URL(url).origin === new URL(ONLINE_URL).origin) {
+        mainWindow.loadURL(url);
+      } else if (isSafeExternal(url)) {
+        shell.openExternal(url);
+      }
+    } catch {}
     return { action: "deny" };
   });
   mainWindow.webContents.on("will-navigate", (event, url) => {
     const current = mainWindow.webContents.getURL();
-    if (url !== current && !url.startsWith("file:")) {
-      event.preventDefault();
-      if (isSafeExternal(url)) shell.openExternal(url);
-    }
+    if (url.startsWith("file:")) return;
+    try {
+      if (new URL(url).origin === new URL(ONLINE_URL).origin) return;
+    } catch {}
+    event.preventDefault();
+    if (isSafeExternal(url)) shell.openExternal(url);
   });
   mainWindow.webContents.on("did-fail-load", (_event, code, _description, _url, isMainFrame) => {
     if (isMainFrame && code !== -3 && !mainWindow.webContents.getURL().startsWith("file:")) {
