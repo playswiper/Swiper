@@ -1951,9 +1951,9 @@ function isSwiperGuestSession(){
  const meta=user.app_metadata||{};
  const providers=Array.isArray(meta.providers)?meta.providers:[];
  const identities=Array.isArray(user.identities)?user.identities:[];
- const hasLinkedIdentity=!!(user.email||user.phone||providers.some(provider=>provider&&provider!=="anonymous")||(meta.provider&&meta.provider!=="anonymous")||identities.some(identity=>identity&&identity.provider&&identity.provider!=="anonymous"));
- if(hasLinkedIdentity)return false;
- return user.is_anonymous===true||meta.provider==="anonymous"||providers.includes("anonymous")||identities.length===0;
+ const hasLinkedIdentity=!!(user.email||user.phone||identities.some(identity=>identity&&identity.provider&&identity.provider!=="anonymous")||providers.some(provider=>provider&&provider!=="anonymous")||(meta.provider&&meta.provider!=="anonymous"));
+ if(hasLinkedIdentity||user.is_anonymous===false)return false;
+ return user.is_anonymous===true||meta.provider==="anonymous"||providers.includes("anonymous");
 }
 $("restrictedLogout").addEventListener("click",async()=>{if(swiperBanLock)return;await db.auth.signOut();profile=null;user=null;$("restrictedScreen").classList.add("hidden");document.querySelector(".layout").classList.remove("hidden");document.querySelector(".wrap")?.classList.remove("hidden");await syncAccount();showScreen("account");msg("authMessage","You have been signed out.","good")});
 const swiperMusicAudio=$("swiperBgMusic");let swiperMusicOn=false,swiperMusicBlocked=false,swiperMusicEverPlayed=false;
@@ -4348,8 +4348,19 @@ body.playing-fullscreen .layout.view-game>main>.arena{flex:1 1 auto!important;mi
  window.__swiperShopAdRewards=true;
  const key="2313201feb92773bca3c23f1e7c1f220";
  let active=null,seconds=0,interval=null,adLoaded=false;
- const eligibleUser=u=>{if(!u?.id)return false;const meta=u.app_metadata||{},providers=Array.isArray(meta.providers)?meta.providers:[],identities=Array.isArray(u.identities)?u.identities:[];const linked=!!(u.email||u.phone||providers.some(p=>p&&p!=="anonymous")||(meta.provider&&meta.provider!=="anonymous")||identities.some(i=>i&&i.provider&&i.provider!=="anonymous"));if(linked)return true;return !(u.is_anonymous===true||meta.provider==="anonymous"||providers.includes("anonymous")||identities.length===0);};
- const getEligibleUser=async()=>{if(typeof db==="undefined"||!db?.auth?.getUser)return null;const {data,error}=await db.auth.getUser();if(error)throw error;const freshUser=data?.user||null;if(!freshUser?.id)return null;return eligibleUser(freshUser)?freshUser:null;};
+ const eligibleUser=u=>{
+  if(!u?.id)return false;
+  const meta=u.app_metadata||{},providers=Array.isArray(meta.providers)?meta.providers:[],identities=Array.isArray(u.identities)?u.identities:[];
+  const linked=!!(u.email||u.phone||identities.some(i=>i&&i.provider&&i.provider!=="anonymous")||providers.some(p=>p&&p!=="anonymous")||(meta.provider&&meta.provider!=="anonymous"));
+  if(linked||u.is_anonymous===false)return true;
+  return !(u.is_anonymous===true||meta.provider==="anonymous"||providers.includes("anonymous"));
+};
+ const getEligibleUser=async()=>{
+  if(typeof db==="undefined"||!db?.auth?.getUser)return null;
+  const {data,error}=await db.auth.getUser();
+  if(error)throw error;
+  return eligibleUser(data?.user)?data.user:null;
+ };
  const setStatus=t=>{status.textContent=t};
  let statusRequest=0;
  async function refreshRewardStatus(){
