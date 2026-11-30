@@ -4338,7 +4338,7 @@ body.playing-fullscreen .layout.view-game>main>.arena{flex:1 1 auto!important;mi
   if(b)b.textContent="Watch ad "+((data.adfree_progress??0)+1)+" / 4";
  };
  async function loadAd(){
-  if(adLoaded)return true;
+  adLoaded=false;
   slot.replaceChildren();
   const cfg=document.createElement("script");
   cfg.text='window.atOptions={key:'+JSON.stringify(key)+',format:"iframe",height:50,width:320,params:{}};';
