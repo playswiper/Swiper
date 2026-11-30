@@ -1223,11 +1223,8 @@ body.swiper-offline-mode #swiperReaderModeNotice{
 .swiper-ad-reward-card{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0;padding:14px;border:1px solid #35445b;border-radius:13px;background:#101722}
 .swiper-ad-reward-card strong{color:#fff;font:700 16px Fredoka,sans-serif}.swiper-ad-reward-card p{margin:5px 0;color:#9eacbf;font-size:12px;line-height:1.5}
 .swiper-ad-reward-card button{width:100%;margin-top:auto}.swiper-ad-reward-card small{color:#91a2b9;font-size:11px}
-.swiper-shop-ad-disclosure{margin-top:12px;border:1px solid #35445b;border-radius:12px;background:#0d1420;overflow:hidden}
-.swiper-shop-ad-disclosure>summary{padding:13px 15px;color:#dce7f6;font-weight:700;font-size:13px;cursor:pointer;list-style:none}
-.swiper-shop-ad-disclosure>summary::-webkit-details-marker{display:none}
-.swiper-shop-ad-disclosure>summary:after{content:"＋";float:right;color:#a9c9ec}
-.swiper-shop-ad-disclosure[open]>summary:after{content:"−"}
+.swiper-shop-ad-disclosure{display:block;margin-top:12px;border:1px solid #35445b;border-radius:12px;background:#0d1420;overflow:hidden}
+.swiper-shop-ad-heading{padding:13px 15px;color:#dce7f6;font-weight:700;font-size:13px}
 .swiper-shop-ad-content{position:relative;padding:12px;border-top:1px solid #2c394d}
 #swiper-shop-reward-ad-slot{display:flex;justify-content:center;align-items:center;min-height:58px;overflow:hidden}
 #swiperShopAdTimer{margin:8px 0 0;text-align:center;color:#c2d3e9}
@@ -1365,8 +1362,8 @@ body.swiper-no-ads .swiper-ad-rewards,body.swiper-no-ads #swiperHomepageAd,body.
   <article class="swiper-ad-reward-card"><div><strong>🪙 500 coins</strong><p>Watch one ad for 15 seconds - claim up to 2 times each UTC day</p></div><button class="primary" type="button" data-shop-ad-reward="coins">Watch for 500</button><small id="swiperCoinAdProgress">0 / 2 rewards claimed today</small></article>
   <article class="swiper-ad-reward-card"><div><strong>🚫 Ad-free for 24 hours</strong><p>Watch 4 separate ads for 10 seconds each</p></div><button class="secondary" type="button" data-shop-ad-reward="adfree">Watch ad 1 / 4</button><small id="swiperAdFreeProgress">0 / 4 ads completed</small></article>
  </div>
- <details class="swiper-shop-ad-disclosure" id="swiperShopAdDisclosure">
-  <summary aria-label="Show or hide the sponsored advertisement">Sponsored ad - tap to expand or collapse</summary>
+ <div class="swiper-shop-ad-disclosure" id="swiperShopAdDisclosure">
+  <div class="swiper-shop-ad-heading">Sponsored ad</div>
   <div class="swiper-shop-ad-content">
    <span class="swiper-game-ad-label">ADVERTISEMENT - THIRD-PARTY CONTENT</span>
    <button class="swiper-ad-info" type="button" aria-label="Ad safety information" aria-expanded="false">i</button>
@@ -1374,7 +1371,7 @@ body.swiper-no-ads .swiper-ad-rewards,body.swiper-no-ads #swiperHomepageAd,body.
    <div id="swiper-shop-reward-ad-slot"></div>
    <p class="small" id="swiperShopAdTimer" role="status">Choose a reward above to start a timed ad</p>
   </div>
- </details>
+ </div>
  <p class="small" id="swiperShopAdStatus" role="status" aria-live="polite">Checking your account…</p>
 </div>
 </section><section id="orbPanel" class="shop-orbs-content shop-tab-panel" hidden>
@@ -4345,22 +4342,21 @@ body.playing-fullscreen .layout.view-game>main>.arena{flex:1 1 auto!important;mi
 <script id="swiper-shop-ad-reward-client">
 (()=>{
  const $=id=>document.getElementById(id);
- const status=$("swiperShopAdStatus"),timer=$("swiperShopAdTimer"),details=$("swiperShopAdDisclosure"),slot=$("swiper-shop-reward-ad-slot");
- if(!status||!timer||!details||!slot||window.__swiperShopAdRewards)return;
+ const status=$("swiperShopAdStatus"),timer=$("swiperShopAdTimer"),slot=$("swiper-shop-reward-ad-slot");
+ if(!status||!timer||!slot||window.__swiperShopAdRewards)return;
  window.__swiperShopAdRewards=true;
  const key="2313201feb92773bca3c23f1e7c1f220";
  let active=null,seconds=0,interval=null,adLoaded=false;
- const signedIn=()=>typeof user!=="undefined"&&!!user?.id&&typeof isSwiperGuestSession==="function"&&!isSwiperGuestSession()&&typeof db!=="undefined";
+ const eligibleUser=u=>{if(!u?.id)return false;const meta=u.app_metadata||{},providers=Array.isArray(meta.providers)?meta.providers:[];const linked=!!(u.email||u.phone||providers.some(p=>p&&p!=="anonymous")||(meta.provider&&meta.provider!=="anonymous"));return u.is_anonymous!==true&&meta.provider!=="anonymous"&&!providers.includes("anonymous")&&linked;};
+ const getEligibleUser=async()=>{if(typeof db==="undefined"||!db?.auth?.getSession)return null;const {data,error}=await db.auth.getSession();if(error)throw error;return eligibleUser(data?.session?.user)?data.session.user:null;};
  const setStatus=t=>{status.textContent=t};
  let statusRequest=0;
  async function refreshRewardStatus(){
   const request=++statusRequest;
-  if(!signedIn()){
-   setStatus("Sign in with a registered account to earn ad rewards - guest sessions are not eligible");
-   return;
-  }
-  setStatus("You're signed in - checking your Shop rewards…");
   try{
+   const account=await getEligibleUser();
+   if(!account){if(request===statusRequest)setStatus("Sign in with a registered account to earn ad rewards - guest sessions are not eligible");return;}
+   if(request===statusRequest)setStatus("You are signed in - checking your Shop rewards…");
    const {data,error}=await db.rpc("swiper_ad_reward_status");
    if(error)throw error;
    if(request!==statusRequest)return;
@@ -4381,7 +4377,7 @@ body.playing-fullscreen .layout.view-game>main>.arena{flex:1 1 auto!important;mi
  }
  const visible=()=>{
   const r=slot.getBoundingClientRect();
-  return details.open&&document.body.classList.contains("view-shop")&&document.visibilityState==="visible"&&r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight;
+  return document.body.classList.contains("view-shop")&&document.visibilityState==="visible"&&r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight;
  };
  const updateLabels=(data={})=>{
   if($("swiperCoinAdProgress"))$("swiperCoinAdProgress").textContent=(data.coin_claims??0)+" / 2 rewards claimed today";
@@ -4407,10 +4403,11 @@ body.playing-fullscreen .layout.view-game>main>.arena{flex:1 1 auto!important;mi
  }
  async function start(purpose,button){
   if(active)return;
-  if(!signedIn()){setStatus("Sign in with a registered account to earn ad rewards");return}
+  let account=null;
+  try{account=await getEligibleUser()}catch(e){setStatus("Could not verify your sign-in: "+(e.message||"Please try again."));return}
+  if(!account){setStatus("Sign in with a registered account to earn ad rewards - guest sessions are not eligible");return}
   button.disabled=true;button.textContent="Preparing ad…";
   try{
-   details.open=true;
    const loaded=await loadAd();
    if(!loaded)throw new Error("The ad did not load - check your connection or try again");
    const {data,error}=await db.rpc("swiper_ad_watch_start",{p_purpose:purpose});
@@ -4419,7 +4416,7 @@ body.playing-fullscreen .layout.view-game>main>.arena{flex:1 1 auto!important;mi
    seconds=0;
    button.textContent="Watching…";
    timer.textContent="Keep this ad visible - "+active.required+" seconds remaining";
-   setStatus("Ad timer started - keep this Shop ad expanded and visible");
+   setStatus("Ad timer started - keep this Shop ad visible");
    interval=setInterval(async()=>{
     if(!active)return;
     if(visible()){
@@ -4447,12 +4444,12 @@ body.playing-fullscreen .layout.view-game>main>.arena{flex:1 1 auto!important;mi
       const last=window.__swiperLastAdRewardData||{};
       current.button.textContent=current.purpose==="coins"?"Watch for 500":"Watch ad "+((Number(last.adfree_progress)||0)+1)+" / 4";
      }
-    }else timer.textContent="Paused - expand the ad and keep it visible";
+    }else timer.textContent="Paused - keep the ad visible";
    },1000);
   }catch(e){setStatus(e.message||"Could not start ad reward");button.disabled=false;button.textContent=purpose==="coins"?"Watch for 500":"Watch ad 1 / 4"}
  }
  document.querySelectorAll("[data-shop-ad-reward]").forEach(button=>button.addEventListener("click",()=>start(button.dataset.shopAdReward,button)));
- details.addEventListener("toggle",()=>{if(active&&!details.open)timer.textContent="Paused - expand the ad to continue"});
+
  document.addEventListener("visibilitychange",()=>{if(active&&!visible())timer.textContent="Paused - return to Swiper and keep the ad visible"});
  window.addEventListener("swiper-account-synced",refreshRewardStatus);
  db.auth?.onAuthStateChange?.(()=>{setTimeout(refreshRewardStatus,0)});
