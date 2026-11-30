@@ -4378,7 +4378,7 @@ body.playing-fullscreen .layout.view-game>main>.arena{flex:1 1 auto!important;mi
       clearInterval(interval);interval=null;
       const current=active;active=null;
       try{
-       const result=await window.db.rpc("swiper_ad_watch_complete",{p_session_id:current.id});
+       const result=await db.rpc("swiper_ad_watch_complete",{p_session_id:current.id});
        if(result.error)throw result.error;
        const d=result.data||{};
        updateLabels(d);
