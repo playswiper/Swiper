@@ -4392,7 +4392,8 @@ body.playing-fullscreen .layout.view-game>main>.arena{flex:1 1 auto!important;mi
        timer.textContent="Reward confirmed";
       }catch(e){setStatus(e.message||"Could not confirm the reward");timer.textContent="Reward not confirmed"}
       current.button.disabled=false;
-      const last=window.__swiperLastAdRewardData||{};\n      current.button.textContent=current.purpose==="coins"?"Watch for 500":"Watch ad "+((Number(last.adfree_progress)||0)+1)+" / 4";
+      const last=window.__swiperLastAdRewardData||{};
+      current.button.textContent=current.purpose==="coins"?"Watch for 500":"Watch ad "+((Number(last.adfree_progress)||0)+1)+" / 4";
      }
     }else timer.textContent="Paused - expand the ad and keep it visible";
    },1000);
@@ -4400,7 +4401,8 @@ body.playing-fullscreen .layout.view-game>main>.arena{flex:1 1 auto!important;mi
  }
  document.querySelectorAll("[data-shop-ad-reward]").forEach(button=>button.addEventListener("click",()=>start(button.dataset.shopAdReward,button)));
  details.addEventListener("toggle",()=>{if(active&&!details.open)timer.textContent="Paused - expand the ad to continue"});
- document.addEventListener("visibilitychange",()=>{if(active&&!visible())timer.textContent="Paused - return to Swiper and keep the ad visible"});\n (async()=>{try{if(!signedIn())return;const {data,error}=await db.rpc("swiper_ad_reward_status");if(error)throw error;updateLabels(data||{});const until=new Date(data?.ad_free_until||0).getTime();if(until>Date.now()){try{localStorage.setItem("swiper-ad-free-until",String(until))}catch{}document.body.classList.add("swiper-no-ads");setStatus("Ad-free is active until "+new Date(until).toLocaleString())}}catch(e){console.warn("Shop ad reward status unavailable:",e.message)}})();
+ document.addEventListener("visibilitychange",()=>{if(active&&!visible())timer.textContent="Paused - return to Swiper and keep the ad visible"});
+ (async()=>{try{if(!signedIn())return;const {data,error}=await db.rpc("swiper_ad_reward_status");if(error)throw error;updateLabels(data||{});const until=new Date(data?.ad_free_until||0).getTime();if(until>Date.now()){try{localStorage.setItem("swiper-ad-free-until",String(until))}catch{}document.body.classList.add("swiper-no-ads");setStatus("Ad-free is active until "+new Date(until).toLocaleString())}}catch(e){console.warn("Shop ad reward status unavailable:",e.message)}})();
  try{const until=Number(localStorage.getItem("swiper-ad-free-until")||0);if(until>Date.now())document.body.classList.add("swiper-no-ads");else localStorage.removeItem("swiper-ad-free-until")}catch{}
 })();
 </script></body></html>
