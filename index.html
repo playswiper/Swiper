@@ -1366,7 +1366,7 @@ body.swiper-no-ads .swiper-ad-rewards,body.swiper-no-ads #swiperHomepageAd,body.
   <article class="swiper-ad-reward-card"><div><strong>🚫 Ad-free for 24 hours</strong><p>Watch 4 separate ads for 10 seconds each</p></div><button class="secondary" type="button" data-shop-ad-reward="adfree">Watch ad 1 / 4</button><small id="swiperAdFreeProgress">0 / 4 ads completed</small></article>
  </div>
  <details class="swiper-shop-ad-disclosure" id="swiperShopAdDisclosure">
-  <summary>Sponsored ad - tap to expand or collapse</summary>
+  <summary aria-label="Show or hide the sponsored advertisement">Sponsored ad - tap to expand or collapse</summary>
   <div class="swiper-shop-ad-content">
    <span class="swiper-game-ad-label">ADVERTISEMENT - THIRD-PARTY CONTENT</span>
    <button class="swiper-ad-info" type="button" aria-label="Ad safety information" aria-expanded="false">i</button>
@@ -1375,7 +1375,7 @@ body.swiper-no-ads .swiper-ad-rewards,body.swiper-no-ads #swiperHomepageAd,body.
    <p class="small" id="swiperShopAdTimer" role="status">Choose a reward above to start a timed ad</p>
   </div>
  </details>
- <p class="small" id="swiperShopAdStatus" role="status" aria-live="polite">Sign in to earn rewards - ad rewards are limited per account</p>
+ <p class="small" id="swiperShopAdStatus" role="status" aria-live="polite">Checking your account…</p>
 </div>
 </section><section id="orbPanel" class="shop-orbs-content shop-tab-panel" hidden>
  <div class="sectionhead"><h3>Orbs & Packs</h3><span class="small" id="orbInventoryCount">Your collection</span></div>
@@ -2022,7 +2022,10 @@ async function syncAccount(){
   const pending=syncAccountUnsafe();
   accountSyncInFlight=pending;
   try{return await pending}
-  finally{if(accountSyncInFlight===pending)accountSyncInFlight=null}
+  finally{
+    if(accountSyncInFlight===pending)accountSyncInFlight=null;
+    window.dispatchEvent(new CustomEvent("swiper-account-synced",{detail:{userId:user?.id||null,guest:!!user&&isSwiperGuestSession()}}));
+  }
 }
 let swiperTurnstileWidget=null,swiperTurnstileToken="",swiperTurnstileReady=null,swiperTurnstileWaiters=[];
 function ensureSwiperTurnstile(){const host=$("swiperTurnstile");if(!host)throw Error("Security verification is unavailable. Reload the page and try again.");if(swiperTurnstileWidget!==null)return Promise.resolve();if(swiperTurnstileReady)return swiperTurnstileReady;swiperTurnstileReady=new Promise((resolve,reject)=>{const render=()=>{if(!window.turnstile){reject(Error("Security verification failed to load. Check your connection and try again."));return}try{swiperTurnstileWidget=window.turnstile.render(host,{sitekey:"0x4AAAAAAF9cX8702IwLD8nj",theme:"dark",callback:token=>{swiperTurnstileToken=token;for(const waiter of swiperTurnstileWaiters.splice(0))waiter.resolve(token)},"expired-callback":()=>{swiperTurnstileToken=""},"error-callback":()=>{swiperTurnstileToken="";for(const waiter of swiperTurnstileWaiters.splice(0))waiter.reject(Error("Security verification failed. Please complete the check again."))}});resolve()}catch(e){reject(e)}};if(window.turnstile){render();return}let tag=document.querySelector('script[data-swiper-turnstile]');if(!tag){tag=document.createElement("script");tag.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";tag.async=true;tag.defer=true;tag.dataset.swiperTurnstile="1";document.head.appendChild(tag)}tag.addEventListener("load",render,{once:true});tag.addEventListener("error",()=>reject(Error("Could not load security verification.")),{once:true})});return swiperTurnstileReady}
@@ -4349,6 +4352,33 @@ body.playing-fullscreen .layout.view-game>main>.arena{flex:1 1 auto!important;mi
  let active=null,seconds=0,interval=null,adLoaded=false;
  const signedIn=()=>typeof user!=="undefined"&&!!user?.id&&typeof isSwiperGuestSession==="function"&&!isSwiperGuestSession()&&typeof db!=="undefined";
  const setStatus=t=>{status.textContent=t};
+ let statusRequest=0;
+ async function refreshRewardStatus(){
+  const request=++statusRequest;
+  if(!signedIn()){
+   setStatus("Sign in with a registered account to earn ad rewards - guest sessions are not eligible");
+   return;
+  }
+  setStatus("You're signed in - checking your Shop rewards…");
+  try{
+   const {data,error}=await db.rpc("swiper_ad_reward_status");
+   if(error)throw error;
+   if(request!==statusRequest)return;
+   const d=data||{};
+   updateLabels(d);
+   const until=new Date(d.ad_free_until||0).getTime();
+   if(until>Date.now()){
+    try{localStorage.setItem("swiper-ad-free-until",String(until))}catch{}
+    document.body.classList.add("swiper-no-ads");
+    setStatus("You're signed in - ad-free is active until "+new Date(until).toLocaleString());
+   }else{
+    setStatus("You're signed in - Shop ad rewards are ready!");
+   }
+  }catch(e){
+   if(request===statusRequest)setStatus("You're signed in, but rewards could not load: "+(e.message||"Please try again."));
+   console.warn("Shop ad reward status unavailable:",e.message);
+  }
+ }
  const visible=()=>{
   const r=slot.getBoundingClientRect();
   return details.open&&document.body.classList.contains("view-shop")&&document.visibilityState==="visible"&&r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight;
@@ -4424,7 +4454,9 @@ body.playing-fullscreen .layout.view-game>main>.arena{flex:1 1 auto!important;mi
  document.querySelectorAll("[data-shop-ad-reward]").forEach(button=>button.addEventListener("click",()=>start(button.dataset.shopAdReward,button)));
  details.addEventListener("toggle",()=>{if(active&&!details.open)timer.textContent="Paused - expand the ad to continue"});
  document.addEventListener("visibilitychange",()=>{if(active&&!visible())timer.textContent="Paused - return to Swiper and keep the ad visible"});
- (async()=>{try{if(!signedIn())return;const {data,error}=await db.rpc("swiper_ad_reward_status");if(error)throw error;updateLabels(data||{});const until=new Date(data?.ad_free_until||0).getTime();if(until>Date.now()){try{localStorage.setItem("swiper-ad-free-until",String(until))}catch{}document.body.classList.add("swiper-no-ads");setStatus("Ad-free is active until "+new Date(until).toLocaleString())}}catch(e){console.warn("Shop ad reward status unavailable:",e.message)}})();
+ window.addEventListener("swiper-account-synced",refreshRewardStatus);
+ db.auth?.onAuthStateChange?.(()=>{setTimeout(refreshRewardStatus,0)});
+ refreshRewardStatus();
  try{const until=Number(localStorage.getItem("swiper-ad-free-until")||0);if(until>Date.now())document.body.classList.add("swiper-no-ads");else localStorage.removeItem("swiper-ad-free-until")}catch{}
 })();
 </script></body></html>
