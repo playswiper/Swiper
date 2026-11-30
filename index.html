@@ -4347,7 +4347,7 @@ body.playing-fullscreen .layout.view-game>main>.arena{flex:1 1 auto!important;mi
  window.__swiperShopAdRewards=true;
  const key="2313201feb92773bca3c23f1e7c1f220";
  let active=null,seconds=0,interval=null,adLoaded=false;
- const eligibleUser=u=>{if(!u?.id)return false;const meta=u.app_metadata||{},providers=Array.isArray(meta.providers)?meta.providers:[];const linked=!!(u.email||u.phone||providers.some(p=>p&&p!=="anonymous")||(meta.provider&&meta.provider!=="anonymous"));return u.is_anonymous!==true&&meta.provider!=="anonymous"&&!providers.includes("anonymous")&&linked;};
+ const eligibleUser=u=>{if(!u?.id)return false;const meta=u.app_metadata||{},providers=Array.isArray(meta.providers)?meta.providers:[];const linked=!!(u.email||u.phone||providers.some(p=>p&&p!=="anonymous")||(meta.provider&&meta.provider!=="anonymous"));if(linked)return true;return !(u.is_anonymous===true||meta.provider==="anonymous"||providers.includes("anonymous"));};
  const getEligibleUser=async()=>{if(typeof db==="undefined"||!db?.auth?.getSession)return null;const {data,error}=await db.auth.getSession();if(error)throw error;return eligibleUser(data?.session?.user)?data.session.user:null;};
  const setStatus=t=>{status.textContent=t};
  let statusRequest=0;
