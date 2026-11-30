@@ -4305,6 +4305,9 @@ body.playing-fullscreen .layout.view-game>main>.arena{flex:1 1 auto!important;mi
   delete slot.dataset.loading;return false;
  };
  const mountAds=()=>{
+  // Emergency safety shutdown: third-party ad creatives have caused unsolicited redirects.
+  // Keep game access working while all remote ad scripts are disabled.
+  adsMounted=true;state='clear';setNotice(false);return Promise.resolve(true);
   if(loadingPromise)return loadingPromise;
   loadingPromise=(async()=>{
    const first=await loadBanner(document.getElementById('swiper-home-ad-slot'));
@@ -4399,6 +4402,8 @@ body.playing-fullscreen .layout.view-game>main>.arena{flex:1 1 auto!important;mi
  };
  async function loadAd(){
   adLoaded=false;
+  setStatus("Shop ads are temporarily paused for safety - rewards will be available again when ads are safe");
+  return false;
   slot.replaceChildren();
   const cfg=document.createElement("script");
   cfg.text='window.atOptions={key:'+JSON.stringify(key)+',format:"iframe",height:50,width:320,params:{}};';
