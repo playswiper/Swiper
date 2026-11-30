@@ -1217,7 +1217,23 @@ body.swiper-offline-mode #swiperReaderModeNotice{
 @keyframes orbPackSparkle{0%,100%{opacity:.55;transform:scale(.85) rotate(-10deg)}50%{opacity:1;transform:scale(1.18) rotate(12deg)}}
 @media(prefers-reduced-motion:reduce){.orb-pack-art>b{animation:none}}
 </style>
-</head>
+<style id="swiper-shop-ad-rewards-style">
+.swiper-ad-rewards{margin:18px 0;padding:16px;border:1px solid #35445b;border-radius:17px;background:linear-gradient(145deg,#151e2d,#0c121d)}
+.swiper-ad-reward-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.swiper-ad-reward-card{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0;padding:14px;border:1px solid #35445b;border-radius:13px;background:#101722}
+.swiper-ad-reward-card strong{color:#fff;font:700 16px Fredoka,sans-serif}.swiper-ad-reward-card p{margin:5px 0;color:#9eacbf;font-size:12px;line-height:1.5}
+.swiper-ad-reward-card button{width:100%;margin-top:auto}.swiper-ad-reward-card small{color:#91a2b9;font-size:11px}
+.swiper-shop-ad-disclosure{margin-top:12px;border:1px solid #35445b;border-radius:12px;background:#0d1420;overflow:hidden}
+.swiper-shop-ad-disclosure>summary{padding:13px 15px;color:#dce7f6;font-weight:700;font-size:13px;cursor:pointer;list-style:none}
+.swiper-shop-ad-disclosure>summary::-webkit-details-marker{display:none}
+.swiper-shop-ad-disclosure>summary:after{content:"＋";float:right;color:#a9c9ec}
+.swiper-shop-ad-disclosure[open]>summary:after{content:"−"}
+.swiper-shop-ad-content{position:relative;padding:12px;border-top:1px solid #2c394d}
+#swiper-shop-reward-ad-slot{display:flex;justify-content:center;align-items:center;min-height:58px;overflow:hidden}
+#swiperShopAdTimer{margin:8px 0 0;text-align:center;color:#c2d3e9}
+@media(max-width:600px){.swiper-ad-reward-grid{grid-template-columns:1fr}.swiper-ad-rewards{padding:12px}}
+body.swiper-no-ads #swiperHomepageAd,body.swiper-no-ads #swiperHomepageAdExtra,body.swiper-no-ads #swiperHomepageAdThird,body.swiper-no-ads #swiperHomepageAdFourth,body.swiper-no-ads #swiperHomepageAdFifth,body.swiper-no-ads #swiperHomepageAdSixth,body.swiper-no-ads #swiperGameplayAdStrip,body.swiper-no-ads #swiperGameplayAdBottom{display:none!important}
+</style></head>
 <body><script id="swiperWatchModeInit">(()=>{const mq=window.matchMedia("(max-width:260px) and (max-height:420px)");const apply=()=>{document.body.classList.toggle("swiper-watch-mode",mq.matches);document.documentElement.classList.toggle("swiper-watch-viewport",mq.matches)};apply();if(mq.addEventListener)mq.addEventListener("change",apply);else if(mq.addListener)mq.addListener(apply);window.addEventListener("orientationchange",apply,{passive:true});})();</script><div id="swiperReaderModeNotice" role="note" aria-label="Web view reminder">SWITCH BACK TO WEB VIEW FROM READING MODE</div>
 <div id="restrictedScreen" class="restricted-screen hidden" role="alert"><div class="restricted-card"><div class="restricted-mark">S</div><p class="eyebrow">SWIPER ACCOUNT STATUS</p><h1 id="restrictedTitle">Account restricted</h1><p id="restrictedText">This account cannot access Swiper right now.</p><p id="restrictedDetail" class="small"></p><a class="restrictedContact" href="mailto:messageswiper@gmail.com?subject=Swiper%20ban%20appeal">If you think this is a mistake, contact messageswiper@gmail.com</a><button id="restrictedLogout" class="primary">Sign out</button></div></div><audio id="swiperBgMusic" preload="auto" loop playsinline crossorigin="anonymous" aria-label="Swiper background music"><source src="https://raw.githubusercontent.com/Mystarnight-Extras/Swiper/main/1%20Hour%20Of%20Relaxed%20Scene-%5BAudioTrimmer.com%5D.mp3" type="audio/mpeg"></audio><div id="swiperLoading" role="status" aria-live="polite"><div class="swiper-loading-card"><div class="loading-brand">SWIPER</div><div class="loading-progress" role="img" aria-label="Loading animation"><span class="loading-step"></span><span class="loading-step"></span><span class="loading-step"></span><span class="loading-step"></span><span class="loading-step"></span><span class="loading-step"></span><span class="loading-step"></span><span class="loading-step"></span></div><div class="loading-caption" id="swiperLoadingCaption">LOADING...</div><div id="swiperFirstVisitCheck" class="swiper-first-visit-check" hidden><p>Quick security check — complete this once to enter Swiper.</p><div id="swiperFirstVisitTurnstile"></div><button class="primary" id="swiperFirstVisitContinue" type="button" disabled>Continue to Swiper</button></div></div></div><div class="wrap">
 <header class="top"><div class="brand"><div class="brand-copy"><div class="brand-title-row"><img class="swiper-header-logo" src="Images/Swiper%20Image%20Logo.jpg?v=20261119-3" alt="Swiper logo"><h1>SWIPER</h1></div><p>One move can save your run.</p></div></div><div class="status" id="accountStatus">Guest mode<br>Scores stay on this device</div></header>
@@ -1339,7 +1355,26 @@ body.swiper-offline-mode #swiperReaderModeNotice{
   <div class="swiper-fundraiser-track" role="progressbar" aria-label="Swiper funding goal" aria-valuemin="0" aria-valuemax="1100" aria-valuenow="0" id="swiperFundraiserProgress"><span id="swiperFundraiserFill"></span></div>
   <div class="swiper-fundraiser-bottom"><span id="swiperFundraiserOrders">Waiting for confirmed orders</span><span id="swiperFundraiserRemaining">$1,100.00 to go</span></div>
 </div>
-<div class="shop-section-title"><div><h3>Dollar Store</h3><p>Special limited-edition Swiper cosmetics</p></div><span class="shop-pill">10,000 coins = $1</span><span class="shop-pill" id="shopDollarWallet">Wallet: sign in</span></div><div class="shop-item"><div class="shop-item-art" aria-hidden="true">🍅</div><div class="shop-item-copy"><h3>Limited Tomato Avatar</h3><p>One of only 10 limited Tomato avatars. This secret cosmetic is not found in orb packs.</p><span class="shop-item-price">Limited edition · 10 total</span></div><button class="primary shop-buy" id="shopTomatoBuy" type="button">Buy Now</button></div><p class="shop-footnote">After purchasing, the Tomato avatar must be verified and unlocked on your Swiper account before it can be equipped.</p><div class="shop-section-title"><div><h3>Coins / Gold</h3><p>Get more coins for your Swiper account.</p></div><span class="shop-pill">10,000 coins = $1</span></div><a class="shop-dollar-coins-link" href="https://ko-fi.com/s/c19f622539" target="_blank" rel="noopener noreferrer"><span class="shop-dollar-coins-icon" aria-hidden="true">🪙</span><span class="shop-dollar-coins-copy"><strong>Buy Coins / Gold</strong><small>Open the official Swiper coin purchase page</small></span><span class="shop-dollar-coins-arrow" aria-hidden="true">↗</span></a><p class="shop-footnote">After purchasing, submit your order details through the Swiper redemption form so the coins can be added to your account. Exchange rate: 10,000 coins per $1.</p></section><section id="orbPanel" class="shop-orbs-content shop-tab-panel" hidden>
+<div class="shop-section-title"><div><h3>Dollar Store</h3><p>Special limited-edition Swiper cosmetics</p></div><span class="shop-pill">10,000 coins = $1</span><span class="shop-pill" id="shopDollarWallet">Wallet: sign in</span></div><div class="shop-item"><div class="shop-item-art" aria-hidden="true">🍅</div><div class="shop-item-copy"><h3>Limited Tomato Avatar</h3><p>One of only 10 limited Tomato avatars. This secret cosmetic is not found in orb packs.</p><span class="shop-item-price">Limited edition · 10 total</span></div><button class="primary shop-buy" id="shopTomatoBuy" type="button">Buy Now</button></div><p class="shop-footnote">After purchasing, the Tomato avatar must be verified and unlocked on your Swiper account before it can be equipped.</p><div class="shop-section-title"><div><h3>Coins / Gold</h3><p>Get more coins for your Swiper account.</p></div><span class="shop-pill">10,000 coins = $1</span></div><a class="shop-dollar-coins-link" href="https://ko-fi.com/s/c19f622539" target="_blank" rel="noopener noreferrer"><span class="shop-dollar-coins-icon" aria-hidden="true">🪙</span><span class="shop-dollar-coins-copy"><strong>Buy Coins / Gold</strong><small>Open the official Swiper coin purchase page</small></span><span class="shop-dollar-coins-arrow" aria-hidden="true">↗</span></a><p class="shop-footnote">After purchasing, submit your order details through the Swiper redemption form so the coins can be added to your account. Exchange rate: 10,000 coins per $1.</p>
+<div class="swiper-ad-rewards" id="swiperShopAdRewards">
+ <div class="sectionhead"><div><h3>Watch ads - earn rewards</h3><span class="small">Optional - keep the ad visible while the timer runs</span></div></div>
+ <div class="swiper-ad-reward-grid">
+  <article class="swiper-ad-reward-card"><div><strong>🪙 500 coins</strong><p>Watch one ad for 15 seconds - claim up to 2 times each UTC day</p></div><button class="primary" type="button" data-shop-ad-reward="coins">Watch for 500</button><small id="swiperCoinAdProgress">0 / 2 rewards claimed today</small></article>
+  <article class="swiper-ad-reward-card"><div><strong>🚫 Ad-free for 24 hours</strong><p>Watch 4 separate ads for 10 seconds each</p></div><button class="secondary" type="button" data-shop-ad-reward="adfree">Watch ad 1 / 4</button><small id="swiperAdFreeProgress">0 / 4 ads completed</small></article>
+ </div>
+ <details class="swiper-shop-ad-disclosure" id="swiperShopAdDisclosure">
+  <summary>Sponsored ad - tap to expand or collapse</summary>
+  <div class="swiper-shop-ad-content">
+   <span class="swiper-game-ad-label">ADVERTISEMENT - THIRD-PARTY CONTENT</span>
+   <button class="swiper-ad-info" type="button" aria-label="Ad safety information" aria-expanded="false">i</button>
+   <span class="swiper-ad-warning" hidden>External advertisers are not verified by Swiper - be cautious with downloads, offers, payment requests, and personal information</span>
+   <div id="swiper-shop-reward-ad-slot"></div>
+   <p class="small" id="swiperShopAdTimer" role="status">Choose a reward above to start a timed ad</p>
+  </div>
+ </details>
+ <p class="small" id="swiperShopAdStatus" role="status" aria-live="polite">Sign in to earn rewards - ad rewards are limited per account</p>
+</div>
+</section><section id="orbPanel" class="shop-orbs-content shop-tab-panel" hidden>
  <div class="sectionhead"><h3>Orbs & Packs</h3><span class="small" id="orbInventoryCount">Your collection</span></div>
  <p class="small">Open packs to discover orbs. Equip up to six to orbit your character in online matches.</p>
  <div class="orb-pack-buy"><div class="orb-pack-hero"><div class="orb-pack-art" aria-hidden="true"><span class="orb-pack-art-glow"></span><span class="orb-pack-art-box"><i></i></span><b>✦</b></div><div><strong>ORB PACK</strong><small>One mystery orb in every pack</small></div></div><div class="sectionhead"><h3>Get an Orb Pack</h3><span class="small" id="orbWalletBalance">Loading coins…</span></div><label for="orbLuck">Pack luck: <strong id="orbLuckValue">1×</strong></label><div class="orb-luck-controls" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:9px 0"><button class="secondary" id="orbLuckDown" type="button" aria-label="Decrease luck">−</button><input id="orbLuck" type="number" inputmode="numeric" min="1" max="922337203685477580" step="1" value="1" aria-label="Orb pack luck multiplier" style="flex:1;min-width:110px;width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);font:inherit"><button class="secondary" id="orbLuckUp" type="button" aria-label="Increase luck">+</button><button class="secondary" id="orbLuckMax" type="button">Highest Affordable Luck</button></div><div id="orbDropRates" class="small" style="margin-top:9px;line-height:1.75;white-space:pre-line">Loading actual drop chances…</div><p class="orb-luck-explainer">Luck is a softer rarity boost: higher settings help rare orbs more, but do not multiply their odds directly.</p><div class="orb-pack-buy-foot"><span class="small" id="orbPackCost">10 coins</span><button class="primary" id="orbBuyPack">Buy 1 pack</button></div></div>
@@ -4282,7 +4317,93 @@ body.playing-fullscreen .layout.view-game>main>.arena{flex:1 1 auto!important;mi
 })();
 </script>
 
-</body></html>
+<script id="swiper-shop-ad-reward-client">
+(()=>{
+ const $=id=>document.getElementById(id);
+ const status=$("swiperShopAdStatus"),timer=$("swiperShopAdTimer"),details=$("swiperShopAdDisclosure"),slot=$("swiper-shop-reward-ad-slot");
+ if(!status||!timer||!details||!slot||window.__swiperShopAdRewards)return;
+ window.__swiperShopAdRewards=true;
+ const key="2313201feb92773bca3c23f1e7c1f220";
+ let active=null,seconds=0,interval=null,adLoaded=false;
+ const signedIn=()=>!!(window.user&&window.user.id&&!window.isSwiperGuestSession?.());
+ const setStatus=t=>{status.textContent=t};
+ const visible=()=>{
+  const r=slot.getBoundingClientRect();
+  return details.open&&document.body.classList.contains("view-shop")&&document.visibilityState==="visible"&&r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight;
+ };
+ const updateLabels=(data={})=>{
+  if($("swiperCoinAdProgress"))$("swiperCoinAdProgress").textContent=(data.coin_claims??0)+" / 2 rewards claimed today";
+  if($("swiperAdFreeProgress"))$("swiperAdFreeProgress").textContent=(data.adfree_progress??0)+" / 4 ads completed";
+  const b=document.querySelector('[data-shop-ad-reward="adfree"]');
+  if(b)b.textContent="Watch ad "+((data.adfree_progress??0)+1)+" / 4";
+ };
+ async function loadAd(){
+  if(adLoaded)return true;
+  slot.replaceChildren();
+  const cfg=document.createElement("script");
+  cfg.text='window.atOptions={key:'+JSON.stringify(key)+',format:"iframe",height:50,width:320,params:{}};';
+  slot.append(cfg);
+  const script=document.createElement("script");script.async=false;script.dataset.cfasync="false";
+  const loaded=await new Promise(resolve=>{
+   let done=false;const finish=v=>{if(done)return;done=true;clearTimeout(timeout);resolve(v)};
+   const timeout=setTimeout(()=>finish(false),10000);
+   script.onload=()=>finish(true);script.onerror=()=>finish(false);
+   script.src="https://bauval.org/22/"+key;slot.append(script);
+  });
+  adLoaded=loaded;
+  return loaded;
+ }
+ async function start(purpose,button){
+  if(active)return;
+  if(!signedIn()){setStatus("Sign in with a registered account to earn ad rewards");return}
+  button.disabled=true;button.textContent="Preparing ad…";
+  try{
+   details.open=true;
+   const loaded=await loadAd();
+   if(!loaded)throw new Error("The ad did not load - check your connection or try again");
+   const {data,error}=await window.db.rpc("swiper_ad_watch_start",{p_purpose:purpose});
+   if(error)throw error;
+   active={id:data.session_id,purpose,button,required:Number(data.required_seconds)|| (purpose==="coins"?15:10)};
+   seconds=0;
+   button.textContent="Watching…";
+   timer.textContent="Keep this ad visible - "+active.required+" seconds remaining";
+   setStatus("Ad timer started - keep this Shop ad expanded and visible");
+   interval=setInterval(async()=>{
+    if(!active)return;
+    if(visible()){
+     seconds++;
+     const left=Math.max(0,active.required-seconds);
+     timer.textContent=left?("Keep the ad visible - "+left+" seconds remaining"):"Verifying reward…";
+     if(!left){
+      clearInterval(interval);interval=null;
+      const current=active;active=null;
+      try{
+       const result=await window.db.rpc("swiper_ad_watch_complete",{p_session_id:current.id});
+       if(result.error)throw result.error;
+       const d=result.data||{};
+       updateLabels(d);
+       if(d.points_awarded) setStatus("Reward added - +500 coins! Your Shop wallet has been updated");
+       else if(d.ad_free_until){
+        const until=new Date(d.ad_free_until).getTime();
+        try{localStorage.setItem("swiper-ad-free-until",String(until))}catch{}
+        if(until>Date.now())document.body.classList.add("swiper-no-ads");
+        setStatus("Success - Swiper ads are hidden on this device for 24 hours");
+       }else setStatus("Ad counted - "+(d.adfree_progress||0)+" of 4 ad-free ads completed");
+       timer.textContent="Reward confirmed";
+      }catch(e){setStatus(e.message||"Could not confirm the reward");timer.textContent="Reward not confirmed"}
+      current.button.disabled=false;
+      current.button.textContent=current.purpose==="coins"?"Watch for 500":"Watch ad "+((Number(d.adfree_progress)||0)+1)+" / 4";
+     }
+    }else timer.textContent="Paused - expand the ad and keep it visible";
+   },1000);
+  }catch(e){setStatus(e.message||"Could not start ad reward");button.disabled=false;button.textContent=purpose==="coins"?"Watch for 500":"Watch ad 1 / 4"}
+ }
+ document.querySelectorAll("[data-shop-ad-reward]").forEach(button=>button.addEventListener("click",()=>start(button.dataset.shopAdReward,button)));
+ details.addEventListener("toggle",()=>{if(active&&!details.open)timer.textContent="Paused - expand the ad to continue"});
+ document.addEventListener("visibilitychange",()=>{if(active&&!visible())timer.textContent="Paused - return to Swiper and keep the ad visible"});
+ try{const until=Number(localStorage.getItem("swiper-ad-free-until")||0);if(until>Date.now())document.body.classList.add("swiper-no-ads");else localStorage.removeItem("swiper-ad-free-until")}catch{}
+})();
+</script></body></html>
 
 <style id="swiper-radio-mini-final-layout">
 /* Closed state is artwork only — no pill, text, empty frame, or stretched dock. */
