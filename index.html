@@ -4825,4 +4825,20 @@ body.screen-menu .home-info #swiperSiteFooter:not([hidden]) {
     padding-bottom: 12px;
   }
 }
+
+/* Offline mode must not make the homepage navigation dead. Keep every
+   control tappable; individual actions can report when a network is needed. */
+body.swiper-offline-mode .wrap button,
+body.swiper-offline-mode .wrap a,
+body.swiper-offline-mode .wrap input,
+body.swiper-offline-mode .wrap select,
+body.swiper-offline-mode .wrap textarea {
+  pointer-events: auto !important;
+  opacity: 1 !important;
+  filter: none !important;
+  cursor: pointer;
+}
+body.swiper-offline-mode #mainMenu .menu-buttons button:not(#menuPractice) {
+  cursor: pointer !important;
+}
 </style>
