@@ -1234,7 +1234,106 @@ body.swiper-no-ads .swiper-ad-rewards,body.swiper-no-ads #swiperHomepageAd,body.
 <body><script id="swiperWatchModeInit">(()=>{const mq=window.matchMedia("(max-width:260px) and (max-height:420px)");const apply=()=>{document.body.classList.toggle("swiper-watch-mode",mq.matches);document.documentElement.classList.toggle("swiper-watch-viewport",mq.matches)};apply();if(mq.addEventListener)mq.addEventListener("change",apply);else if(mq.addListener)mq.addListener(apply);window.addEventListener("orientationchange",apply,{passive:true});})();</script><div id="swiperReaderModeNotice" role="note" aria-label="Web view reminder">SWITCH BACK TO WEB VIEW FROM READING MODE</div>
 <div id="restrictedScreen" class="restricted-screen hidden" role="alert"><div class="restricted-card"><div class="restricted-mark">S</div><p class="eyebrow">SWIPER ACCOUNT STATUS</p><h1 id="restrictedTitle">Account restricted</h1><p id="restrictedText">This account cannot access Swiper right now.</p><p id="restrictedDetail" class="small"></p><a class="restrictedContact" href="mailto:messageswiper@gmail.com?subject=Swiper%20ban%20appeal">If you think this is a mistake, contact messageswiper@gmail.com</a><button id="restrictedLogout" class="primary">Sign out</button></div></div><audio id="swiperBgMusic" preload="auto" loop playsinline crossorigin="anonymous" aria-label="Swiper background music"><source src="https://raw.githubusercontent.com/Mystarnight-Extras/Swiper/main/1%20Hour%20Of%20Relaxed%20Scene-%5BAudioTrimmer.com%5D.mp3" type="audio/mpeg"></audio><div id="swiperLoading" role="status" aria-live="polite"><div class="swiper-loading-card"><div class="loading-brand">SWIPER</div><div class="loading-progress" role="img" aria-label="Loading animation"><span class="loading-step"></span><span class="loading-step"></span><span class="loading-step"></span><span class="loading-step"></span><span class="loading-step"></span><span class="loading-step"></span><span class="loading-step"></span><span class="loading-step"></span></div><div class="loading-caption" id="swiperLoadingCaption">LOADING...</div><div id="swiperFirstVisitCheck" class="swiper-first-visit-check" hidden><p>Quick security check — complete this once to enter Swiper.</p><div id="swiperFirstVisitTurnstile"></div><button class="primary" id="swiperFirstVisitContinue" type="button" disabled>Continue to Swiper</button></div></div></div><div class="wrap">
 <header class="top"><div class="brand"><div class="brand-copy"><div class="brand-title-row"><img class="swiper-header-logo" src="Images/Swiper%20Image%20Logo.jpg?v=20261119-3" alt="Swiper logo"><h1>SWIPER</h1></div><p>One move can save your run.</p></div></div><div class="status" id="accountStatus">Guest mode<br>Scores stay on this device</div></header>
-<section class="menu-screen" id="mainMenu"><div class="menu-profile" id="menuProfileCard"><div class="menu-profile-avatar" id="menuProfileAvatar">S</div><div class="menu-profile-copy"><div class="menu-profile-name" id="menuProfileName">Guest player</div><div class="menu-profile-username" id="menuProfileUsername">@sign-in-to-save</div><div class="menu-profile-rank" id="menuProfileRank">Games played: 0 total</div></div><button type="button" class="secondary menu-profile-edit" id="menuProfileEdit">Profile</button></div><div class="menu-tag"></div><div class="menu-logo">SWIPER</div><p></p><div class="menu-buttons"><button class="primary" id="menuPractice">Practice</button><button class="secondary" id="menuBot">Bot Play</button><button class="primary" id="menuQuick">Quick Play</button><button class="primary" id="menuCommunity">Community Levels</button><button class="primary" id="menuShop">Shop</button><button class="primary" id="menuScores">Leaderboard</button><details class="menu-more"><summary>More</summary><div class="menu-more-items"><button class="secondary" id="menuOnline">Online Lobbies</button><button class="secondary" id="menuAccount">Account</button><button class="secondary" id="menuAvatar">Avatar Editor</button><button class="secondary" id="menuFriends">Friends</button><button class="secondary" id="menuMessages">Messages</button><button class="secondary" id="menuTrade">Trade</button><button class="secondary" id="menuSong">Song</button><button class="secondary" id="menuSettings">Settings</button><button class="secondary" id="menuUpdates" type="button">Updates</button><button class="secondary" id="menuFeedback">Send feedback</button><a class="secondary menu-contact" id="menuContact" href="mailto:messageswiper@gmail.com?subject=Contact%20Swiper">Contact</a></div></details></div><div class="online-counter" id="onlineCounter" role="status" aria-live="polite"><span id="onlineCountText">Players online: checking…</span><button type="button" class="online-refresh" id="refreshOnline" aria-label="Refresh online players" title="Refresh online players">Refresh</button></div><div class="online-player-list" id="onlinePlayerList" aria-live="polite">Checking who is online…</div><p class="small" id="menuStatus">Create an account or sign in before playing.</p></section>
+<section class="menu-screen swiper-home-v3" id="mainMenu" aria-label="Swiper homepage">
+  <div class="swiper-home-sky" aria-hidden="true">
+    <span class="swiper-sprite sprite-a">S</span><span class="swiper-sprite sprite-b">S</span>
+    <span class="swiper-sprite sprite-c">S</span><span class="swiper-sprite sprite-d">S</span>
+    <span class="swiper-sprite sprite-e">S</span><span class="swiper-sprite sprite-f">S</span>
+    <span class="swiper-sprite sprite-g">S</span><span class="swiper-sprite sprite-h">S</span>
+    <span class="swiper-sprite sprite-i">S</span><span class="swiper-sprite sprite-j">S</span>
+  </div>
+
+  <div class="swiper-home-profile-row">
+    <div class="menu-profile" id="menuProfileCard">
+      <div class="menu-profile-avatar" id="menuProfileAvatar">S</div>
+      <div class="menu-profile-copy">
+        <div class="menu-profile-name" id="menuProfileName">Guest player</div>
+        <div class="menu-profile-username" id="menuProfileUsername">@sign-in-to-save</div>
+        <div class="menu-profile-rank" id="menuProfileRank">Games played: 0 total</div>
+      </div>
+      <button type="button" class="secondary menu-profile-edit" id="menuProfileEdit">Profile</button>
+    </div>
+  </div>
+
+  <div class="swiper-home-intro">
+    <div class="swiper-home-eyebrow">THE ARCADE IS YOURS</div>
+    <div class="swiper-home-wordmark" aria-label="Swiper">SWIPER</div>
+    <p>One move can save your run.</p>
+  </div>
+
+  <div class="swiper-home-main" id="swiperHomeMain">
+    <button class="swiper-home-play" id="swiperPlayOpen" type="button" aria-controls="swiperPlayPicker" aria-expanded="false">
+      <span class="swiper-play-icon" aria-hidden="true">▶</span>
+      <span class="swiper-play-copy"><strong>Play</strong><small>Choose your game mode</small></span>
+      <span class="swiper-play-arrow" aria-hidden="true">↗</span>
+    </button>
+    <div class="swiper-home-shortcuts" aria-label="Featured Swiper pages">
+      <button class="swiper-home-shortcut shortcut-settings" id="menuSettings" type="button">
+        <span class="shortcut-icon" aria-hidden="true">⚙</span>
+        <span class="shortcut-copy"><strong>Settings</strong><small>Make Swiper yours</small></span>
+        <span class="shortcut-arrow" aria-hidden="true">→</span>
+      </button>
+      <button class="swiper-home-shortcut shortcut-shop" id="menuShop" type="button">
+        <span class="shortcut-icon" aria-hidden="true">▣</span>
+        <span class="shortcut-copy"><strong>Shop</strong><small>Items and cosmetics</small></span>
+        <span class="shortcut-arrow" aria-hidden="true">→</span>
+      </button>
+      <button class="swiper-home-shortcut shortcut-leaderboard" id="menuScores" type="button">
+        <span class="shortcut-icon" aria-hidden="true">≋</span>
+        <span class="shortcut-copy"><strong>Leaderboard</strong><small>See the top players</small></span>
+        <span class="shortcut-arrow" aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <section class="swiper-play-picker" id="swiperPlayPicker" hidden aria-labelledby="swiperPlayTitle">
+    <div class="swiper-picker-header">
+      <div><div class="swiper-home-eyebrow">PICK YOUR CHALLENGE</div><h2 id="swiperPlayTitle">Where do you want to play?</h2><p>Choose a mode and jump straight in.</p></div>
+      <button class="swiper-picker-back" id="swiperPlayBack" type="button"><span aria-hidden="true">←</span> Home</button>
+    </div>
+    <div class="swiper-mode-grid">
+      <button class="swiper-mode-card mode-matchmaking" id="menuQuick" type="button">
+        <span class="mode-card-icon" aria-hidden="true">⇄</span><span class="mode-card-copy"><strong>Matchmaking</strong><small>Find players and compete online</small></span><span class="mode-card-arrow" aria-hidden="true">→</span>
+      </button>
+      <button class="swiper-mode-card mode-lobbies" id="menuOnline" type="button">
+        <span class="mode-card-icon" aria-hidden="true">▦</span><span class="mode-card-copy"><strong>Online Lobbies</strong><small>Create or join a room</small></span><span class="mode-card-arrow" aria-hidden="true">→</span>
+      </button>
+      <button class="swiper-mode-card mode-bot" id="menuBot" type="button">
+        <span class="mode-card-icon" aria-hidden="true">◉</span><span class="mode-card-copy"><strong>Bot Play</strong><small>Practice against a bot</small></span><span class="mode-card-arrow" aria-hidden="true">→</span>
+      </button>
+      <button class="swiper-mode-card mode-practice" id="menuPractice" type="button">
+        <span class="mode-card-icon" aria-hidden="true">⌁</span><span class="mode-card-copy"><strong>Practice</strong><small>Play at your own pace</small></span><span class="mode-card-arrow" aria-hidden="true">→</span>
+      </button>
+      <button class="swiper-mode-card mode-community" id="menuCommunity" type="button">
+        <span class="mode-card-icon" aria-hidden="true">▤</span><span class="mode-card-copy"><strong>Community Levels</strong><small>Discover player-made levels</small></span><span class="mode-card-arrow" aria-hidden="true">→</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="swiper-home-explore" aria-labelledby="swiperExploreTitle">
+    <div class="swiper-explore-heading">
+      <div><div class="swiper-home-eyebrow">YOUR SWIPER SPACE</div><h2 id="swiperExploreTitle">Explore Swiper</h2></div>
+      <p>Tap an icon to open a feature</p>
+    </div>
+    <div class="swiper-home-tools" id="swiperHomeTools">
+      <button class="swiper-launch" id="menuAccount" type="button"><span class="swiper-launch-icon" aria-hidden="true">◎</span><span class="swiper-launch-copy"><strong class="swiper-launch-title">Account</strong><small>Sign in and manage your account</small></span><span class="swiper-launch-arrow" aria-hidden="true">↗</span></button>
+      <button class="swiper-launch" id="menuAvatar" type="button"><span class="swiper-launch-icon" aria-hidden="true">◈</span><span class="swiper-launch-copy"><strong class="swiper-launch-title">Avatar Editor</strong><small>Customize your player look</small></span><span class="swiper-launch-arrow" aria-hidden="true">↗</span></button>
+      <button class="swiper-launch" id="menuFriends" type="button"><span class="swiper-launch-icon" aria-hidden="true">♧</span><span class="swiper-launch-copy"><strong class="swiper-launch-title">Friends</strong><small>Find and challenge friends</small></span><span class="swiper-launch-arrow" aria-hidden="true">↗</span></button>
+      <button class="swiper-launch" id="menuMessages" type="button"><span class="swiper-launch-icon" aria-hidden="true">▤</span><span class="swiper-launch-copy"><strong class="swiper-launch-title">Messages</strong><small>Open chats and group calls</small></span><span class="swiper-launch-arrow" aria-hidden="true">↗</span></button>
+      <button class="swiper-launch" id="menuTrade" type="button"><span class="swiper-launch-icon" aria-hidden="true">⇄</span><span class="swiper-launch-copy"><strong class="swiper-launch-title">Trade</strong><small>Trade collectible items</small></span><span class="swiper-launch-arrow" aria-hidden="true">↗</span></button>
+      <button class="swiper-launch" id="menuSong" type="button"><span class="swiper-launch-icon" aria-hidden="true">♫</span><span class="swiper-launch-copy"><strong class="swiper-launch-title">Song Player</strong><small>Play your own audio or video</small></span><span class="swiper-launch-arrow" aria-hidden="true">↗</span></button>
+      <button class="swiper-launch" id="menuUpdates" type="button"><span class="swiper-launch-icon" aria-hidden="true">✧</span><span class="swiper-launch-copy"><strong class="swiper-launch-title">Updates</strong><small>See what's new in Swiper</small></span><span class="swiper-launch-arrow" aria-hidden="true">↗</span></button>
+      <button class="swiper-launch" id="menuFeedback" type="button"><span class="swiper-launch-icon" aria-hidden="true">✎</span><span class="swiper-launch-copy"><strong class="swiper-launch-title">Send Feedback</strong><small>Tell us what you think</small></span><span class="swiper-launch-arrow" aria-hidden="true">↗</span></button>
+      <a class="swiper-launch swiper-launch-contact" id="menuContact" href="mailto:messageswiper@gmail.com?subject=Contact%20Swiper"><span class="swiper-launch-icon" aria-hidden="true">↗</span><span class="swiper-launch-copy"><strong class="swiper-launch-title">Contact</strong><small>Get in touch with Swiper</small></span><span class="swiper-launch-arrow" aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <div class="swiper-home-live">
+    <div class="online-counter" id="onlineCounter" role="status" aria-live="polite"><span id="onlineCountText">Players online: checking…</span><button type="button" class="online-refresh" id="refreshOnline" aria-label="Refresh online players" title="Refresh online players">↻</button></div>
+    <div class="online-player-list" id="onlinePlayerList" aria-live="polite">Checking who is online…</div>
+    <p class="small swiper-home-status" id="menuStatus">Create an account or sign in before playing.</p>
+  </div>
+</section>
 
 <section class="home-info" aria-labelledby="homeInfoTitle">
 <style>
@@ -4448,7 +4547,227 @@ body.playing-fullscreen .layout.view-game>main>.arena{flex:1 1 auto!important;mi
  refreshRewardStatus();
  try{const until=Number(localStorage.getItem("swiper-ad-free-until")||0);if(until>Date.now())document.body.classList.add("swiper-no-ads");else localStorage.removeItem("swiper-ad-free-until")}catch{}
 })();
-</script></body></html>
+</script>
+<style id="swiper-home-modern-v3">
+/* Swiper Home V3 — lightweight, responsive redesign */
+#mainMenu.swiper-home-v3{
+  position:relative!important;isolation:isolate;overflow:hidden;width:100%;max-width:1120px;
+  margin:0 auto;padding:clamp(14px,2.2vw,26px)!important;text-align:left!important;
+  border:1px solid #2b3547!important;border-radius:25px!important;
+  background:linear-gradient(145deg,#141b27 0%,#0e141e 58%,#111a27 100%)!important;
+  box-shadow:0 22px 70px #0005!important;color:#f4f7ff!important
+}
+#mainMenu.swiper-home-v3>*:not(.swiper-home-sky){position:relative;z-index:1}
+.swiper-home-sky{position:absolute!important;inset:0!important;z-index:0!important;overflow:hidden;pointer-events:none;contain:layout paint;opacity:.8}
+.swiper-sprite{position:absolute;display:block;color:#64d98d;font:700 42px/1 "Fredoka",sans-serif;
+  text-shadow:0 0 10px #37d87888,0 0 22px #37d87844;opacity:.2;user-select:none;will-change:transform;
+  animation:swiperSlowDrift 42s ease-in-out infinite}
+.sprite-a{left:4%;top:11%;font-size:clamp(38px,5vw,62px);animation-duration:46s}
+.sprite-b{right:8%;top:9%;font-size:clamp(42px,6vw,70px);animation-duration:52s;animation-delay:-17s}
+.sprite-c{left:24%;top:33%;font-size:36px;animation-duration:39s;animation-delay:-8s;opacity:.14}
+.sprite-d{right:28%;top:25%;font-size:30px;animation-duration:50s;animation-delay:-25s}
+.sprite-e{left:11%;bottom:17%;font-size:32px;animation-duration:55s;animation-delay:-12s}
+.sprite-f{right:17%;bottom:13%;font-size:47px;animation-duration:44s;animation-delay:-29s}
+.sprite-g{left:52%;top:8%;font-size:25px;animation-duration:49s;animation-delay:-31s}
+.sprite-h{right:42%;bottom:8%;font-size:34px;animation-duration:58s;animation-delay:-21s}
+.sprite-i{left:42%;top:57%;font-size:24px;animation-duration:45s;animation-delay:-5s}
+.sprite-j{right:4%;top:56%;font-size:27px;animation-duration:54s;animation-delay:-38s}
+@keyframes swiperSlowDrift{
+  0%,100%{transform:translate3d(0,0,0) rotate(-5deg);opacity:.15}
+  50%{transform:translate3d(16px,-19px,0) rotate(6deg);opacity:.38}
+}
+body.swiper-home-background-paused .swiper-sprite{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.swiper-sprite{animation:none!important;transform:none!important;opacity:.15!important}}
+/* Keep the familiar Swiper header, without a crown/icon mark. */
+.wrap>.top{position:relative;display:flex;align-items:center;justify-content:center;min-height:74px;margin-bottom:12px;padding:4px 0}
+.wrap>.top .brand{width:100%;justify-content:center;text-align:center;gap:0}
+.wrap>.top .brand-copy{text-align:center}
+.wrap>.top .brand-title-row{justify-content:center}
+.wrap>.top .swiper-header-logo{display:none!important}
+.wrap>.top .brand h1{font:700 clamp(34px,5vw,48px)/1 "Fredoka",sans-serif;letter-spacing:2px;color:#f7f9ff;text-shadow:0 5px 22px #0008}
+.wrap>.top .brand p{margin:5px 0 0;color:#9aa8bd;font-size:12px;letter-spacing:.35px}
+.wrap>.top .status{position:absolute;right:0;top:12px;max-width:175px;padding:8px 11px;border:1px solid #2b3547;border-radius:12px;background:#101722;color:#aab8ca;text-align:right;font-size:11px}
+.swiper-home-profile-row{display:flex;justify-content:flex-end;min-height:48px;margin-bottom:5px}
+#mainMenu .menu-profile{display:flex;align-items:center;gap:10px;width:auto;max-width:min(100%,390px);margin:0;padding:8px 10px;border:1px solid #2b3547;border-radius:15px;background:#0d141e;box-shadow:none}
+#mainMenu .menu-profile-avatar{width:34px;height:34px;flex:0 0 34px;border-radius:11px}
+#mainMenu .menu-profile-copy{min-width:0}
+#mainMenu .menu-profile-name{font-size:13px;font-weight:700;color:#f4f7ff}
+#mainMenu .menu-profile-username,#mainMenu .menu-profile-rank{font-size:10px;color:#9aa8bd}
+#mainMenu .menu-profile-edit{min-height:34px;padding:7px 11px;border-radius:10px;font-size:11px}
+.swiper-home-intro{text-align:center;margin:4px 0 20px}
+.swiper-home-eyebrow{font:700 9px/1.3 "Fredoka",sans-serif;letter-spacing:2.1px;color:#8fa1b9;text-transform:uppercase}
+.swiper-home-wordmark{font:700 clamp(34px,6vw,54px)/1.02 "Fredoka",sans-serif;letter-spacing:1.5px;color:#f7f9ff;text-shadow:0 5px 22px #0008}
+.swiper-home-intro p{margin:7px 0 0;color:#9aa8bd;font-size:13px}
+.swiper-home-main{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(240px,.88fr);gap:14px;align-items:stretch}
+.swiper-home-play{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:226px;padding:22px;border:1px solid #45617f;border-radius:21px;
+ background:radial-gradient(ellipse at 50% -20%,#334b68 0,#202d40 42%,#151d2a 100%);color:#f7f9ff;box-shadow:inset 0 1px #ffffff12,0 12px 35px #0004;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.swiper-home-play:hover{transform:translateY(-2px);border-color:#76a8d9;box-shadow:inset 0 1px #ffffff17,0 17px 40px #0006,0 0 0 3px #6ba4d51b}
+.swiper-play-icon{display:grid;place-items:center;width:66px;height:66px;padding-left:5px;border:1px solid #7599c4;border-radius:22px;background:linear-gradient(145deg,#5d82af,#345273);color:white;font-size:28px;box-shadow:0 9px 26px #050a13aa}
+.swiper-play-copy{display:grid;gap:4px}
+.swiper-play-copy strong{font:700 clamp(27px,3.8vw,36px)/1 "Fredoka",sans-serif}
+.swiper-play-copy small{color:#b3c2d5;font-size:12px;font-weight:500}
+.swiper-play-arrow{position:absolute;right:19px;bottom:17px;color:#a9c8e9;font-size:21px;transition:transform .2s ease}
+.swiper-home-play:hover .swiper-play-arrow{transform:translate(3px,-3px)}
+.swiper-home-shortcuts{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:10px}
+.swiper-home-shortcut{display:flex;align-items:center;gap:12px;min-width:0;min-height:66px;padding:11px 14px;border:1px solid #2d3a4e;border-radius:16px;background:linear-gradient(120deg,#1b2533,#121a26);color:#f4f7ff;text-align:left;transition:transform .2s ease,border-color .2s ease,background .2s ease}
+.swiper-home-shortcut:hover{transform:translateX(-2px);border-color:#597595;background:linear-gradient(120deg,#202d40,#151f2d)}
+.shortcut-icon{display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;border:1px solid #3c506b;border-radius:13px;background:#26364a;color:#c4dcf6;font-size:23px}
+.shortcut-shop .shortcut-icon{background:#302b27;border-color:#66543a;color:#efd19a}
+.shortcut-leaderboard .shortcut-icon{background:#26303d;border-color:#4c627d;color:#bdd4ef}
+.shortcut-copy,.swiper-launch-copy,.mode-card-copy{display:grid;gap:3px;min-width:0;flex:1}
+.shortcut-copy strong{font-size:17px;font-weight:700}
+.shortcut-copy small{font-size:10px;color:#9aa8bd;font-weight:500}
+.shortcut-arrow{color:#91a7c2;font-size:19px}
+.swiper-home-explore{margin-top:22px;padding-top:17px;border-top:1px solid #263243}
+.swiper-explore-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 1px 11px}
+.swiper-explore-heading h2{margin:4px 0 0;font-size:18px;font-weight:700;color:#f4f7ff}
+.swiper-explore-heading p{margin:0;color:#8493a9;font-size:11px}
+.swiper-home-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.swiper-launch{position:relative;display:flex;align-items:center;gap:10px;min-width:0;min-height:62px;padding:9px 10px;border:1px solid #2a3546;border-radius:14px;background:linear-gradient(145deg,#171f2c,#111823);color:#f4f7ff;text-align:left;text-decoration:none;overflow:hidden;transition:transform .22s ease,border-color .22s ease,background .22s ease;cursor:pointer}
+.swiper-launch:hover{border-color:#526b88;background:linear-gradient(145deg,#202c3c,#151e2b);transform:translateY(-1px)}
+.swiper-launch-icon{position:relative;display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border:1px solid #394c65;border-radius:12px;background:#202e40;color:#b9d2ed;font:600 21px/1 "Fredoka",sans-serif;transition:transform .32s cubic-bezier(.2,1.4,.35,1),background .22s ease,box-shadow .22s ease}
+.swiper-launch-copy{transition:transform .32s cubic-bezier(.2,1.4,.35,1)}
+.swiper-launch-title{font-size:13px;font-weight:700;line-height:1.1;color:#f4f7ff}
+.swiper-launch-copy small{font-size:9px;line-height:1.25;color:#8f9db2;font-weight:500}
+.swiper-launch-arrow{color:#748aa6;font-size:16px;transition:transform .32s cubic-bezier(.2,1.4,.35,1),color .2s ease}
+.swiper-launch.is-activating{border-color:#81a8d1;background:linear-gradient(110deg,#263b52,#172333);box-shadow:0 0 0 3px #6e9dcc20,0 10px 24px #0005}
+.swiper-launch.is-activating .swiper-launch-icon{transform:scale(1.17) rotate(-7deg);background:#385878;box-shadow:0 0 0 7px #73a8da18,0 5px 20px #6da4d944}
+.swiper-launch.is-activating .swiper-launch-copy{animation:swiperLaunchName .48s cubic-bezier(.18,1.3,.3,1) both}
+.swiper-launch.is-activating .swiper-launch-arrow{transform:translateX(5px);color:#c6def7}
+@keyframes swiperLaunchName{0%{opacity:.35;transform:translateX(-11px) scale(.94)}60%{opacity:1;transform:translateX(3px) scale(1.035)}100%{opacity:1;transform:translateX(0) scale(1)}}
+.swiper-home-live{display:flex;flex-direction:column;align-items:center;gap:3px;margin-top:15px}
+#mainMenu .online-counter{margin:0;padding:6px 12px;border:1px solid #2a3546;border-radius:999px;background:#0d141e;color:#c2cede;font-size:11px}
+#mainMenu .online-refresh{width:25px;height:25px;min-height:25px;padding:0;border:1px solid #303e53!important;border-radius:50%!important;background:#172231!important;color:#b2c8e1!important;font-size:16px!important}
+#mainMenu .online-player-list{margin:2px auto 0;color:#8290a5;font-size:10px}
+#mainMenu .swiper-home-status{min-height:15px;margin:3px 0 0;text-align:center;font-size:10px;color:#8392a8}
+.swiper-play-picker{margin:0 0 2px;padding:20px;border:1px solid #354a64;border-radius:20px;background:linear-gradient(145deg,#182333,#101722);box-shadow:0 16px 45px #0005;opacity:0;transform:translateY(10px) scale(.985);transition:opacity .25s ease,transform .32s cubic-bezier(.2,1.2,.3,1)}
+.swiper-play-picker[hidden]{display:none!important}
+.swiper-play-picker.is-visible{opacity:1;transform:translateY(0) scale(1)}
+.swiper-picker-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+.swiper-picker-header h2{margin:4px 0 2px;font-size:clamp(19px,3vw,25px)}
+.swiper-picker-header p{margin:0;color:#95a4b9;font-size:11px}
+.swiper-picker-back{display:flex;align-items:center;gap:8px;flex:0 0 auto;min-height:40px;padding:8px 13px;border:1px solid #35475e;border-radius:12px;background:#1a2635;color:#dce8f6;font-size:12px}
+.swiper-mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.swiper-mode-card{display:flex;align-items:center;gap:12px;min-width:0;min-height:76px;padding:12px;border:1px solid #2c3b50;border-radius:15px;background:linear-gradient(140deg,#1a2636,#121b28);color:#f4f7ff;text-align:left;transition:transform .2s ease,border-color .2s ease,background .2s ease}
+.swiper-mode-card:hover{transform:translateY(-2px);border-color:#6f94bb;background:linear-gradient(140deg,#24364d,#172333)}
+.mode-card-icon{display:grid;place-items:center;width:44px;height:44px;flex:0 0 44px;border:1px solid #3d5572;border-radius:14px;background:#273950;color:#c5def8;font-size:22px}
+.mode-matchmaking .mode-card-icon{color:#b9d5f5}
+.mode-lobbies .mode-card-icon{color:#afc8da}
+.mode-bot .mode-card-icon{color:#d6c18e}
+.mode-practice .mode-card-icon{color:#b6c9bb}
+.mode-community .mode-card-icon{color:#b7c5dc}
+.mode-card-copy strong{font-size:14px;line-height:1.15}
+.mode-card-copy small{font-size:10px;line-height:1.25;color:#95a4b9;font-weight:500}
+.mode-card-arrow{margin-left:auto;color:#8fa8c4;font-size:18px}
+#mainMenu.is-play-open .swiper-home-main,#mainMenu.is-play-open .swiper-home-explore,#mainMenu.is-play-open .swiper-home-live{display:none!important}
+#mainMenu.is-play-open .swiper-play-picker{display:block!important}
+#mainMenu.is-play-open .swiper-play-picker[hidden]{display:block!important}
+#mainMenu.is-play-open .swiper-home-intro{margin-bottom:14px}
+#mainMenu.is-play-open .swiper-home-profile-row{margin-bottom:9px}
+#mainMenu.is-play-open .swiper-home-wordmark{font-size:clamp(29px,4vw,42px)}
+/* Keep a dynamically inserted Report an Issue action inside the new icon grid. */
+#swiperHomeTools>#menuReportIssue{display:flex;align-items:center;gap:10px;min-height:62px;padding:9px 10px;border:1px solid #2a3546;border-radius:14px;background:linear-gradient(145deg,#171f2c,#111823);color:#f4f7ff;text-align:left}
+@media(min-width:761px) and (orientation:landscape){
+  #mainMenu.swiper-home-v3{padding:18px 24px!important}
+  .swiper-home-intro{margin:0 0 14px}
+  .swiper-home-main{grid-template-columns:minmax(0,1.14fr) minmax(270px,.86fr)}
+  .swiper-home-play{min-height:194px}
+  .swiper-home-explore{margin-top:18px;padding-top:14px}
+  .swiper-home-tools{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .swiper-launch{min-height:56px}
+}
+@media(max-width:760px){
+  .wrap>.top{min-height:68px;padding-bottom:22px}
+  .wrap>.top .status{top:auto;right:50%;bottom:0;transform:translateX(50%);max-width:none;width:max-content;max-width:90%;padding:4px 9px;font-size:9px;white-space:nowrap}
+  #mainMenu.swiper-home-v3{padding:13px!important;border-radius:20px!important}
+  .swiper-home-main{grid-template-columns:1fr;gap:10px}
+  .swiper-home-play{min-height:144px;flex-direction:row;justify-content:flex-start;padding:16px 20px}
+  .swiper-play-icon{width:55px;height:55px;flex:0 0 55px;border-radius:18px;font-size:23px}
+  .swiper-play-copy{justify-items:start}
+  .swiper-home-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto;gap:7px}
+  .swiper-home-shortcut{min-height:74px;flex-direction:column;justify-content:center;gap:5px;padding:8px 5px;text-align:center}
+  .shortcut-icon{width:34px;height:34px;flex-basis:34px;border-radius:11px;font-size:19px}
+  .shortcut-copy strong{font-size:12px}
+  .shortcut-copy small,.shortcut-arrow{display:none}
+  .swiper-home-tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .swiper-launch{min-height:58px;padding:8px}
+  .swiper-launch-icon{width:34px;height:34px;flex-basis:34px;font-size:18px}
+  .swiper-launch-title{font-size:12px}
+  .swiper-launch-copy small{font-size:8px}
+  .swiper-explore-heading p{display:none}
+}
+@media(max-width:430px){
+  .swiper-mode-grid{grid-template-columns:1fr}
+  .swiper-picker-header{align-items:flex-start}
+  .swiper-picker-back{padding:8px 9px;font-size:11px}
+  .swiper-play-picker{padding:14px}
+  .swiper-home-tools{grid-template-columns:1fr}
+  .swiper-launch{min-height:55px}
+}
+</style>
+
+<script id="swiper-home-modern-v3-script">
+(()=>{
+  const home=document.getElementById("mainMenu");
+  const playButton=document.getElementById("swiperPlayOpen");
+  const picker=document.getElementById("swiperPlayPicker");
+  const backButton=document.getElementById("swiperPlayBack");
+  if(!home||!playButton||!picker||!backButton)return;
+
+  const openPicker=()=>{
+    picker.hidden=false;
+    home.classList.add("is-play-open");
+    playButton.setAttribute("aria-expanded","true");
+    requestAnimationFrame(()=>picker.classList.add("is-visible"));
+  };
+  const closePicker=()=>{
+    picker.classList.remove("is-visible");
+    home.classList.remove("is-play-open");
+    playButton.setAttribute("aria-expanded","false");
+    picker.hidden=true;
+  };
+  playButton.addEventListener("click",openPicker);
+  backButton.addEventListener("click",closePicker);
+
+  /* Let the selected mode's original Swiper event handler run after closing the picker. */
+  document.addEventListener("click",(event)=>{
+    if(event.target.closest("#swiperPlayPicker .swiper-mode-card"))closePicker();
+  },true);
+
+  /* A quick icon pop followed by a springing label, then the existing navigation handler. */
+  document.addEventListener("click",(event)=>{
+    const item=event.target.closest(".swiper-launch");
+    if(!item)return;
+    if(item.dataset.swiperFire==="1"){delete item.dataset.swiperFire;return;}
+    event.preventDefault();
+    event.stopPropagation();
+    if(item.dataset.swiperAnimating==="1")return;
+    item.dataset.swiperAnimating="1";
+    item.classList.remove("is-activating");
+    void item.offsetWidth;
+    item.classList.add("is-activating");
+    const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.setTimeout(()=>{
+      item.dataset.swiperFire="1";
+      item.click();
+      delete item.dataset.swiperAnimating;
+      window.setTimeout(()=>item.classList.remove("is-activating"),180);
+    },reduced?0:390);
+  },true);
+
+  /* Keep the existing dynamically-added issue reporting control in the same visual system. */
+  const issueButton=document.getElementById("menuReportIssue");
+  if(issueButton){
+    issueButton.classList.add("swiper-launch");
+    issueButton.innerHTML='<span class="swiper-launch-icon" aria-hidden="true">!</span><span class="swiper-launch-copy"><strong class="swiper-launch-title">Report an issue</strong><small>Tell us about a problem</small></span><span class="swiper-launch-arrow" aria-hidden="true">↗</span>';
+  }
+
+  const updateBackgroundMotion=()=>document.body.classList.toggle("swiper-home-background-paused",document.hidden);
+  document.addEventListener("visibilitychange",updateBackgroundMotion,{passive:true});
+  updateBackgroundMotion();
+})();
+</script>
+</body></html>
 
 <style id="swiper-radio-mini-final-layout">
 /* Closed state is artwork only — no pill, text, empty frame, or stretched dock. */
