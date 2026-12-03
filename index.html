@@ -6042,7 +6042,14 @@ body.swiper-practice-only #mainMenu.swiper-home-v6 #menuReportIssue{
  window.addEventListener("click",event=>{
   const target=event.target instanceof Element?event.target:null,item=target?.closest(selector);
   if(!item||!home.contains(item)){collapseOthers(null);return}
-  if(item.dataset.swiperArmed==="1")return;
+  if(item.dataset.swiperArmed==="1"){
+   delete item.dataset.swiperArmed;
+   item.classList.remove("is-expanded");
+   item.setAttribute("aria-expanded","false");
+   const label=labelFor(item);
+   if(label)item.setAttribute("aria-label",label.textContent.replace(/\\s+/g," ").trim());
+   return;
+  }
   event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();expand(item);
  },true);
  const moreToggle=home.querySelector("#swiperMoreToggle"),moreContent=home.querySelector("#swiperHomeMoreContent");
