@@ -5636,3 +5636,77 @@ body.screen-menu .wrap>header,body.screen-menu .wrap>.layout,body.screen-menu .w
 #mainMenu.swiper-home-v6 .v6-feature:hover,#mainMenu.swiper-home-v6 .v6-primary-action:hover,#mainMenu.swiper-home-v6 .v6-mode:hover{filter:brightness(1.12)!important}
 @media(prefers-reduced-motion:reduce){#mainMenu.swiper-home-v6 .v6-label,#mainMenu.swiper-home-v6 .mode-card-copy{transition:none!important}}
 </style>
+<style id="swiper-home-navigation-recovery-fix">
+/* Offline/practice fallback must not disable the homepage's navigation deck.
+   Game restrictions remain scoped to the game; menus and utility pages stay usable. */
+body.swiper-offline-mode #mainMenu.swiper-home-v6 button,
+body.swiper-offline-mode #mainMenu.swiper-home-v6 a,
+body.swiper-practice-only #mainMenu.swiper-home-v6 button,
+body.swiper-practice-only #mainMenu.swiper-home-v6 a{
+  filter:none!important;
+  opacity:1!important;
+  pointer-events:auto!important;
+  cursor:pointer!important;
+}
+body.swiper-offline-mode #mainMenu.swiper-home-v6 .v6-play,
+body.swiper-offline-mode #mainMenu.swiper-home-v6 .v6-primary-action,
+body.swiper-offline-mode #mainMenu.swiper-home-v6 .v6-feature,
+body.swiper-offline-mode #mainMenu.swiper-home-v6 .v6-mode,
+body.swiper-offline-mode #mainMenu.swiper-home-v6 .v6-resource,
+body.swiper-offline-mode #mainMenu.swiper-home-v6 #menuReportIssue,
+body.swiper-practice-only #mainMenu.swiper-home-v6 .v6-play,
+body.swiper-practice-only #mainMenu.swiper-home-v6 .v6-primary-action,
+body.swiper-practice-only #mainMenu.swiper-home-v6 .v6-feature,
+body.swiper-practice-only #mainMenu.swiper-home-v6 .v6-mode,
+body.swiper-practice-only #mainMenu.swiper-home-v6 .v6-resource,
+body.swiper-practice-only #mainMenu.swiper-home-v6 #menuReportIssue{
+  filter:none!important;
+  opacity:1!important;
+  pointer-events:auto!important;
+  cursor:pointer!important;
+  color:#fff!important;
+}
+
+/* Force the intended colors even when a recovery class has been added. */
+#mainMenu.swiper-home-v6 .v6-play{
+  background:linear-gradient(145deg,#4be72d 0%,#18bf22 46%,#07851c 100%)!important;
+}
+#mainMenu.swiper-home-v6 .feature-settings{
+  background:linear-gradient(120deg,#1688fa,#0750bd)!important;border-color:#55a9ff!important;
+}
+#mainMenu.swiper-home-v6 .feature-shop{
+  background:linear-gradient(120deg,#b20af0,#5d12c9)!important;border-color:#d18cff!important;
+}
+#mainMenu.swiper-home-v6 .feature-leaderboard{
+  background:linear-gradient(120deg,#ffa326,#d6530a)!important;border-color:#ffd078!important;
+}
+#mainMenu.swiper-home-v6 .feature-account{background:linear-gradient(120deg,#526f96,#263b59)!important;border-color:#a8c4e9!important}
+#mainMenu.swiper-home-v6 .feature-avatar{background:linear-gradient(120deg,#c65e9f,#74336e)!important;border-color:#f0b4dc!important}
+#mainMenu.swiper-home-v6 .feature-friends{background:linear-gradient(120deg,#16b9b0,#08645f)!important;border-color:#72e5d8!important}
+#mainMenu.swiper-home-v6 .feature-messages{background:linear-gradient(120deg,#6a86f0,#303d8d)!important;border-color:#a9baff!important}
+#mainMenu.swiper-home-v6 .feature-trade{background:linear-gradient(120deg,#dc913c,#70421f)!important;border-color:#ffce8d!important}
+#mainMenu.swiper-home-v6 .feature-song{background:linear-gradient(120deg,#a577e6,#50327e)!important;border-color:#d6b6ff!important}
+#mainMenu.swiper-home-v6 .feature-updates{background:linear-gradient(120deg,#318fbd,#164a73)!important;border-color:#92d3fa!important}
+#mainMenu.swiper-home-v6 .feature-feedback{background:linear-gradient(120deg,#899db3,#3f4d60)!important;border-color:#c0d0e1!important}
+#mainMenu.swiper-home-v6 .feature-contact{background:linear-gradient(120deg,#20b69b,#125a51)!important;border-color:#8ce9d7!important}
+#mainMenu.swiper-home-v6 .feature-report{background:linear-gradient(120deg,#e65e70,#792e3f)!important;border-color:#ff9eaa!important}
+#mainMenu.swiper-home-v6 .mode-matchmaking{background:linear-gradient(145deg,#2188ed,#124d86)!important;border-color:#7ac2ff!important}
+#mainMenu.swiper-home-v6 .mode-lobbies{background:linear-gradient(145deg,#718ca9,#27384b)!important;border-color:#bdcfe2!important}
+#mainMenu.swiper-home-v6 .mode-bot{background:linear-gradient(145deg,#a77be8,#51357e)!important;border-color:#d9baff!important}
+#mainMenu.swiper-home-v6 .mode-practice{background:linear-gradient(145deg,#2bcf7e,#075f43)!important;border-color:#7df0ad!important}
+#mainMenu.swiper-home-v6 .mode-community{background:linear-gradient(145deg,#efa83f,#81450f)!important;border-color:#ffd38a!important}
+#mainMenu.swiper-home-v6 .v6-icon,
+#mainMenu.swiper-home-v6 .mode-card-icon{color:#fff!important;filter:none!important}
+#mainMenu.swiper-home-v6 .v6-label,
+#mainMenu.swiper-home-v6 .mode-card-copy strong{color:#fff!important}
+
+/* Keep profile's edit control icon-first too. */
+#mainMenu.swiper-home-v6 .v6-profile .menu-profile-edit>span:last-child{
+  display:block;overflow:hidden;max-width:0;width:0;opacity:0;white-space:nowrap;
+  transition:max-width .4s ease,width .4s ease,opacity .2s ease;
+}
+#mainMenu.swiper-home-v6 .v6-profile .menu-profile-edit.is-expanded>span:last-child{
+  max-width:90px;width:auto;opacity:1;
+}
+#mainMenu.swiper-home-v6 .v6-profile .menu-profile-edit:not(.is-expanded){gap:0;padding-left:6px;padding-right:6px}
+</style>
