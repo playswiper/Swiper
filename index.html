@@ -1279,7 +1279,7 @@ body.swiper-no-ads .swiper-ad-rewards,body.swiper-no-ads #swiperHomepageAd,body.
         <span class="shortcut-arrow" aria-hidden="true">→</span>
       </button>
       <button class="swiper-home-shortcut shortcut-leaderboard" id="menuScores" type="button">
-        <span class="shortcut-icon" aria-hidden="true">≋</span>
+        <span class="shortcut-icon" aria-hidden="true">▥</span>
         <span class="shortcut-copy"><strong>Leaderboard</strong><small>See the top players</small></span>
         <span class="shortcut-arrow" aria-hidden="true">→</span>
       </button>
@@ -1312,19 +1312,19 @@ body.swiper-no-ads .swiper-ad-rewards,body.swiper-no-ads #swiperHomepageAd,body.
 
   <section class="swiper-home-explore" aria-labelledby="swiperExploreTitle">
     <div class="swiper-explore-heading">
-      <div><div class="swiper-home-eyebrow">YOUR SWIPER SPACE</div><h2 id="swiperExploreTitle">Explore Swiper</h2></div>
-      <p>Tap an icon to open a feature</p>
+      <div><div class="swiper-home-eyebrow">YOUR SWIPER SPACE</div><h2 id="swiperExploreTitle">Swiper features</h2></div>
+      <p>Choose an icon to open a feature</p>
     </div>
     <div class="swiper-home-tools" id="swiperHomeTools">
-      <button class="swiper-launch" id="menuAccount" type="button"><span class="swiper-launch-icon" aria-hidden="true">◎</span><span class="swiper-launch-copy"><strong class="swiper-launch-title">Account</strong><small>Sign in and manage your account</small></span><span class="swiper-launch-arrow" aria-hidden="true">↗</span></button>
+      <button class="swiper-launch" id="menuAccount" type="button"><span class="swiper-launch-icon" aria-hidden="true">●</span><span class="swiper-launch-copy"><strong class="swiper-launch-title">Account</strong><small>Sign in and manage your account</small></span><span class="swiper-launch-arrow" aria-hidden="true">↗</span></button>
       <button class="swiper-launch" id="menuAvatar" type="button"><span class="swiper-launch-icon" aria-hidden="true">◈</span><span class="swiper-launch-copy"><strong class="swiper-launch-title">Avatar Editor</strong><small>Customize your player look</small></span><span class="swiper-launch-arrow" aria-hidden="true">↗</span></button>
       <button class="swiper-launch" id="menuFriends" type="button"><span class="swiper-launch-icon" aria-hidden="true">♧</span><span class="swiper-launch-copy"><strong class="swiper-launch-title">Friends</strong><small>Find and challenge friends</small></span><span class="swiper-launch-arrow" aria-hidden="true">↗</span></button>
-      <button class="swiper-launch" id="menuMessages" type="button"><span class="swiper-launch-icon" aria-hidden="true">▤</span><span class="swiper-launch-copy"><strong class="swiper-launch-title">Messages</strong><small>Open chats and group calls</small></span><span class="swiper-launch-arrow" aria-hidden="true">↗</span></button>
+      <button class="swiper-launch" id="menuMessages" type="button"><span class="swiper-launch-icon" aria-hidden="true">▱</span><span class="swiper-launch-copy"><strong class="swiper-launch-title">Messages</strong><small>Open chats and group calls</small></span><span class="swiper-launch-arrow" aria-hidden="true">↗</span></button>
       <button class="swiper-launch" id="menuTrade" type="button"><span class="swiper-launch-icon" aria-hidden="true">⇄</span><span class="swiper-launch-copy"><strong class="swiper-launch-title">Trade</strong><small>Trade collectible items</small></span><span class="swiper-launch-arrow" aria-hidden="true">↗</span></button>
       <button class="swiper-launch" id="menuSong" type="button"><span class="swiper-launch-icon" aria-hidden="true">♫</span><span class="swiper-launch-copy"><strong class="swiper-launch-title">Song Player</strong><small>Play your own audio or video</small></span><span class="swiper-launch-arrow" aria-hidden="true">↗</span></button>
-      <button class="swiper-launch" id="menuUpdates" type="button"><span class="swiper-launch-icon" aria-hidden="true">✧</span><span class="swiper-launch-copy"><strong class="swiper-launch-title">Updates</strong><small>See what's new in Swiper</small></span><span class="swiper-launch-arrow" aria-hidden="true">↗</span></button>
+      <button class="swiper-launch" id="menuUpdates" type="button"><span class="swiper-launch-icon" aria-hidden="true">↻</span><span class="swiper-launch-copy"><strong class="swiper-launch-title">Updates</strong><small>See what's new in Swiper</small></span><span class="swiper-launch-arrow" aria-hidden="true">↗</span></button>
       <button class="swiper-launch" id="menuFeedback" type="button"><span class="swiper-launch-icon" aria-hidden="true">✎</span><span class="swiper-launch-copy"><strong class="swiper-launch-title">Send Feedback</strong><small>Tell us what you think</small></span><span class="swiper-launch-arrow" aria-hidden="true">↗</span></button>
-      <a class="swiper-launch swiper-launch-contact" id="menuContact" href="mailto:messageswiper@gmail.com?subject=Contact%20Swiper"><span class="swiper-launch-icon" aria-hidden="true">↗</span><span class="swiper-launch-copy"><strong class="swiper-launch-title">Contact</strong><small>Get in touch with Swiper</small></span><span class="swiper-launch-arrow" aria-hidden="true">↗</span></a>
+      <a class="swiper-launch swiper-launch-contact" id="menuContact" href="mailto:messageswiper@gmail.com?subject=Contact%20Swiper"><span class="swiper-launch-icon" aria-hidden="true">✉</span><span class="swiper-launch-copy"><strong class="swiper-launch-title">Contact</strong><small>Get in touch with Swiper</small></span><span class="swiper-launch-arrow" aria-hidden="true">↗</span></a>
     </div>
   </section>
 
@@ -4723,6 +4723,135 @@ body.swiper-home-background-paused .swiper-sprite{animation-play-state:paused!im
   .swiper-home-tools{grid-template-columns:1fr}
   .swiper-launch{min-height:55px}
 }
+
+/* Swiper Home V4 — premium feature deck and iPad-landscape composition. */
+#mainMenu.swiper-home-v3{
+  max-width:1240px!important;border-color:#303c50!important;
+  background:
+    radial-gradient(ellipse at 12% 4%,#25344955 0,transparent 34%),
+    radial-gradient(ellipse at 90% 82%,#26324644 0,transparent 38%),
+    linear-gradient(145deg,#111722 0%,#0c111a 58%,#111925 100%)!important;
+  box-shadow:0 24px 70px #0008,inset 0 1px #ffffff08!important;
+}
+.swiper-home-sky{opacity:.62!important}
+.swiper-sprite{
+  color:#91a5bf!important;text-shadow:0 0 12px #7894b622!important;
+  opacity:.13!important;will-change:auto!important;animation-duration:96s!important;
+}
+.sprite-a{animation-duration:104s!important}.sprite-b{animation-duration:112s!important}
+.sprite-c{animation-duration:88s!important}.sprite-d{animation-duration:108s!important}
+.sprite-e{animation-duration:116s!important}.sprite-f{animation-duration:92s!important}
+.sprite-g{animation-duration:110s!important}.sprite-h{animation-duration:118s!important}
+.sprite-i{animation-duration:90s!important}.sprite-j{animation-duration:106s!important}
+@keyframes swiperSlowDrift{
+  0%,100%{transform:translate3d(0,0,0) rotate(-4deg);opacity:.09}
+  50%{transform:translate3d(10px,-11px,0) rotate(4deg);opacity:.22}
+}
+.wrap>.top .brand h1{color:#f5f7fb!important;letter-spacing:2.4px!important;text-shadow:0 5px 24px #000a!important}
+.wrap>.top .brand p{color:#98a7bb!important}
+#mainMenu .swiper-home-wordmark{letter-spacing:2.2px;text-shadow:0 6px 26px #000a}
+#mainMenu .swiper-home-play{
+  border-color:#536b89;
+  background:radial-gradient(ellipse at 18% 0%,#40587566,transparent 48%),linear-gradient(145deg,#1d2939,#121a26 68%,#101722);
+}
+#mainMenu .swiper-play-icon{
+  border-color:#7895b9;background:linear-gradient(145deg,#55769e,#2c435f);
+  box-shadow:0 9px 25px #0009,inset 0 1px #ffffff22;
+}
+#mainMenu .swiper-home-shortcut{border-color:#303e52;background:linear-gradient(145deg,#171f2c,#101722)}
+#mainMenu .shortcut-icon{border-color:#40536e;background:#202d3f;color:#c5d7ed}
+#mainMenu .shortcut-settings .shortcut-icon{color:#b8c8dc}
+#mainMenu .shortcut-shop .shortcut-icon{background:#2b261e;border-color:#62513a;color:#dfc48f}
+#mainMenu .shortcut-leaderboard .shortcut-icon{background:#202b3b;border-color:#536d8e;color:#c4d9f2}
+#mainMenu .swiper-home-explore{margin-top:20px;padding-top:17px;border-top-color:#273448}
+#mainMenu .swiper-explore-heading h2{font-size:19px;letter-spacing:.1px}
+#mainMenu .swiper-home-tools{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#mainMenu .swiper-launch{
+  min-height:66px;padding:10px 12px;border-color:#2d394b;
+  background:linear-gradient(145deg,#151d29,#0e141e);box-shadow:inset 0 1px #ffffff07;
+}
+#mainMenu .swiper-launch:hover{border-color:#667f9f;background:linear-gradient(145deg,#202d3f,#121b28);box-shadow:0 9px 24px #0005}
+#mainMenu .swiper-launch-icon{
+  width:42px;height:42px;flex-basis:42px;border:1px solid #40536c;border-radius:13px;
+  background:linear-gradient(145deg,#26374b,#172333);color:#c3d7ef;font-size:21px;
+  box-shadow:inset 0 1px #ffffff12;
+}
+#mainMenu #menuShop .swiper-launch-icon,#mainMenu #menuTrade .swiper-launch-icon{
+  color:#e0c58d;border-color:#6a573c;background:linear-gradient(145deg,#332d23,#201c18);
+}
+#mainMenu #menuUpdates .swiper-launch-icon,#mainMenu #menuFeedback .swiper-launch-icon{
+  color:#c2cddd;border-color:#4a586b;background:linear-gradient(145deg,#2a3544,#1a2330);
+}
+#mainMenu .swiper-launch-copy{gap:0;min-width:0}
+#mainMenu .swiper-launch-copy small{display:none!important}
+#mainMenu .swiper-launch-title{font-size:13px;line-height:1.2;letter-spacing:.05px}
+#mainMenu .swiper-launch-arrow{margin-left:auto;color:#8398b3}
+#mainMenu .swiper-launch:after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:linear-gradient(112deg,transparent 23%,#ffffff19 48%,transparent 72%);transform:translateX(-115%);
+}
+#mainMenu .swiper-launch.is-activating,#mainMenu .swiper-home-shortcut.is-activating,
+#mainMenu .swiper-home-play.is-activating,#mainMenu .swiper-mode-card.is-activating{
+  border-color:#91b4dc!important;background:linear-gradient(110deg,#263a52,#172435)!important;
+  box-shadow:0 0 0 3px #86add52b,0 14px 30px #0007!important;
+}
+#mainMenu .swiper-launch.is-activating:after{animation:swiperHomeSheen .68s ease-out both}
+#mainMenu .swiper-launch.is-activating .swiper-launch-icon,
+#mainMenu .swiper-home-shortcut.is-activating .shortcut-icon,
+#mainMenu .swiper-home-play.is-activating .swiper-play-icon,
+#mainMenu .swiper-mode-card.is-activating .mode-card-icon{animation:swiperHomeIconPop .56s cubic-bezier(.16,1.35,.3,1) both}
+#mainMenu .swiper-launch.is-activating .swiper-launch-copy,
+#mainMenu .swiper-home-shortcut.is-activating .shortcut-copy,
+#mainMenu .swiper-home-play.is-activating .swiper-play-copy,
+#mainMenu .swiper-mode-card.is-activating .mode-card-copy{animation:swiperHomeNameBounce .56s cubic-bezier(.16,1.35,.3,1) both}
+#mainMenu .swiper-launch.is-activating .swiper-launch-title,
+#mainMenu .swiper-home-shortcut.is-activating .shortcut-copy strong,
+#mainMenu .swiper-home-play.is-activating .swiper-play-copy strong,
+#mainMenu .swiper-mode-card.is-activating .mode-card-copy strong{color:#fff;text-shadow:0 0 16px #a9cfff55}
+#mainMenu .swiper-launch.is-activating .swiper-launch-arrow,
+#mainMenu .swiper-home-shortcut.is-activating .shortcut-arrow,
+#mainMenu .swiper-mode-card.is-activating .mode-card-arrow{transform:translateX(5px);color:#d7e8fb}
+@keyframes swiperHomeSheen{0%{opacity:0;transform:translateX(-115%)}35%{opacity:1}100%{opacity:0;transform:translateX(115%)}}
+@keyframes swiperHomeIconPop{0%{transform:scale(.72) rotate(-15deg)}48%{transform:scale(1.22) rotate(8deg)}72%{transform:scale(.94) rotate(-3deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes swiperHomeNameBounce{0%{opacity:.35;transform:translateX(-18px) scale(.88)}56%{opacity:1;transform:translateX(5px) scale(1.045)}78%{transform:translateX(-2px) scale(.99)}100%{opacity:1;transform:translateX(0) scale(1)}}
+#mainMenu .swiper-mode-card{border-color:#34445a;background:linear-gradient(145deg,#182435,#101822)}
+#mainMenu .swiper-mode-card .mode-card-icon{border-color:#455d78;background:#24364c;color:#c8dbf2}
+#mainMenu .mode-bot .mode-card-icon{color:#e0c58d}
+#mainMenu .mode-community .mode-card-icon{color:#c3cddd}
+#mainMenu .swiper-home-live{margin-top:16px}
+#mainMenu .online-counter{border-color:#303d50;background:#0d141e}
+#mainMenu .online-refresh{border-color:#3b4b63!important;background:#182334!important}
+#mainMenu .swiper-home-status{color:#96a4b8}
+@media(min-width:761px) and (orientation:landscape){
+  #mainMenu.swiper-home-v3{padding:20px 26px!important}
+  #mainMenu .swiper-home-profile-row{min-height:42px;margin-bottom:2px}
+  #mainMenu .swiper-home-intro{margin:1px 0 17px}
+  #mainMenu .swiper-home-main{grid-template-columns:minmax(0,1.15fr) minmax(290px,.85fr);gap:16px}
+  #mainMenu .swiper-home-play{min-height:206px}
+  #mainMenu .swiper-home-shortcuts{gap:9px}
+  #mainMenu .swiper-home-shortcut{min-height:60px}
+  #mainMenu .swiper-home-tools{grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+  #mainMenu .swiper-launch{min-height:62px}
+}
+@media(max-width:760px){
+  #mainMenu .swiper-home-tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #mainMenu .swiper-launch{min-height:60px;padding:8px}
+  #mainMenu .swiper-launch-icon{width:36px;height:36px;flex-basis:36px}
+  #mainMenu .swiper-launch-title{font-size:12px}
+}
+@media(max-width:430px){#mainMenu .swiper-home-tools{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){
+  .swiper-sprite{animation:none!important;transform:none!important}
+  #mainMenu .swiper-launch.is-activating:after{animation:none!important}
+  #mainMenu .swiper-launch.is-activating .swiper-launch-icon,
+  #mainMenu .swiper-home-shortcut.is-activating .shortcut-icon,
+  #mainMenu .swiper-home-play.is-activating .swiper-play-icon,
+  #mainMenu .swiper-mode-card.is-activating .mode-card-icon,
+  #mainMenu .swiper-launch.is-activating .swiper-launch-copy,
+  #mainMenu .swiper-home-shortcut.is-activating .shortcut-copy,
+  #mainMenu .swiper-home-play.is-activating .swiper-play-copy,
+  #mainMenu .swiper-mode-card.is-activating .mode-card-copy{animation:none!important}
+}
 </style>
 <style id="swiper-home-premium-polish">
 /* Swiper's floating S signature: fewer layers, slower drift, muted blue-gray. */
@@ -4841,7 +4970,7 @@ body.swiper-home-background-paused .swiper-sprite{animation-play-state:paused!im
 
   /* Premium icon-to-label motion, then replay the original control click. */
   document.addEventListener("click",event=>{
-    const item=event.target.closest(".swiper-launch,.swiper-home-shortcut,.swiper-home-play");
+    const item=event.target.closest(".swiper-launch,.swiper-home-shortcut,.swiper-home-play,.swiper-mode-card");
     if(!item||!home.contains(item))return;
     if(item.dataset.swiperFire==="1"){delete item.dataset.swiperFire;return;}
     if(item.dataset.swiperAnimating==="1")return;
