@@ -4958,7 +4958,7 @@ body.swiper-home-background-paused .swiper-sprite{animation-play-state:paused!im
     if(!issueButton||issueButton.dataset.homeDecorated==="1")return;
     issueButton.dataset.homeDecorated="1";
     issueButton.classList.remove("secondary");
-    issueButton.classList.add("swiper-launch");
+    issueButton.classList.add("swiper-launch","v6-feature","feature-report");
     issueButton.innerHTML='<span class="v6-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M12 43V6m1 2h24l-7 8 7 8H13" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="v6-label">Report an issue</span>';
   };
   decorateIssueButton();
