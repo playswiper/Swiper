@@ -1244,12 +1244,13 @@ body.swiper-no-ads .swiper-ad-rewards,body.swiper-no-ads #swiperHomepageAd,body.
   </div>
   <div class="v6-header">
     <div class="v6-wordmark"><span>SWIPER</span></div>
+    <div class="swiper-home-games-stat" id="menuProfileRank">Games played: 0 total</div>
     <div class="menu-profile v6-profile" id="menuProfileCard">
       <div class="menu-profile-avatar" id="menuProfileAvatar">S</div>
       <div class="menu-profile-copy">
         <div class="menu-profile-name" id="menuProfileName">Guest player</div>
         <div class="menu-profile-username" id="menuProfileUsername">@sign-in-to-save</div>
-        <div class="menu-profile-rank" id="menuProfileRank">Games played: 0 total</div>
+        
       </div>
       <button type="button" class="secondary menu-profile-edit swiper-launch" id="menuProfileEdit"><span class="v6-profile-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="16" r="8"/><path d="M7 42c1-9 7-14 17-14s16 5 17 14"/></svg></span><span>Profile</span></button>
     </div>
@@ -1259,9 +1260,10 @@ body.swiper-no-ads .swiper-ad-rewards,body.swiper-no-ads #swiperHomepageAd,body.
     <div class="swiper-mode-grid v6-mode-grid"><button class="swiper-mode-card v6-mode mode-matchmaking" id="menuQuick" type="button"><span class="mode-card-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 16h31l-7-7m7 7-7 7M41 32H10l7 7m-7-7 7-7"/></svg></span><span class="mode-card-copy"><strong>Matchmaking</strong></span></button>
 <button class="swiper-mode-card v6-mode mode-lobbies" id="menuOnline" type="button"><span class="mode-card-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="8" width="36" height="32" rx="5"/><path d="M14 17h20M14 24h20M14 31h12"/></svg></span><span class="mode-card-copy"><strong>Online Lobbies</strong></span></button>
 <button class="swiper-mode-card v6-mode mode-bot" id="menuBot" type="button"><span class="mode-card-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="15" width="30" height="25" rx="8"/><path d="M24 8v7M17 26h.1M31 26h.1M17 33h14M5 23v10M43 23v10"/></svg></span><span class="mode-card-copy"><strong>Bot Play</strong></span></button>
-<button class="swiper-mode-card v6-mode mode-practice" id="menuPractice" type="button"><span class="mode-card-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="2.5" fill="currentColor" stroke="none"/></svg></span><span class="mode-card-copy"><strong>Practice</strong></span></button>
+
 <button class="swiper-mode-card v6-mode mode-community" id="menuCommunity" type="button"><span class="mode-card-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="15" height="15" rx="3"/><rect x="27" y="6" width="15" height="15" rx="3"/><rect x="6" y="27" width="15" height="15" rx="3"/><rect x="27" y="27" width="15" height="15" rx="3"/></svg></span><span class="mode-card-copy"><strong>Community Levels</strong></span></button></div>
   </section>
+  <div id="swiperPracticeCompatibility" hidden aria-hidden="true"><button class="swiper-mode-card v6-mode mode-practice" id="menuPractice" type="button"><span class="mode-card-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="2.5" fill="currentColor" stroke="none"/></svg></span><span class="mode-card-copy"><strong>Practice</strong></span></button></div>
   <div class="v6-primary" id="swiperHomePrimary">
     <button class="swiper-launch v6-play" id="swiperPlayOpen" type="button" aria-controls="swiperPlayPicker" aria-expanded="false">
       <span class="v6-play-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 8c0-2 2-3 4-2l22 15a4 4 0 0 1 0 6L19 42c-2 1-4 0-4-2z" fill="currentColor" stroke="none"/></svg></span><span class="v6-play-label">Play</span>
@@ -6240,3 +6242,48 @@ body.swiper-practice-only #mainMenu.swiper-home-v6 #menuReportIssue{
  });
 })();
 </script>
+
+<style id="swiper-home-games-stat-position-and-practice-cleanup">
+#mainMenu.swiper-home-v6 .v6-header{
+ position:relative!important;min-height:clamp(88px,11vh,104px)!important;
+ display:flex!important;flex-direction:column!important;justify-content:flex-start!important;
+ align-items:center!important;gap:5px!important;padding-top:1px!important;
+}
+#mainMenu.swiper-home-v6 .v6-wordmark{
+ position:relative!important;z-index:2!important;line-height:1!important;
+}
+#mainMenu.swiper-home-v6 .swiper-home-games-stat{
+ position:relative!important;left:auto!important;right:auto!important;top:auto!important;transform:none!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:max-content!important;max-width:min(62%,310px)!important;min-height:27px!important;
+ margin:0 auto!important;padding:4px 13px!important;overflow:visible!important;
+ border:1px solid #3b4a60!important;border-radius:999px!important;
+ background:linear-gradient(145deg,#202b3b,#141c29)!important;color:#f3f6fc!important;
+ box-shadow:inset 0 1px #ffffff14,0 4px 12px #0005!important;
+ font:800 clamp(15px,1.7vw,19px)/1.1 "Fredoka",sans-serif!important;letter-spacing:.1px!important;
+ white-space:nowrap!important;text-align:center!important;
+}
+#mainMenu.swiper-home-v6 .v6-profile{top:48%!important}
+#mainMenu.swiper-home-v6 #swiperPracticeCompatibility[hidden]{display:none!important}
+#mainMenu.swiper-home-v6 .swiper-play-picker .v6-mode-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#mainMenu.swiper-home-v6 .swiper-play-picker .v6-mode{width:100%!important;max-width:none!important;aspect-ratio:1.7 / 1!important}
+@media(max-width:620px){
+ #mainMenu.swiper-home-v6 .v6-header{min-height:92px!important;gap:4px!important}
+ #mainMenu.swiper-home-v6 .swiper-home-games-stat{min-height:25px!important;padding:3px 10px!important;font-size:15px!important}
+ #mainMenu.swiper-home-v6 .v6-profile{top:48%!important}
+}
+@media(max-width:390px){
+ #mainMenu.swiper-home-v6 .v6-header{min-height:88px!important}
+ #mainMenu.swiper-home-v6 .swiper-home-games-stat{font-size:13px!important;min-height:23px!important}
+}
+/* Startup fallback stays inside its loading card instead of overlaying the viewport bottom. */
+#swiperPracticeOnlyRecovery{
+ position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;
+ transform:none!important;width:min(100%,390px)!important;max-width:100%!important;
+ margin:10px auto 0!important;padding:10px!important;z-index:2!important;
+}
+#swiperPracticeOnlyRecovery button{min-height:42px!important}
+@media(max-width:520px){
+ #swiperPracticeOnlyRecovery{width:100%!important;margin:8px auto 0!important;padding:8px!important}
+}
+</style>
