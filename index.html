@@ -6175,7 +6175,7 @@ body.swiper-practice-only #mainMenu.swiper-home-v6 #menuReportIssue{
   if(special){avatar.querySelector(".menu-avatar-image")?.remove();return}
   let img=avatar.querySelector(".menu-avatar-image");
   if(!img){img=document.createElement("img");img.className="menu-avatar-image";img.alt="Profile picture";img.decoding="async";img.loading="eager";avatar.append(img)}
-  const url=window.user&&window.profile?.avatar_image_url?String(window.profile.avatar_image_url):guestAvatar;
+  const url=(typeof user!=="undefined"&&user&&typeof profile!=="undefined"&&profile?.avatar_image_url)?String(profile.avatar_image_url):guestAvatar;
   if(img.dataset.loadedSource!==url){
    img.dataset.loadedSource=url;
    img.onerror=()=>{
