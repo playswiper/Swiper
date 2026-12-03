@@ -4773,45 +4773,50 @@ button:not(:disabled):active {
 </style>
 
 <style id="swiper-home-screen-isolation-v1">
-/* The home screen is a single-screen menu. Prevent inactive app pages and
-   long-form sections below it from appearing as you scroll the homepage. */
-html:has(body.screen-menu),
+/* Keep inactive app screens isolated while allowing the homepage and its
+   information/footer section to scroll naturally. */
+html:has(body.screen-menu) {
+  min-height: 100%;
+  overflow-x: hidden;
+}
 body.screen-menu {
   width: 100%;
-  height: 100%;
-  min-height: 100%;
-  overflow: hidden !important;
-  overscroll-behavior: none;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto !important;
+  overscroll-behavior-y: auto;
 }
 body.screen-menu .wrap {
   width: 100%;
-  height: 100dvh;
-  min-height: 100dvh !important;
-  max-height: 100dvh;
-  margin: 0;
-  overflow: hidden !important;
+  height: auto;
+  min-height: 100svh;
+  max-height: none;
+  margin: 0 auto;
+  overflow: visible !important;
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
 body.screen-menu #mainMenu {
-  flex: 1 1 auto;
+  flex: 0 0 auto;
   width: 100%;
-  height: 100%;
-  min-height: 0 !important;
-  max-height: 100%;
+  height: auto;
+  min-height: 100svh;
+  max-height: none;
   margin: 0;
-  overflow: auto;
-  overscroll-behavior: contain;
+  overflow: visible;
 }
-body.screen-menu .wrap > :not(#mainMenu) {
+body.screen-menu .wrap > :not(#mainMenu):not(.home-info) {
   display: none !important;
 }
-body.screen-menu #mainMenu ~ *,
-body.screen-menu .home-info,
-body.screen-menu .swiper-home-ad,
-body.screen-menu #swiperSiteFooter {
-  display: none !important;
+body.screen-menu .home-info {
+  display: block !important;
+  flex: 0 0 auto;
+  width: 100%;
+  overflow: visible;
+}
+body.screen-menu .home-info #swiperSiteFooter:not([hidden]) {
+  display: block !important;
 }
 @media (max-height: 560px) {
   body.screen-menu #mainMenu {
