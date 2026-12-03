@@ -4771,3 +4771,53 @@ button:not(:disabled):active {
   }
 }
 </style>
+
+<style id="swiper-home-screen-isolation-v1">
+/* The home screen is a single-screen menu. Prevent inactive app pages and
+   long-form sections below it from appearing as you scroll the homepage. */
+html:has(body.screen-menu),
+body.screen-menu {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+body.screen-menu .wrap {
+  width: 100%;
+  height: 100dvh;
+  min-height: 100dvh !important;
+  max-height: 100dvh;
+  margin: 0;
+  overflow: hidden !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+body.screen-menu #mainMenu {
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  min-height: 0 !important;
+  max-height: 100%;
+  margin: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+body.screen-menu .wrap > :not(#mainMenu) {
+  display: none !important;
+}
+body.screen-menu #mainMenu ~ *,
+body.screen-menu .home-info,
+body.screen-menu .swiper-home-ad,
+body.screen-menu #swiperSiteFooter {
+  display: none !important;
+}
+@media (max-height: 560px) {
+  body.screen-menu #mainMenu {
+    justify-content: flex-start;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+}
+</style>
