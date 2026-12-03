@@ -6071,6 +6071,34 @@ body.swiper-practice-only #mainMenu.swiper-home-v6 #menuReportIssue{
 @media(max-width:760px){
  #mainMenu.swiper-home-v6 .menu-profile-rank{font-size:10px!important;line-height:1.15!important}
 }
+
+/* Keep Games played visible and prominent on every screen size. */
+#mainMenu.swiper-home-v6 .menu-profile-rank {
+ display:block!important;
+ width:auto!important;
+ max-width:none!important;
+ min-width:0!important;
+ overflow:visible!important;
+ color:#e8eef8!important;
+ font:700 clamp(12px,1.25vw,15px)/1.2 "Fredoka",sans-serif!important;
+ letter-spacing:.1px!important;
+ text-overflow:clip!important;
+ white-space:nowrap!important;
+}
+@media(max-width:620px){
+ #mainMenu.swiper-home-v6 .menu-profile-username{display:block!important}
+ #mainMenu.swiper-home-v6 .menu-profile-rank{display:block!important;font-size:12px!important;line-height:1.2!important}
+}
+@media(max-height:620px) and (orientation:landscape){
+ #mainMenu.swiper-home-v6 .menu-profile-rank{display:block!important;font-size:12px!important}
+}
+#mainMenu.swiper-home-v6 .menu-profile-avatar{position:relative!important;overflow:hidden!important}
+#mainMenu.swiper-home-v6 .menu-profile-avatar .menu-avatar-image{
+ display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ object-fit:cover!important;object-position:center!important;border-radius:inherit!important;
+}
+#mainMenu.swiper-home-v6 .menu-profile-avatar.tomato-avatar .menu-avatar-image,
+#mainMenu.swiper-home-v6 .menu-profile-avatar[data-avatar-special="true"] .menu-avatar-image{display:none!important}
 </style>
 <script id="swiper-confirm-then-navigate">
 (()=>{
@@ -6133,6 +6161,50 @@ body.swiper-practice-only #mainMenu.swiper-home-v6 #menuReportIssue{
   const label=labelFor(item);
   if(label&&!item.hasAttribute("aria-label"))item.setAttribute("aria-label",label.textContent.trim().replace(/\s+/g," "));
   item.setAttribute("aria-expanded","false");
+ });
+})();
+</script>
+<script id="swiper-image-recovery">
+(()=>{
+ const guestAvatar="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2234%22 r=%2218%22 fill=%22%23f4f7ff%22/%3E%3Cpath d=%22M15 94c2-23 16-36 35-36s33 13 35 36%22 fill=%22%23f4f7ff%22/%3E%3C/svg%3E";
+ const avatar=document.getElementById("menuProfileAvatar");
+ const syncAvatar=()=>{
+  if(!avatar)return;
+  const special=avatar.classList.contains("tomato-avatar")||avatar.textContent.trim()==="👑";
+  avatar.dataset.avatarSpecial=String(special);
+  if(special){avatar.querySelector(".menu-avatar-image")?.remove();return}
+  let img=avatar.querySelector(".menu-avatar-image");
+  if(!img){img=document.createElement("img");img.className="menu-avatar-image";img.alt="Profile picture";img.decoding="async";img.loading="eager";avatar.append(img)}
+  const url=window.user&&window.profile?.avatar_image_url?String(window.profile.avatar_image_url):guestAvatar;
+  if(img.dataset.loadedSource!==url){
+   img.dataset.loadedSource=url;
+   img.onerror=()=>{
+    if(img.dataset.loadedSource!==guestAvatar){img.dataset.loadedSource=guestAvatar;img.src=guestAvatar}
+    else img.style.visibility="hidden";
+   };
+   img.onload=()=>{img.style.visibility="visible"};
+   img.style.visibility="visible";
+   img.src=url;
+  }
+ };
+ syncAvatar();
+ if(avatar){
+  new MutationObserver(syncAvatar).observe(avatar,{attributes:true,attributeFilter:["class"],childList:true,characterData:true,subtree:true});
+  const rank=document.getElementById("menuProfileRank");
+  if(rank)new MutationObserver(()=>{rank.style.display="block"}).observe(rank,{childList:true,characterData:true,subtree:true});
+ }
+ const fallback="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 80%22%3E%3Crect width=%22120%22 height=%2280%22 rx=%2210%22 fill=%22%23151d2a%22/%3E%3Cpath d=%22M20 55 45 28l15 16 12-12 28 23%22 fill=%22none%22 stroke=%22%23899bb4%22 stroke-width=%226%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E";
+ document.addEventListener("error",event=>{
+  const img=event.target;
+  if(!(img instanceof HTMLImageElement)||img.dataset.swiperFallbackApplied)return;
+  img.dataset.swiperFallbackApplied="1";
+  img.loading="eager";
+  img.src=fallback;
+ },true);
+ document.querySelectorAll("img").forEach(img=>{
+  img.decoding="async";
+  if(img.id==="swiperRadioCover"||img.id==="chatIconPreview")return;
+  if(img.loading==="lazy"&&img.getBoundingClientRect().width>0)img.loading="eager";
  });
 })();
 </script>
