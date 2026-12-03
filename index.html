@@ -6028,44 +6028,104 @@ body.swiper-practice-only #mainMenu.swiper-home-v6 #menuReportIssue{
  #mainMenu.swiper-home-v6 .v6-resource,#mainMenu.swiper-home-v6 .v6-mode,
  #mainMenu.swiper-home-v6 .swiper-home-more-toggle{transition:none!important}
 }
+
+/* Main destinations and Play-mode cards are always labelled and one-tap. */
+#mainMenu.swiper-home-v6 .v6-play-label,
+#mainMenu.swiper-home-v6 .v6-primary-stack .v6-label,
+#mainMenu.swiper-home-v6 .v6-mode .mode-card-copy{
+ display:block!important;width:auto!important;max-width:190px!important;max-height:3em!important;
+ overflow:visible!important;opacity:1!important;transform:none!important;white-space:normal!important;
+}
+#mainMenu.swiper-home-v6 .v6-play-label{font:700 clamp(19px,2.6vh,25px)/1 "Fredoka",sans-serif!important;color:#fff!important}
+#mainMenu.swiper-home-v6 .v6-primary-stack .v6-label{
+ font:700 clamp(11px,1.55vw,15px)/1.05 "Fredoka",sans-serif!important;
+ text-align:center!important;overflow-wrap:anywhere!important;
+}
+#mainMenu.swiper-home-v6 .v6-mode .mode-card-copy{justify-content:center!important;max-width:100%!important}
+#mainMenu.swiper-home-v6 .v6-mode .mode-card-copy strong{
+ font:700 clamp(11px,1.3vw,14px)/1.12 "Fredoka",sans-serif!important;
+ text-align:center!important;white-space:normal!important;
+}
+
+/* Only entries inside More hide their label until the first tap. */
+#mainMenu.swiper-home-v6 .swiper-home-more-content .v6-feature-grid>.v6-feature .v6-label,
+#mainMenu.swiper-home-v6 .swiper-home-more-content .v6-feature-grid>#menuReportIssue .v6-label,
+#mainMenu.swiper-home-v6 .swiper-home-more-content .v6-resource-grid>.v6-resource>span:last-child{
+ display:block!important;width:0!important;max-width:0!important;max-height:2.5em!important;
+ overflow:hidden!important;opacity:0!important;transform:translateX(-5px)!important;white-space:nowrap!important;
+ transition:max-width .25s ease,width .25s ease,opacity .2s ease,transform .25s ease!important;
+}
+#mainMenu.swiper-home-v6 .swiper-home-more-content .v6-feature.is-expanded .v6-label,
+#mainMenu.swiper-home-v6 .swiper-home-more-content #menuReportIssue.is-expanded .v6-label,
+#mainMenu.swiper-home-v6 .swiper-home-more-content .v6-resource.is-expanded>span:last-child{
+ display:block!important;width:auto!important;max-width:260px!important;max-height:2.5em!important;
+ overflow:visible!important;opacity:1!important;transform:translateX(0)!important;white-space:normal!important;
+}
+
+/* Larger, more readable Games played stat in the profile header. */
+#mainMenu.swiper-home-v6 .menu-profile-rank{
+ display:block!important;max-width:100%!important;overflow:visible!important;
+ color:#e0e8f4!important;font:700 12px/1.2 "Fredoka",sans-serif!important;
+ letter-spacing:.1px!important;text-overflow:clip!important;white-space:nowrap!important;
+}
+@media(max-width:760px){
+ #mainMenu.swiper-home-v6 .menu-profile-rank{font-size:10px!important;line-height:1.15!important}
+}
 </style>
 <script id="swiper-confirm-then-navigate">
 (()=>{
  const home=document.getElementById("mainMenu");
- if(!home||window.__swiperHomeConfirmNavigationV4)return;
- window.__swiperHomeConfirmNavigationV4=true;
+ if(!home||window.__swiperHomeConfirmNavigationV5)return;
+ window.__swiperHomeConfirmNavigationV5=true;
  const selector=[".v6-play",".v6-primary-action",".v6-feature","#menuReportIssue",".v6-resource",".v6-mode",".menu-profile-edit"].join(",");
  const labelFor=item=>item.querySelector(".v6-label,.mode-card-copy strong,.v6-play-label,.v6-resource>span:last-child,.menu-profile-edit>span:last-child");
  const collapseOthers=keep=>home.querySelectorAll(selector).forEach(item=>{
   if(item===keep)return;
-  item.classList.remove("is-expanded","is-activating");delete item.dataset.swiperArmed;item.setAttribute("aria-expanded","false");
+  item.classList.remove("is-expanded","is-activating");
+  delete item.dataset.swiperArmed;
+  item.setAttribute("aria-expanded","false");
  });
  const expand=item=>{
-  collapseOthers(item);item.dataset.swiperArmed="1";item.classList.add("is-expanded");item.setAttribute("aria-expanded","true");
-  const label=labelFor(item),name=(label?.textContent||item.getAttribute("aria-label")||item.textContent||"Open").trim().replace(/\s+/g," ");
+  collapseOthers(item);
+  item.dataset.swiperArmed="1";
+  item.classList.add("is-expanded");
+  item.setAttribute("aria-expanded","true");
+  const label=labelFor(item);
+  const name=(label?.textContent||item.getAttribute("aria-label")||item.textContent||"Open").trim().replace(/\s+/g," ");
   item.setAttribute("aria-label",(name||"Open")+" — tap again to open");
   if(!window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches){
-   item.classList.remove("is-activating");void item.offsetWidth;item.classList.add("is-activating");
+   item.classList.remove("is-activating");
+   void item.offsetWidth;
+   item.classList.add("is-activating");
    window.setTimeout(()=>item.classList.remove("is-activating"),550);
   }
  };
  window.addEventListener("click",event=>{
-  const target=event.target instanceof Element?event.target:null,item=target?.closest(selector);
+  const target=event.target instanceof Element?event.target:null;
+  const item=target?.closest(selector);
   if(!item||!home.contains(item)){collapseOthers(null);return}
-  /* The More list and the visible Profile row already have text, so they
-     navigate with one tap. Icon-first destinations retain two-tap behavior. */
-  if(item.id==="menuProfileEdit"||item.closest("#swiperHomeMoreContent"))return;
+  /* All controls outside More are normal one-tap destinations. */
+  if(!item.closest("#swiperHomeMoreContent"))return;
+  /* Inside More: tap once to reveal the label; tap again for its real action. */
   if(item.dataset.swiperArmed==="1"){
-   delete item.dataset.swiperArmed;item.classList.remove("is-expanded");item.setAttribute("aria-expanded","false");
-   const label=labelFor(item);if(label)item.setAttribute("aria-label",label.textContent.trim().replace(/\s+/g," "));
+   delete item.dataset.swiperArmed;
+   item.classList.remove("is-expanded");
+   item.setAttribute("aria-expanded","false");
+   const label=labelFor(item);
+   if(label)item.setAttribute("aria-label",label.textContent.trim().replace(/\s+/g," "));
    return;
   }
-  event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();expand(item);
+  event.preventDefault();
+  event.stopPropagation();
+  event.stopImmediatePropagation();
+  expand(item);
  },true);
- const moreToggle=home.querySelector("#swiperMoreToggle"),moreContent=home.querySelector("#swiperHomeMoreContent");
+ const moreToggle=home.querySelector("#swiperMoreToggle");
+ const moreContent=home.querySelector("#swiperHomeMoreContent");
  if(moreToggle&&moreContent)moreToggle.addEventListener("click",()=>{
   const open=!home.classList.contains("is-more-open");
-  home.classList.toggle("is-more-open",open);moreContent.hidden=!open;
+  home.classList.toggle("is-more-open",open);
+  moreContent.hidden=!open;
   moreToggle.setAttribute("aria-expanded",String(open));
   moreToggle.querySelector(".more-label").textContent=open?"Back":"More";
  });
