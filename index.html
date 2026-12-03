@@ -5371,7 +5371,15 @@ body.screen-menu .home-info,body.screen-menu .site-footer{display:none!important
   display:grid;place-items:center;width:22px;height:22px;min-height:22px;padding:0;
   border:1px solid #536780!important;border-radius:50%!important;background:#263449!important;color:white!important;font-size:15px!important
 }
-#mainMenu.swiper-home-simple .online-player-list,#mainMenu.swiper-home-simple .swiper-home-status{display:none!important}
+#mainMenu.swiper-home-simple .online-player-list{
+  display:block!important;max-width:min(86vw,720px);max-height:12px;overflow:hidden;
+  color:#91a0b5;font:500 9px/1.2 "Quicksand",sans-serif;text-align:center;
+  white-space:nowrap;text-overflow:ellipsis
+}
+#mainMenu.swiper-home-simple .swiper-home-status{
+  display:block!important;max-width:90%;min-height:10px;margin:0;
+  color:#8d9bb0;font:500 9px/1.15 "Quicksand",sans-serif;text-align:center
+}
 
 #mainMenu.swiper-home-simple .swiper-play-picker[hidden]{display:none!important}
 #mainMenu.swiper-home-simple.is-play-open #swiperHomeTools,
@@ -5431,9 +5439,9 @@ body.screen-menu .home-info,body.screen-menu .site-footer{display:none!important
   0%{opacity:.5;transform:translateY(9px) scale(.96)}58%{opacity:1;transform:translateY(-3px) scale(1.05)}
   80%{transform:translateY(2px) scale(.99)}100%{opacity:1;transform:translateY(0) scale(1)}
 }
-@media(min-width:1001px){#mainMenu.swiper-home-simple .swiper-home-tools{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
-@media(max-width:1000px){#mainMenu.swiper-home-simple .swiper-home-tools{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
-@media(max-width:760px){
+#mainMenu.swiper-home-simple .swiper-home-tools{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+@media(min-width:1450px){#mainMenu.swiper-home-simple .swiper-home-tools{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+@media(max-width:900px){
   #mainMenu.swiper-home-simple .swiper-home-tools{grid-template-columns:repeat(3,minmax(0,1fr))!important}
   #mainMenu.swiper-home-simple .swiper-launch-title{font-size:clamp(11px,1.8vw,15px)!important}
 }
