@@ -4889,4 +4889,54 @@ body.screen-menu #mainMenu #refreshOnline {
     padding-bottom: 12px;
   }
 }
+
+/* Last-resort cascade cleanup: legacy screen rules must never resurrect
+   inactive panels or removed homepage ad containers. */
+body.screen-menu .wrap > :not(#mainMenu):not(.home-info),
+body.screen-menu .wrap > #matchScreen,
+body.screen-menu .wrap > #onlineLobbyScreen,
+body.screen-menu .wrap > .layout,
+body.screen-menu .wrap > .foot {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  position: absolute !important;
+  width: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
+body.screen-menu .home-info > :not(style):not(.home-info-read-more):not(#swiperSiteFooter),
+body.screen-menu .home-info .swiper-home-ad,
+body.screen-menu #swiperHomepageAd,
+body.screen-menu #swiperHomepageAdExtra,
+body.screen-menu #swiperHomepageAdThird,
+body.screen-menu #swiperHomepageAdFourth,
+body.screen-menu #swiperHomepageAdFifth,
+body.screen-menu #swiperHomepageAdSixth,
+body.screen-menu #swiperHomepageAdWide {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  position: absolute !important;
+  width: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
+body.screen-menu .home-info {
+  display: block !important;
+  position: relative !important;
+  width: min(100% - 28px, 1050px) !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+body.screen-menu .home-info-read-more,
+body.screen-menu .home-info #swiperSiteFooter:not([hidden]) {
+  position: relative !important;
+  width: auto !important;
+  height: auto !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
 </style>
