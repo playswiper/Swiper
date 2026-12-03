@@ -1234,7 +1234,7 @@ body.swiper-no-ads .swiper-ad-rewards,body.swiper-no-ads #swiperHomepageAd,body.
 <body><script id="swiperWatchModeInit">(()=>{const mq=window.matchMedia("(max-width:260px) and (max-height:420px)");const apply=()=>{document.body.classList.toggle("swiper-watch-mode",mq.matches);document.documentElement.classList.toggle("swiper-watch-viewport",mq.matches)};apply();if(mq.addEventListener)mq.addEventListener("change",apply);else if(mq.addListener)mq.addListener(apply);window.addEventListener("orientationchange",apply,{passive:true});})();</script><div id="swiperReaderModeNotice" role="note" aria-label="Web view reminder">SWITCH BACK TO WEB VIEW FROM READING MODE</div>
 <div id="restrictedScreen" class="restricted-screen hidden" role="alert"><div class="restricted-card"><div class="restricted-mark">S</div><p class="eyebrow">SWIPER ACCOUNT STATUS</p><h1 id="restrictedTitle">Account restricted</h1><p id="restrictedText">This account cannot access Swiper right now.</p><p id="restrictedDetail" class="small"></p><a class="restrictedContact" href="mailto:messageswiper@gmail.com?subject=Swiper%20ban%20appeal">If you think this is a mistake, contact messageswiper@gmail.com</a><button id="restrictedLogout" class="primary">Sign out</button></div></div><audio id="swiperBgMusic" preload="auto" loop playsinline crossorigin="anonymous" aria-label="Swiper background music"><source src="https://raw.githubusercontent.com/Mystarnight-Extras/Swiper/main/1%20Hour%20Of%20Relaxed%20Scene-%5BAudioTrimmer.com%5D.mp3" type="audio/mpeg"></audio><div id="swiperLoading" role="status" aria-live="polite"><div class="swiper-loading-card"><div class="loading-brand">SWIPER</div><div class="loading-progress" role="img" aria-label="Loading animation"><span class="loading-step"></span><span class="loading-step"></span><span class="loading-step"></span><span class="loading-step"></span><span class="loading-step"></span><span class="loading-step"></span><span class="loading-step"></span><span class="loading-step"></span></div><div class="loading-caption" id="swiperLoadingCaption">LOADING...</div><div id="swiperFirstVisitCheck" class="swiper-first-visit-check" hidden><p>Quick security check — complete this once to enter Swiper.</p><div id="swiperFirstVisitTurnstile"></div><button class="primary" id="swiperFirstVisitContinue" type="button" disabled>Continue to Swiper</button></div></div></div><div class="wrap">
 <header class="top"><div class="brand"><div class="brand-copy"><div class="brand-title-row"><img class="swiper-header-logo" src="Images/Swiper%20Image%20Logo.jpg?v=20261119-3" alt="Swiper logo"><h1>SWIPER</h1></div><p>One move can save your run.</p></div></div><div class="status" id="accountStatus">Guest mode<br>Scores stay on this device</div></header>
-<section class="menu-screen swiper-home-v3 swiper-home-simple" id="mainMenu" aria-label="Swiper homepage">
+<section class="menu-screen swiper-home-v3 swiper-home-v6" id="mainMenu" aria-label="Swiper homepage">
   <div class="swiper-home-sky" aria-hidden="true">
     <span class="swiper-sprite sprite-a">S</span><span class="swiper-sprite sprite-b">S</span>
     <span class="swiper-sprite sprite-c">S</span><span class="swiper-sprite sprite-d">S</span>
@@ -1242,51 +1242,53 @@ body.swiper-no-ads .swiper-ad-rewards,body.swiper-no-ads #swiperHomepageAd,body.
     <span class="swiper-sprite sprite-g">S</span><span class="swiper-sprite sprite-h">S</span>
     <span class="swiper-sprite sprite-i">S</span><span class="swiper-sprite sprite-j">S</span>
   </div>
-  <div class="swiper-simple-profile-row">
-    <div class="menu-profile" id="menuProfileCard">
+  <div class="v6-header">
+    <div class="v6-wordmark">SWIPER</div>
+    <div class="menu-profile v6-profile" id="menuProfileCard">
       <div class="menu-profile-avatar" id="menuProfileAvatar">S</div>
       <div class="menu-profile-copy">
         <div class="menu-profile-name" id="menuProfileName">Guest player</div>
         <div class="menu-profile-username" id="menuProfileUsername">@sign-in-to-save</div>
         <div class="menu-profile-rank" id="menuProfileRank">Games played: 0 total</div>
       </div>
-      <button type="button" class="secondary menu-profile-edit" id="menuProfileEdit">Profile</button>
+      <button type="button" class="secondary menu-profile-edit swiper-launch" id="menuProfileEdit"><span class="v6-profile-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="16" r="8"/><path d="M7 42c1-9 7-14 17-14s16 5 17 14"/></svg></span><span>Profile</span></button>
     </div>
   </div>
-  <div class="swiper-simple-heading"><div class="swiper-simple-wordmark">SWIPER</div></div>
-
-  <section class="swiper-play-picker" id="swiperPlayPicker" hidden aria-labelledby="swiperPlayTitle">
-    <div class="swiper-simple-picker-head">
-      <h2 id="swiperPlayTitle">Choose a game</h2>
-      <button class="swiper-picker-back" id="swiperPlayBack" type="button" aria-label="Back to homepage">← Back</button>
-    </div>
-    <div class="swiper-mode-grid"><button class="swiper-mode-card mode-matchmaking simple-mode-card" id="menuQuick" type="button"><span class="mode-card-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 16h25l-6-6m6 6-6 6M40 32H15l6 6m-6-6 6-6"/></svg></span><span class="mode-card-copy"><strong>Matchmaking</strong></span></button>
-      <button class="swiper-mode-card mode-lobbies simple-mode-card" id="menuOnline" type="button"><span class="mode-card-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="5"/><path d="M14 18h20M14 25h20M14 32h12"/></svg></span><span class="mode-card-copy"><strong>Online Lobbies</strong></span></button>
-      <button class="swiper-mode-card mode-bot simple-mode-card" id="menuBot" type="button"><span class="mode-card-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="15" width="30" height="25" rx="8"/><path d="M24 8v7M17 26h.1M31 26h.1M17 33h14M5 23v10M43 23v10"/></svg></span><span class="mode-card-copy"><strong>Bot Play</strong></span></button>
-      <button class="swiper-mode-card mode-practice simple-mode-card" id="menuPractice" type="button"><span class="mode-card-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="9"/><circle cx="24" cy="24" r="2" fill="currentColor" stroke="none"/></svg></span><span class="mode-card-copy"><strong>Practice</strong></span></button>
-      <button class="swiper-mode-card mode-community simple-mode-card" id="menuCommunity" type="button"><span class="mode-card-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="14" height="14" rx="3"/><rect x="27" y="7" width="14" height="14" rx="3"/><rect x="7" y="27" width="14" height="14" rx="3"/><rect x="27" y="27" width="14" height="14" rx="3"/></svg></span><span class="mode-card-copy"><strong>Community Levels</strong></span></button></div>
+  <section class="swiper-play-picker v6-picker" id="swiperPlayPicker" hidden aria-labelledby="swiperPlayTitle">
+    <div class="v6-picker-head"><h2 id="swiperPlayTitle">Choose a game</h2><button class="swiper-picker-back v6-back" id="swiperPlayBack" type="button">← Back</button></div>
+    <div class="swiper-mode-grid v6-mode-grid"><button class="swiper-mode-card v6-mode mode-matchmaking" id="menuQuick" type="button"><span class="mode-card-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 16h31l-7-7m7 7-7 7M41 32H10l7 7m-7-7 7-7"/></svg></span><span class="mode-card-copy"><strong>Matchmaking</strong></span></button>
+<button class="swiper-mode-card v6-mode mode-lobbies" id="menuOnline" type="button"><span class="mode-card-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="8" width="36" height="32" rx="5"/><path d="M14 17h20M14 24h20M14 31h12"/></svg></span><span class="mode-card-copy"><strong>Online Lobbies</strong></span></button>
+<button class="swiper-mode-card v6-mode mode-bot" id="menuBot" type="button"><span class="mode-card-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="15" width="30" height="25" rx="8"/><path d="M24 8v7M17 26h.1M31 26h.1M17 33h14M5 23v10M43 23v10"/></svg></span><span class="mode-card-copy"><strong>Bot Play</strong></span></button>
+<button class="swiper-mode-card v6-mode mode-practice" id="menuPractice" type="button"><span class="mode-card-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="2.5" fill="currentColor" stroke="none"/></svg></span><span class="mode-card-copy"><strong>Practice</strong></span></button>
+<button class="swiper-mode-card v6-mode mode-community" id="menuCommunity" type="button"><span class="mode-card-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="15" height="15" rx="3"/><rect x="27" y="6" width="15" height="15" rx="3"/><rect x="6" y="27" width="15" height="15" rx="3"/><rect x="27" y="27" width="15" height="15" rx="3"/></svg></span><span class="mode-card-copy"><strong>Community Levels</strong></span></button></div>
   </section>
-
-  <div class="swiper-home-tools" id="swiperHomeTools" aria-label="Swiper features">
-    <button class="swiper-launch swiper-simple-tile tile-play" id="swiperPlayOpen" type="button" aria-controls="swiperPlayPicker" aria-expanded="false"><span class="swiper-launch-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 9.5c0-1.8 2-2.8 3.5-1.8l20 14a2.8 2.8 0 0 1 0 4.6l-20 14c-1.5 1-3.5 0-3.5-1.8z" fill="currentColor" stroke="none"/></svg></span><span class="swiper-launch-copy"><strong class="swiper-launch-title">Play</strong></span></button>
-    <button class="swiper-launch swiper-simple-tile tile-leaderboard" id="menuScores" type="button"><span class="swiper-launch-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40V8M8 40h33M14 34V24h7v10M25 34V13h7v21M36 34V19h4v15"/></svg></span><span class="swiper-launch-copy"><strong class="swiper-launch-title">Leaderboard</strong></span></button>
-    <button class="swiper-launch swiper-simple-tile tile-shop" id="menuShop" type="button"><span class="swiper-launch-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 18h30l-3 23H12zM17 18v-5a7 7 0 0 1 14 0v5"/></svg></span><span class="swiper-launch-copy"><strong class="swiper-launch-title">Shop</strong></span></button>
-    <button class="swiper-launch swiper-simple-tile tile-settings" id="menuSettings" type="button"><span class="swiper-launch-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 13h32M8 24h32M8 35h32"/><circle cx="18" cy="13" r="4" fill="currentColor"/><circle cx="31" cy="24" r="4" fill="currentColor"/><circle cx="20" cy="35" r="4" fill="currentColor"/></svg></span><span class="swiper-launch-copy"><strong class="swiper-launch-title">Settings</strong></span></button>
-    <button class="swiper-launch swiper-simple-tile tile-account" id="menuAccount" type="button"><span class="swiper-launch-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="16" r="8"/><path d="M8 41c1.5-9 7-14 16-14s14.5 5 16 14"/></svg></span><span class="swiper-launch-copy"><strong class="swiper-launch-title">Account</strong></span></button>
-    <button class="swiper-launch swiper-simple-tile tile-avatar" id="menuAvatar" type="button"><span class="swiper-launch-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><circle cx="18" cy="20" r="1.8" fill="currentColor" stroke="none"/><circle cx="30" cy="20" r="1.8" fill="currentColor" stroke="none"/><path d="M17 29c2 4 5 6 7 6s5-2 7-6"/></svg></span><span class="swiper-launch-copy"><strong class="swiper-launch-title">Avatar</strong></span></button>
-    <button class="swiper-launch swiper-simple-tile tile-friends" id="menuFriends" type="button"><span class="swiper-launch-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="18" cy="17" r="6"/><circle cx="33" cy="19" r="5"/><path d="M5 40c1-8 5-13 13-13s12 5 13 13M29 29c7-2 12 2 14 9"/></svg></span><span class="swiper-launch-copy"><strong class="swiper-launch-title">Friends</strong></span></button>
-    <button class="swiper-launch swiper-simple-tile tile-messages" id="menuMessages" type="button"><span class="swiper-launch-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 10h34v25H21l-10 7v-7H7zM15 19h18M15 26h12"/></svg></span><span class="swiper-launch-copy"><strong class="swiper-launch-title">Messages</strong></span></button>
-    <button class="swiper-launch swiper-simple-tile tile-trade" id="menuTrade" type="button"><span class="swiper-launch-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 16h29l-6-6m6 6-6 6M40 32H11l6 6m-6-6 6-6"/></svg></span><span class="swiper-launch-copy"><strong class="swiper-launch-title">Trade</strong></span></button>
-    <button class="swiper-launch swiper-simple-tile tile-song" id="menuSong" type="button"><span class="swiper-launch-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M29 9v25M29 9l13-3v25M29 16l13-3"/><ellipse cx="19" cy="35" rx="9" ry="6"/><ellipse cx="37" cy="32" rx="7" ry="5"/></svg></span><span class="swiper-launch-copy"><strong class="swiper-launch-title">Song Player</strong></span></button>
-    <button class="swiper-launch swiper-simple-tile tile-updates" id="menuUpdates" type="button"><span class="swiper-launch-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M39 17A16 16 0 0 0 11 12L7 17M7 17V8M7 17h9M9 31a16 16 0 0 0 28 5l4-5M41 31v9M41 31h-9"/></svg></span><span class="swiper-launch-copy"><strong class="swiper-launch-title">Updates</strong></span></button>
-    <button class="swiper-launch swiper-simple-tile tile-feedback" id="menuFeedback" type="button"><span class="swiper-launch-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m10 34-2 9 9-2L39 19 29 9zM25 13l10 10"/></svg></span><span class="swiper-launch-copy"><strong class="swiper-launch-title">Feedback</strong></span></button>
-    <a class="swiper-launch swiper-simple-tile tile-contact" id="menuContact" href="mailto:messageswiper@gmail.com?subject=Contact%20Swiper"><span class="swiper-launch-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="11" width="36" height="27" rx="4"/><path d="m8 14 16 13 16-13"/></svg></span><span class="swiper-launch-copy"><strong class="swiper-launch-title">Contact</strong></span></a>
-  </div>
-  <div class="swiper-home-live">
-    <div class="online-counter" id="onlineCounter" role="status" aria-live="polite">
-      <span id="onlineCountText">Players online: checking…</span>
-      <button type="button" class="online-refresh" id="refreshOnline" aria-label="Refresh online players" title="Refresh online players">↻</button>
+  <div class="v6-primary" id="swiperHomePrimary">
+    <button class="swiper-launch v6-play" id="swiperPlayOpen" type="button" aria-controls="swiperPlayPicker" aria-expanded="false">
+      <span class="v6-play-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 8c0-2 2-3 4-2l22 15a4 4 0 0 1 0 6L19 42c-2 1-4 0-4-2z" fill="currentColor" stroke="none"/></svg></span><span class="v6-play-label">Play</span>
+    </button>
+    <div class="v6-primary-stack">
+      <button class="swiper-launch v6-primary-action feature-settings" id="menuSettings" type="button"><span class="v6-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M20 5h8l2 6 5 3 6-2 4 7-4 5v6l4 5-4 7-6-2-5 3-2 6h-8l-2-6-5-3-6 2-4-7 4-5v-6l-4-5 4-7 6 2 5-3z" transform="translate(1 -2) scale(.95)"/><circle cx="24" cy="24" r="7"/></svg></span><span class="v6-label">Settings</span></button>
+      <button class="swiper-launch v6-primary-action feature-shop" id="menuShop" type="button"><span class="v6-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 9h6l5 24h21l5-17H14M18 39h.1M35 39h.1M17 33l-2 5h23"/><circle cx="19" cy="39" r="2" fill="currentColor"/><circle cx="35" cy="39" r="2" fill="currentColor"/></svg></span><span class="v6-label">Shop</span></button>
+      <button class="swiper-launch v6-primary-action feature-leaderboard" id="menuScores" type="button"><span class="v6-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40V8M8 40h33M14 34V24h7v10M25 34V13h7v21M36 34V19h4v15M16 7h16l-2 8-6 4-6-4z"/></svg></span><span class="v6-label">Leaderboard</span></button>
     </div>
+  </div>
+  <div class="v6-feature-grid" id="swiperHomeTools" aria-label="All Swiper features"><button class="swiper-launch v6-feature feature-account" id="menuAccount" type="button"><span class="v6-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="16" r="8"/><path d="M7 42c1-9 7-14 17-14s16 5 17 14"/></svg></span><span class="v6-label">Account</span></button>
+<button class="swiper-launch v6-feature feature-avatar" id="menuAvatar" type="button"><span class="v6-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><circle cx="18" cy="20" r="1.8" fill="currentColor" stroke="none"/><circle cx="30" cy="20" r="1.8" fill="currentColor" stroke="none"/><path d="M16 29c2 4 5 6 8 6s6-2 8-6"/></svg></span><span class="v6-label">Avatar</span></button>
+<button class="swiper-launch v6-feature feature-friends" id="menuFriends" type="button"><span class="v6-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="17" cy="17" r="6"/><circle cx="33" cy="19" r="5"/><path d="M4 41c1-8 5-13 13-13s12 5 13 13M29 29c7-2 12 2 14 9"/></svg></span><span class="v6-label">Friends</span></button>
+<button class="swiper-launch v6-feature feature-messages" id="menuMessages" type="button"><span class="v6-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 9h36v26H21l-10 7v-7H6zM14 18h20M14 25h15"/></svg></span><span class="v6-label">Messages</span></button>
+<button class="swiper-launch v6-feature feature-trade" id="menuTrade" type="button"><span class="v6-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 16h31l-7-7m7 7-7 7M41 32H10l7 7m-7-7 7-7"/></svg></span><span class="v6-label">Trade</span></button>
+<button class="swiper-launch v6-feature feature-song" id="menuSong" type="button"><span class="v6-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M29 8v25M29 8l13-3v25M29 15l13-3"/><ellipse cx="18" cy="35" rx="8" ry="6"/><ellipse cx="36" cy="32" rx="6" ry="5"/></svg></span><span class="v6-label">Song Player</span></button>
+<button class="swiper-launch v6-feature feature-updates" id="menuUpdates" type="button"><span class="v6-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M40 18A16 16 0 0 0 11 12L7 17M7 17V8M7 17h9M8 30a16 16 0 0 0 29 6l4-5M41 31v9M41 31h-9"/></svg></span><span class="v6-label">Updates</span></button>
+<button class="swiper-launch v6-feature feature-feedback" id="menuFeedback" type="button"><span class="v6-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m9 34-2 8 9-2 22-22-8-8zM25 14l9 9"/></svg></span><span class="v6-label">Feedback</span></button>
+<a class="swiper-launch v6-feature feature-contact" id="menuContact" href="mailto:messageswiper@gmail.com?subject=Contact%20Swiper"><span class="v6-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="10" width="38" height="28" rx="4"/><path d="m7 13 17 14 17-14"/></svg></span><span class="v6-label">Contact</span></a></div>
+  <nav class="v6-resource-grid" aria-label="Swiper information"><a class="swiper-launch v6-resource" href="about.html"><span class="v6-resource-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M24 21v12M24 14h.1"/></svg></span><span>About</span></a>
+<a class="swiper-launch v6-resource" href="how-to-play.html"><span class="v6-resource-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 10c8-3 13-1 17 3 4-4 9-6 17-3v27c-8-3-13-1-17 3-4-4-9-6-17-3zM24 13v27"/></svg></span><span>How to Play</span></a>
+<a class="swiper-launch v6-resource" href="gameplay-guide.html"><span class="v6-resource-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 9h28M10 19h28M10 29h18M10 39h23"/></svg></span><span>Gameplay Guide</span></a>
+<a class="swiper-launch v6-resource" href="community-guidelines.html"><span class="v6-resource-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 40 11v12c0 10-7 16-16 21C15 39 8 33 8 23V11z"/><path d="m16 24 6 6 11-13"/></svg></span><span>Community Rules</span></a>
+<a class="swiper-launch v6-resource" href="privacy.html"><span class="v6-resource-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="21" width="30" height="22" rx="4"/><path d="M15 21v-7a9 9 0 0 1 18 0v7M24 29v6"/></svg></span><span>Privacy</span></a>
+<a class="swiper-launch v6-resource" href="terms.html"><span class="v6-resource-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 5h17l8 8v30H12zM29 5v9h8M18 23h13M18 30h13M18 37h9"/></svg></span><span>Terms</span></a></nav>
+  <div class="v6-live">
+    <div class="online-counter" id="onlineCounter" role="status" aria-live="polite"><span id="onlineCountText">Players online: checking…</span><button type="button" class="online-refresh" id="refreshOnline" aria-label="Refresh online players" title="Refresh online players">↻</button></div>
     <div class="online-player-list" id="onlinePlayerList" aria-live="polite">Checking who is online…</div>
     <p class="small swiper-home-status" id="menuStatus">Create an account or sign in before playing.</p>
   </div>
@@ -5462,5 +5464,141 @@ body.screen-menu .home-info,body.screen-menu .site-footer{display:none!important
   #mainMenu.swiper-home-simple .swiper-sprite{animation:none!important}
   #mainMenu.swiper-home-simple .swiper-launch.is-activating *,
   #mainMenu.swiper-home-simple .swiper-mode-card.is-activating *{animation:none!important;transition:none!important}
+}
+</style>
+<style id="swiper-home-original-layout-v6">
+body.screen-menu{height:100svh!important;min-height:100svh!important;overflow:hidden!important;background:#020904!important}
+body.screen-menu .wrap{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:stretch!important;gap:0!important;width:100%!important;max-width:none!important;height:100svh!important;min-height:100svh!important;margin:0!important;padding:clamp(8px,1.4vh,17px) clamp(9px,1.8vw,24px)!important;overflow:hidden!important}
+body.screen-menu .wrap>header,body.screen-menu .wrap>.layout,body.screen-menu .wrap>.foot,body.screen-menu .home-info,body.screen-menu #swiperSiteFooter{display:none!important}
+#mainMenu.swiper-home-v6{position:relative!important;isolation:isolate!important;display:flex!important;flex:1 1 auto!important;flex-direction:column!important;justify-content:space-between!important;align-items:stretch!important;width:min(100%,1280px)!important;max-width:1280px!important;height:100%!important;max-height:100%!important;min-height:0!important;margin:0 auto!important;padding:clamp(10px,1.4vw,18px)!important;gap:clamp(6px,.9vh,10px)!important;overflow:hidden!important;border:1px solid #244b35!important;border-radius:23px!important;background:radial-gradient(ellipse at 50% -12%,#0e692a40 0,transparent 39%),radial-gradient(ellipse at 0 95%,#0a4b2630 0,transparent 42%),linear-gradient(150deg,#050d08,#07130b 48%,#030805)!important;box-shadow:0 18px 60px #000b,inset 0 1px #ffffff0a!important;color:#fff!important}
+#mainMenu.swiper-home-v6>*:not(.swiper-home-sky){position:relative;z-index:1}
+#mainMenu.swiper-home-v6 .swiper-home-sky{opacity:.92!important;contain:strict!important}
+#mainMenu.swiper-home-v6 .swiper-sprite{color:#20ed46!important;text-shadow:0 0 9px #16ff3a99,0 0 22px #0ee93455!important;opacity:.17!important;will-change:auto!important}
+#mainMenu.swiper-home-v6 .sprite-a{animation-duration:100s!important}#mainMenu.swiper-home-v6 .sprite-b{animation-duration:114s!important}#mainMenu.swiper-home-v6 .sprite-c{animation-duration:94s!important}#mainMenu.swiper-home-v6 .sprite-d{animation-duration:120s!important}#mainMenu.swiper-home-v6 .sprite-e{animation-duration:108s!important}#mainMenu.swiper-home-v6 .sprite-f{animation-duration:124s!important}#mainMenu.swiper-home-v6 .sprite-g{animation-duration:106s!important}#mainMenu.swiper-home-v6 .sprite-h{animation-duration:118s!important}#mainMenu.swiper-home-v6 .sprite-i{animation-duration:98s!important}#mainMenu.swiper-home-v6 .sprite-j{animation-duration:126s!important}
+@keyframes swiperSlowDrift{0%,100%{transform:translate3d(0,0,0) rotate(-3deg);opacity:.10}50%{transform:translate3d(9px,-10px,0) rotate(3deg);opacity:.27}}
+#mainMenu.swiper-home-v6 .v6-header{position:relative;display:flex;flex:0 0 auto;align-items:center;justify-content:center;min-height:clamp(47px,6.5vh,70px);margin:0;padding:0}
+#mainMenu.swiper-home-v6 .v6-wordmark{color:#fff;font:700 clamp(38px,6.1vh,63px)/.95 "Fredoka",sans-serif;letter-spacing:2.1px;text-align:center;text-shadow:0 4px 22px #000b}
+#mainMenu.swiper-home-v6 .v6-profile{position:absolute;right:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:7px;width:auto;max-width:min(38%,360px);min-height:36px;margin:0;padding:5px 8px;border:1px solid #2d553d;border-radius:11px;background:#09160feF!important;box-shadow:none!important;backdrop-filter:blur(8px)}
+#mainMenu.swiper-home-v6 .menu-profile-avatar{width:28px;height:28px;flex:0 0 28px;border-radius:9px}
+#mainMenu.swiper-home-v6 .menu-profile-copy{display:grid;gap:0;min-width:0}
+#mainMenu.swiper-home-v6 .menu-profile-name{color:#f4fff6;font:700 11px/1.2 "Fredoka",sans-serif}
+#mainMenu.swiper-home-v6 .menu-profile-username,#mainMenu.swiper-home-v6 .menu-profile-rank{color:#9db6a5;font:500 8px/1.2 "Quicksand",sans-serif}
+#mainMenu.swiper-home-v6 .menu-profile-edit{display:flex;align-items:center;gap:4px;min-height:27px;margin:0;padding:4px 7px;border:1px solid #385c43!important;border-radius:8px;background:#14271a!important;color:#f1fff4!important;font:700 10px "Fredoka",sans-serif}
+#mainMenu.swiper-home-v6 .v6-profile-icon{display:block;width:15px;height:15px}
+#mainMenu.swiper-home-v6 .v6-profile-icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+
+#mainMenu.swiper-home-v6 .v6-primary{display:grid;flex:0 0 clamp(158px,27vh,238px);grid-template-columns:minmax(0,1.08fr) minmax(260px,.92fr);gap:clamp(10px,1.6vw,18px);min-height:0;margin:0}
+#mainMenu.swiper-home-v6 .v6-play{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(5px,1vh,12px);width:100%;height:100%;min-height:0;padding:12px;border:2px solid #4ff05b!important;border-radius:22px!important;background:linear-gradient(145deg,#4be72d,#18bf22 46%,#07851c)!important;color:#fff!important;box-shadow:inset 0 2px 0 #ffffff50,0 8px 24px #00b92e32!important;transition:transform .2s ease,filter .2s ease,box-shadow .2s ease}
+#mainMenu.swiper-home-v6 .v6-play:hover{filter:brightness(1.08);transform:translateY(-2px);box-shadow:inset 0 2px 0 #ffffff64,0 12px 30px #00ec3e44!important}
+#mainMenu.swiper-home-v6 .v6-play-icon{display:grid;place-items:center;width:clamp(54px,10vh,92px);height:clamp(54px,10vh,92px);color:#fff;filter:drop-shadow(0 4px 5px #006a1b55)}
+#mainMenu.swiper-home-v6 .v6-play-icon svg{width:100%;height:100%;fill:currentColor;stroke:none}
+#mainMenu.swiper-home-v6 .v6-play-label{color:#fff;font:700 clamp(25px,3vw,38px)/1 "Fredoka",sans-serif;text-shadow:0 3px 7px #006c1c44}
+#mainMenu.swiper-home-v6 .v6-primary-stack{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:clamp(7px,1.1vh,11px);min-height:0}
+#mainMenu.swiper-home-v6 .v6-primary-action{display:flex;align-items:center;justify-content:flex-start;gap:clamp(11px,1.5vw,19px);width:100%;min-width:0;min-height:0;padding:8px clamp(12px,1.8vw,23px);border:1.5px solid var(--action-border)!important;border-radius:16px!important;background:linear-gradient(115deg,var(--action-a),var(--action-b))!important;color:#fff!important;text-align:left;box-shadow:inset 0 1px #ffffff30,0 7px 17px #0004!important;transition:transform .2s ease,filter .2s ease}
+#mainMenu.swiper-home-v6 .v6-primary-action:hover{transform:translateX(3px);filter:brightness(1.1)}
+#mainMenu.swiper-home-v6 .feature-settings{--action-a:#167ff0;--action-b:#0750bd;--action-border:#55a9ff}
+#mainMenu.swiper-home-v6 .feature-shop{--action-a:#a800ee;--action-b:#5c12c7;--action-border:#d18cff}
+#mainMenu.swiper-home-v6 .feature-leaderboard{--action-a:#ff9a17;--action-b:#d35409;--action-border:#ffd078}
+#mainMenu.swiper-home-v6 .v6-icon{display:grid;place-items:center;flex:0 0 clamp(31px,5.5vh,47px);width:clamp(31px,5.5vh,47px);height:clamp(31px,5.5vh,47px);color:#fff;transition:transform .3s cubic-bezier(.16,1.4,.3,1),filter .2s ease}
+#mainMenu.swiper-home-v6 .v6-icon svg,#mainMenu.swiper-home-v6 .v6-resource-icon svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;overflow:visible;filter:drop-shadow(0 2px 3px #0003)}
+#mainMenu.swiper-home-v6 .v6-label{display:block;min-width:0;overflow:hidden;color:#fff;font:700 clamp(15px,1.9vw,21px)/1.1 "Fredoka",sans-serif;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 2px 5px #0004}
+
+#mainMenu.swiper-home-v6 .v6-feature-grid{display:grid;flex:1 1 auto;min-height:88px;max-height:160px;width:100%;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:clamp(6px,.9vw,10px);margin:0;padding:0}
+#mainMenu.swiper-home-v6 .v6-feature,#mainMenu.swiper-home-v6 #menuReportIssue{display:flex;align-items:center;justify-content:flex-start;gap:clamp(7px,.9vw,11px);width:100%;min-width:0;min-height:0;height:100%;padding:7px clamp(8px,1vw,13px);border:1.2px solid var(--feature-border)!important;border-radius:12px!important;background:linear-gradient(115deg,var(--feature-a),var(--feature-b))!important;color:#fff!important;text-align:left;text-decoration:none!important;box-shadow:inset 0 1px #ffffff22,0 5px 14px #0003!important;transition:transform .19s ease,border-color .19s ease,filter .19s ease,box-shadow .19s ease}
+#mainMenu.swiper-home-v6 .v6-feature:hover,#mainMenu.swiper-home-v6 .v6-resource:hover{transform:translateY(-2px);filter:brightness(1.1);border-color:#ffffffd9!important;box-shadow:inset 0 1px #ffffff40,0 9px 20px #0005!important}
+#mainMenu.swiper-home-v6 .v6-feature .v6-icon,#mainMenu.swiper-home-v6 #menuReportIssue .v6-icon{flex-basis:clamp(24px,3.7vh,35px);width:clamp(24px,3.7vh,35px);height:clamp(24px,3.7vh,35px)}
+#mainMenu.swiper-home-v6 .v6-feature .v6-label,#mainMenu.swiper-home-v6 #menuReportIssue .v6-label{font-size:clamp(11px,1.3vw,15px)}
+#mainMenu.swiper-home-v6 .feature-account{--feature-a:#425b7e;--feature-b:#25364e;--feature-border:#8ca9d2}
+#mainMenu.swiper-home-v6 .feature-avatar{--feature-a:#b65b9b;--feature-b:#70336c;--feature-border:#e3a4d0}
+#mainMenu.swiper-home-v6 .feature-friends{--feature-a:#16aaa4;--feature-b:#08625f;--feature-border:#72e5d8}
+#mainMenu.swiper-home-v6 .feature-messages{--feature-a:#607be0;--feature-b:#303d8d;--feature-border:#a9baff}
+#mainMenu.swiper-home-v6 .feature-trade{--feature-a:#cb8135;--feature-b:#70421f;--feature-border:#ffce8d}
+#mainMenu.swiper-home-v6 .feature-song{--feature-a:#9664d7;--feature-b:#50327e;--feature-border:#d6b6ff}
+#mainMenu.swiper-home-v6 .feature-updates{--feature-a:#267fac;--feature-b:#164a73;--feature-border:#92d3fa}
+#mainMenu.swiper-home-v6 .feature-feedback{--feature-a:#77889a;--feature-b:#3f4d60;--feature-border:#c0d0e1}
+#mainMenu.swiper-home-v6 .feature-contact{--feature-a:#20a58e;--feature-b:#125a51;--feature-border:#8ce9d7}
+#mainMenu.swiper-home-v6 #menuReportIssue{--feature-a:#d95769;--feature-b:#792e3f;--feature-border:#ff9eaa}
+#mainMenu.swiper-home-v6 .v6-resource-grid{display:grid;flex:0 0 auto;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;width:100%;margin:0;padding:0}
+#mainMenu.swiper-home-v6 .v6-resource{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:27px;padding:4px 7px;border:1px solid #35533d!important;border-radius:9px!important;background:#0b1c10!important;color:#c8e8d0!important;text-decoration:none!important;font:600 clamp(9px,1vw,11px)/1 "Fredoka",sans-serif;transition:transform .18s ease,filter .18s ease}
+#mainMenu.swiper-home-v6 .v6-resource-icon{display:block;flex:0 0 14px;width:14px;height:14px}
+#mainMenu.swiper-home-v6 .v6-live{display:flex;flex:0 0 auto;flex-direction:column;align-items:center;gap:1px;margin:0;padding:0}
+#mainMenu.swiper-home-v6 .online-counter{display:flex;align-items:center;gap:8px;margin:0;padding:3px 9px;border:1px solid #34553c;border-radius:999px;background:#09160f;color:#c6e3cc;font:600 9px "Fredoka",sans-serif}
+#mainMenu.swiper-home-v6 .online-refresh{display:grid;place-items:center;width:19px;height:19px;min-height:19px;padding:0;border:1px solid #55745c!important;border-radius:50%!important;background:#1b3822!important;color:#e2ffea!important;font-size:13px!important}
+#mainMenu.swiper-home-v6 .online-player-list{display:block!important;max-width:90%;max-height:10px;overflow:hidden;color:#829c89;font:500 8px/1.1 "Quicksand",sans-serif;text-align:center}
+#mainMenu.swiper-home-v6 .swiper-home-status{display:block!important;max-width:90%;min-height:8px;margin:0;color:#849c8b;font:500 8px/1 "Quicksand",sans-serif}
+
+#mainMenu.swiper-home-v6 .swiper-play-picker[hidden]{display:none!important}
+#mainMenu.swiper-home-v6.is-play-open .v6-primary,#mainMenu.swiper-home-v6.is-play-open .v6-feature-grid,#mainMenu.swiper-home-v6.is-play-open .v6-resource-grid,#mainMenu.swiper-home-v6.is-play-open .v6-live{display:none!important}
+#mainMenu.swiper-home-v6.is-play-open .v6-picker{display:flex!important;flex:1 1 auto;flex-direction:column;min-height:0;max-height:100%;margin:0;padding:clamp(12px,1.5vw,20px);overflow:hidden;border:1px solid #3d704a;border-radius:20px;background:linear-gradient(145deg,#0d2514f5,#08150cf5);box-shadow:0 15px 38px #0008}
+#mainMenu.swiper-home-v6 .v6-picker-head{display:flex;flex:0 0 auto;align-items:center;justify-content:space-between;gap:12px;margin:0 0 clamp(10px,1.5vh,17px)}
+#mainMenu.swiper-home-v6 .v6-picker-head h2{margin:0;color:#fff;font:700 clamp(21px,3vh,30px) "Fredoka",sans-serif}
+#mainMenu.swiper-home-v6 .v6-back{display:flex;align-items:center;justify-content:center;min-height:37px;padding:6px 12px;border:1px solid #4c7755;border-radius:10px;background:#15341d;color:#fff;font:700 12px "Fredoka",sans-serif}
+#mainMenu.swiper-home-v6 .v6-mode-grid{display:grid;flex:1 1 auto;min-height:0;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:clamp(8px,1.1vw,13px)}
+#mainMenu.swiper-home-v6 .v6-mode{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(7px,1.2vh,12px);min-width:0;min-height:0;padding:10px;border:1.5px solid var(--mode-border)!important;border-radius:17px!important;background:linear-gradient(145deg,var(--mode-a),var(--mode-b))!important;color:#fff!important;text-align:center;box-shadow:inset 0 1px #ffffff30,0 7px 19px #0005!important}
+#mainMenu.swiper-home-v6 .mode-matchmaking{--mode-a:#2188ed;--mode-b:#124d86;--mode-border:#7ac2ff}
+#mainMenu.swiper-home-v6 .mode-lobbies{--mode-a:#637b96;--mode-b:#27384b;--mode-border:#bdcfe2}
+#mainMenu.swiper-home-v6 .mode-bot{--mode-a:#9b6fe1;--mode-b:#51357e;--mode-border:#d9baff}
+#mainMenu.swiper-home-v6 .mode-practice{--mode-a:#2bcf7e;--mode-b:#075f43;--mode-border:#7df0ad}
+#mainMenu.swiper-home-v6 .mode-community{--mode-a:#e99c36;--mode-b:#81450f;--mode-border:#ffd38a}
+#mainMenu.swiper-home-v6 .mode-card-icon{display:grid;place-items:center;width:clamp(43px,8vh,76px);height:clamp(43px,8vh,76px);padding:0;border:0;border-radius:0;background:transparent;color:#fff}
+#mainMenu.swiper-home-v6 .mode-card-icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 3px 4px #0004)}
+#mainMenu.swiper-home-v6 .mode-card-copy{display:flex;justify-content:center;min-width:0}
+#mainMenu.swiper-home-v6 .mode-card-copy strong{color:#fff;font:700 clamp(13px,1.55vw,19px)/1.12 "Fredoka",sans-serif;text-align:center;text-shadow:0 2px 5px #0005;white-space:normal}
+
+/* High-end one-tap response: icon slides to the name and the label springs into place. */
+#mainMenu.swiper-home-v6 .v6-feature.is-activating,#mainMenu.swiper-home-v6 .v6-primary-action.is-activating,#mainMenu.swiper-home-v6 .v6-resource.is-activating,#mainMenu.swiper-home-v6 .v6-mode.is-activating{z-index:6;border-color:#fff!important;filter:brightness(1.15);box-shadow:0 0 0 2px #ffffff55,0 12px 30px #0009,0 0 25px #fff2!important}
+#mainMenu.swiper-home-v6 .v6-feature.is-activating .v6-icon,#mainMenu.swiper-home-v6 .v6-primary-action.is-activating .v6-icon,#mainMenu.swiper-home-v6 .v6-resource.is-activating .v6-resource-icon,#mainMenu.swiper-home-v6 .v6-mode.is-activating .mode-card-icon{animation:swiperV6IconTravel .58s cubic-bezier(.16,1.45,.3,1) both;filter:drop-shadow(0 0 12px #fff9)}
+#mainMenu.swiper-home-v6 .v6-feature.is-activating .v6-label,#mainMenu.swiper-home-v6 .v6-primary-action.is-activating .v6-label,#mainMenu.swiper-home-v6 .v6-resource.is-activating>span:last-child,#mainMenu.swiper-home-v6 .v6-mode.is-activating .mode-card-copy{animation:swiperV6LabelBounce .58s cubic-bezier(.16,1.4,.3,1) both}
+#mainMenu.swiper-home-v6 .v6-play.is-activating .v6-play-icon{animation:swiperV6PlayLaunch .62s cubic-bezier(.16,1.45,.3,1) both;filter:drop-shadow(0 0 18px #fff9)}
+#mainMenu.swiper-home-v6 .v6-play.is-activating .v6-play-label{animation:swiperV6PlayLabel .62s cubic-bezier(.16,1.4,.3,1) both}
+@keyframes swiperV6IconTravel{0%{transform:translateX(0) scale(1) rotate(0)}36%{transform:translateX(13px) scale(1.18) rotate(-8deg)}62%{transform:translateX(6px) scale(.94) rotate(3deg)}82%{transform:translateX(10px) scale(1.06)}100%{transform:translateX(8px) scale(1) rotate(0)}}
+@keyframes swiperV6LabelBounce{0%{opacity:.35;transform:translateX(13px) scale(.93);filter:blur(2px)}56%{opacity:1;transform:translateX(-3px) scale(1.06);filter:blur(0)}78%{transform:translateX(2px) scale(.99)}100%{opacity:1;transform:translateX(0) scale(1);filter:blur(0)}}
+@keyframes swiperV6PlayLaunch{0%{transform:translateY(0) scale(1)}38%{transform:translateY(10px) scale(1.2) rotate(5deg)}68%{transform:translateY(-4px) scale(.94) rotate(-3deg)}100%{transform:translateY(0) scale(1)}}
+@keyframes swiperV6PlayLabel{0%{opacity:.4;transform:translateY(-9px) scale(.92)}58%{opacity:1;transform:translateY(3px) scale(1.08)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@media(min-width:1100px) and (orientation:landscape){#mainMenu.swiper-home-v6 .v6-feature-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:1099px){#mainMenu.swiper-home-v6 .v6-feature-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:900px){#mainMenu.swiper-home-v6 .v6-primary{grid-template-columns:minmax(0,1fr) minmax(225px,.9fr)}#mainMenu.swiper-home-v6 .v6-feature-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#mainMenu.swiper-home-v6 .v6-resource-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){
+  #mainMenu.swiper-home-v6 .v6-header{min-height:44px}
+  #mainMenu.swiper-home-v6 .v6-wordmark{font-size:clamp(27px,7vw,38px)}
+  #mainMenu.swiper-home-v6 .v6-profile{max-width:44%;gap:5px;padding:4px 5px}
+  #mainMenu.swiper-home-v6 .menu-profile-username,#mainMenu.swiper-home-v6 .menu-profile-rank{display:none}
+  #mainMenu.swiper-home-v6 .menu-profile-name{font-size:9px}
+  #mainMenu.swiper-home-v6 .menu-profile-edit{font-size:0;padding:5px}
+  #mainMenu.swiper-home-v6 .v6-primary{flex-basis:clamp(145px,23vh,190px);grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:7px}
+  #mainMenu.swiper-home-v6 .v6-primary-stack{gap:6px}
+  #mainMenu.swiper-home-v6 .v6-primary-action{gap:7px;padding:6px 8px;border-radius:12px!important}
+  #mainMenu.swiper-home-v6 .v6-primary-action .v6-icon{width:27px;height:27px;flex-basis:27px}
+  #mainMenu.swiper-home-v6 .v6-primary-action .v6-label{font-size:clamp(12px,3vw,16px)}
+  #mainMenu.swiper-home-v6 .v6-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-height:none;gap:6px}
+  #mainMenu.swiper-home-v6 .v6-feature{min-height:39px;padding:5px 7px;gap:7px}
+  #mainMenu.swiper-home-v6 .v6-feature .v6-icon,#mainMenu.swiper-home-v6 #menuReportIssue .v6-icon{width:24px;height:24px;flex-basis:24px}
+  #mainMenu.swiper-home-v6 .v6-feature .v6-label,#mainMenu.swiper-home-v6 #menuReportIssue .v6-label{font-size:clamp(10px,2.7vw,13px)}
+  #mainMenu.swiper-home-v6 .v6-resource-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  #mainMenu.swiper-home-v6 .v6-resource{font-size:9px;gap:4px;min-height:25px}
+  #mainMenu.swiper-home-v6 .v6-resource-icon{width:13px;height:13px;flex-basis:13px}
+}
+@media(max-width:380px){
+  #mainMenu.swiper-home-v6 .v6-primary{grid-template-columns:1fr;flex-basis:150px}
+  #mainMenu.swiper-home-v6 .v6-play{min-height:75px;flex-direction:row;gap:12px}
+  #mainMenu.swiper-home-v6 .v6-play-icon{width:38px;height:38px}
+  #mainMenu.swiper-home-v6 .v6-play-label{font-size:22px}
+  #mainMenu.swiper-home-v6 .v6-primary-stack{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr}
+  #mainMenu.swiper-home-v6 .v6-primary-action{justify-content:center;gap:4px;padding:4px;flex-direction:column}
+  #mainMenu.swiper-home-v6 .v6-primary-action .v6-label{font-size:10px}
+  #mainMenu.swiper-home-v6 .v6-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-height:650px) and (orientation:landscape){
+  #mainMenu.swiper-home-v6{gap:5px!important;padding:8px 12px!important}
+  #mainMenu.swiper-home-v6 .v6-header{min-height:38px}
+  #mainMenu.swiper-home-v6 .v6-wordmark{font-size:31px}
+  #mainMenu.swiper-home-v6 .v6-primary{flex-basis:clamp(128px,23vh,160px)}
+  #mainMenu.swiper-home-v6 .v6-feature-grid{max-height:110px;min-height:76px}
+  #mainMenu.swiper-home-v6 .v6-feature{padding:4px 7px}
+  #mainMenu.swiper-home-v6 .v6-resource{min-height:22px}
+}
+@media(prefers-reduced-motion:reduce){
+  #mainMenu.swiper-home-v6 .swiper-sprite{animation:none!important}
+  #mainMenu.swiper-home-v6 .v6-feature.is-activating *,#mainMenu.swiper-home-v6 .v6-primary-action.is-activating *,#mainMenu.swiper-home-v6 .v6-resource.is-activating *,#mainMenu.swiper-home-v6 .v6-mode.is-activating *,#mainMenu.swiper-home-v6 .v6-play.is-activating *{animation:none!important;transition:none!important}
 }
 </style>
