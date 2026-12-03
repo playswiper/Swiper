@@ -4723,3 +4723,51 @@ body.playing-fullscreen .layout.view-game>main>.arena{flex:1 1 auto!important;mi
 
 </style>
 
+
+
+<!-- Swiper performance pass: avoid duplicate per-frame effects -->
+<style id="swiper-performance-pass">
+/* Gameplay position is already interpolated by the JS loop; don't animate it twice. */
+.layout.view-game .runner:not(.hidden) {
+  animation: none !important;
+  transition: none !important;
+  will-change: top;
+}
+/* Remove perpetual decorative work while the game is running. */
+.layout.view-game .arena:after {
+  animation: none !important;
+  background: none !important;
+}
+.layout.view-game .spike {
+  filter: none !important;
+}
+/* Keep transitions short and GPU-friendly; avoid animating expensive visual properties. */
+button:not(:disabled) {
+  transition: transform .12s ease, opacity .12s ease !important;
+}
+button:not(:disabled):active {
+  animation: none !important;
+  filter: none !important;
+}
+.level-card:hover,
+.friend-card:hover,
+.shop-item:hover {
+  transition: transform .12s ease !important;
+  box-shadow: none !important;
+}
+/* Don't animate hidden screens or hidden interface elements. */
+[hidden],
+.hidden {
+  animation: none !important;
+  transition: none !important;
+}
+/* Respect system motion preferences across every Swiper overlay and widget. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
