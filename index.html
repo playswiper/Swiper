@@ -5710,3 +5710,153 @@ body.swiper-practice-only #mainMenu.swiper-home-v6 #menuReportIssue{
 }
 #mainMenu.swiper-home-v6 .v6-profile .menu-profile-edit:not(.is-expanded){gap:0;padding-left:6px;padding-right:6px}
 </style>
+
+<style id="swiper-square-icon-confirm-navigation">
+/* Homepage feature controls are compact, genuinely square icon tiles. */
+#mainMenu.swiper-home-v6 .v6-feature-grid{
+  display:grid!important;
+  flex:0 0 auto!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  grid-auto-rows:minmax(0,1fr)!important;
+  justify-items:center!important;
+  align-items:stretch!important;
+  gap:clamp(6px,1vw,11px)!important;
+  width:100%!important;
+  max-height:none!important;
+  min-height:0!important;
+  margin:0!important;
+}
+#mainMenu.swiper-home-v6 .v6-feature,
+#mainMenu.swiper-home-v6 #menuReportIssue{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  justify-self:center!important;
+  gap:7px!important;
+  width:min(100%,92px)!important;
+  min-width:0!important;
+  min-height:0!important;
+  height:auto!important;
+  aspect-ratio:1 / 1!important;
+  padding:8px!important;
+  border-radius:16px!important;
+  text-align:center!important;
+}
+#mainMenu.swiper-home-v6 .v6-feature .v6-icon,
+#mainMenu.swiper-home-v6 #menuReportIssue .v6-icon{
+  flex:0 0 35px!important;
+  width:35px!important;
+  height:35px!important;
+}
+#mainMenu.swiper-home-v6 .v6-feature.is-expanded,
+#mainMenu.swiper-home-v6 #menuReportIssue.is-expanded{
+  flex-direction:row!important;
+  width:min(100%,180px)!important;
+  aspect-ratio:auto!important;
+  justify-content:center!important;
+  gap:8px!important;
+}
+#mainMenu.swiper-home-v6 .v6-resource{
+  min-height:34px!important;
+  border-radius:10px!important;
+}
+#mainMenu.swiper-home-v6 .v6-resource:not(.is-expanded)>span:last-child{
+  display:none!important;
+}
+#mainMenu.swiper-home-v6 .v6-resource.is-expanded{
+  gap:7px!important;
+  padding-inline:10px!important;
+}
+#mainMenu.swiper-home-v6 .v6-mode:not(.is-expanded) .mode-card-icon{
+  width:clamp(44px,7vh,66px)!important;
+  height:clamp(44px,7vh,66px)!important;
+}
+#mainMenu.swiper-home-v6 .v6-mode.is-expanded .mode-card-icon{
+  width:44px!important;height:44px!important;flex:0 0 44px!important;
+}
+#mainMenu.swiper-home-v6 .v6-primary-action:not(.is-expanded){
+  justify-content:center!important;gap:0!important;
+}
+#mainMenu.swiper-home-v6 .v6-play:not(.is-expanded){flex-direction:column!important}
+#mainMenu.swiper-home-v6 .v6-play.is-expanded{flex-direction:row!important}
+#mainMenu.swiper-home-v6 .v6-feature:focus-visible,
+#mainMenu.swiper-home-v6 .v6-primary-action:focus-visible,
+#mainMenu.swiper-home-v6 .v6-resource:focus-visible,
+#mainMenu.swiper-home-v6 .v6-mode:focus-visible,
+#mainMenu.swiper-home-v6 .v6-play:focus-visible{
+  outline:3px solid #fff!important;outline-offset:3px!important;
+}
+@media(max-width:620px){
+  #mainMenu.swiper-home-v6 .v6-feature-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  #mainMenu.swiper-home-v6 .v6-feature,#mainMenu.swiper-home-v6 #menuReportIssue{
+    width:min(100%,78px)!important;padding:6px!important;border-radius:13px!important;
+  }
+  #mainMenu.swiper-home-v6 .v6-feature .v6-icon,
+  #mainMenu.swiper-home-v6 #menuReportIssue .v6-icon{
+    flex-basis:29px!important;width:29px!important;height:29px!important;
+  }
+}
+@media(max-height:650px) and (orientation:landscape){
+  #mainMenu.swiper-home-v6 .v6-feature-grid{grid-template-columns:repeat(7,minmax(0,1fr))!important}
+  #mainMenu.swiper-home-v6 .v6-feature,#mainMenu.swiper-home-v6 #menuReportIssue{
+    width:min(100%,66px)!important;padding:5px!important;
+  }
+  #mainMenu.swiper-home-v6 .v6-feature .v6-icon,
+  #mainMenu.swiper-home-v6 #menuReportIssue .v6-icon{
+    flex-basis:25px!important;width:25px!important;height:25px!important;
+  }
+}
+</style>
+<script id="swiper-confirm-then-navigate">
+(()=>{
+  const home=document.getElementById("mainMenu");
+  if(!home||home.dataset.confirmNavigationReady==="1")return;
+  home.dataset.confirmNavigationReady="1";
+  const selector=[
+    ".v6-play",".v6-primary-action",".v6-feature","#menuReportIssue",
+    ".v6-resource",".v6-mode",".v6-profile-edit"
+  ].join(",");
+  const collapseOthers=(keep)=>{
+    home.querySelectorAll(selector).forEach(node=>{
+      if(node===keep)return;
+      node.classList.remove("is-expanded","is-activating");
+      delete node.dataset.swiperArmed;
+      node.setAttribute("aria-expanded","false");
+    });
+  };
+  home.addEventListener("click",event=>{
+    const item=event.target.closest(selector);
+    if(!item||!home.contains(item)){
+      collapseOthers(null);
+      return;
+    }
+    /* First press is an intentional reveal only. Stop every existing
+       navigation/action handler; the second press runs the original handler. */
+    if(item.dataset.swiperArmed!=="1"){
+      event.preventDefault();
+      event.stopPropagation();
+      event.stopImmediatePropagation();
+      collapseOthers(item);
+      item.dataset.swiperArmed="1";
+      item.classList.add("is-expanded");
+      item.setAttribute("aria-expanded","true");
+      const label=item.querySelector(".v6-label,.mode-card-copy strong,.v6-play-label");
+      const name=(label?.textContent||item.getAttribute("aria-label")||item.textContent||"Open").trim();
+      item.setAttribute("aria-label",name+" — press again to open");
+      return;
+    }
+    delete item.dataset.swiperArmed;
+    item.classList.remove("is-expanded");
+    item.setAttribute("aria-expanded","false");
+    const label=item.querySelector(".v6-label,.mode-card-copy strong,.v6-play-label");
+    if(label)item.setAttribute("aria-label",label.textContent.trim());
+    /* Do not prevent this press: the app's original route/action now fires. */
+  },true);
+  home.querySelectorAll(selector).forEach(item=>{
+    const label=item.querySelector(".v6-label,.mode-card-copy strong,.v6-play-label");
+    if(label)item.setAttribute("aria-label",label.textContent.trim());
+    item.setAttribute("aria-expanded","false");
+  });
+})();
+</script>
