@@ -1303,11 +1303,10 @@ body.swiper-screen-messages .layout #friendsPage {
 <div class="gamehead"><div><div class="eyebrow">SWIPER</div><h2 id="modeTitle">Practice run</h2></div><div class="scores"><div class="scorebox"><strong id="score">0</strong><span>Score</span></div><div class="scorebox"><strong id="best">0</strong><span>Best</span></div><button class="secondary options-trigger" id="optionsButton" aria-label="Game options" aria-expanded="false">•••</button></div></div>
 <div class="options-menu hidden" id="optionsMenu"><button class="secondary" id="optionPause">Pause</button><button class="secondary" id="optionRestart">Restart</button><div class="field hidden" id="difficultyWrap"><label for="difficulty">Bot difficulty</label><select id="difficulty"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option><option value="expert">Expert</option><option value="impossible">Impossible</option></select></div><button class="secondary" id="optionModes">Change mode</button><button class="secondary" id="optionExit">Main menu</button></div>
 <div id="tournamentHud" class="tournament-hud hidden" aria-live="polite"></div>
-<div id="teamHud" class="team-hud hidden"><button type="button" id="toggleTeamBoard" class="secondary team-board-toggle" aria-expanded="true">Hide leaderboard</button><div id="teamBoard" class="team-board" aria-live="polite"></div></div></div>
+<div id="teamHud" class="team-hud hidden"><button type="button" id="toggleTeamBoard" class="secondary team-board-toggle" aria-expanded="true">Hide leaderboard</button><div id="teamBoard" class="team-board" aria-live="polite"></div></div>
 <div class="arena" id="arena" aria-label="Swiper up or down to change lanes">
 <video class="arena-video hidden" id="arenaVideo" loop playsinline aria-label="Arena background video"></video><div class="midline"></div><div id="betaGameplayHud" class="beta-gameplay-hud hidden" aria-live="off"><div><small>FPS</small><b id="betaFps">0</b></div></div><div id="betaSwipeEffect" class="beta-swipe-effect hidden" aria-hidden="true"><span id="betaSwipeArrow">↑</span><b id="betaSwipeReadout">0 px</b></div><div class="runner ghost-runner hidden" id="bestGhost" aria-hidden="true"></div><div class="runner" id="player"></div><div class="runner bot hidden" id="bot"></div><div class="lane-control-buttons" id="laneControlButtons" aria-label="Movement controls"><button type="button" class="lane-control" id="moveLaneUp" aria-label="Move to top lane">↑</button><button type="button" class="lane-control" id="moveLaneDown" aria-label="Move to bottom lane">↓</button></div>
 <div class="overlay" id="overlay"><div class="overlay-inner"><div class="eyebrow">Ready?</div><h3 id="overlayTitle">Stay on the move.</h3><p id="overlayText">Swipe up or down to dodge spikes.</p><button class="primary" id="overlayStart">Start game</button><button class="secondary" id="swiperReconnectUnlock" type="button" hidden>Reconnect &amp; Unlock Everything</button></div></div>
-</div>
 </div>
 <div class="controls game-controls" style="display:none!important" aria-hidden="true"><button class="primary" id="start" type="button" tabindex="-1">Start game</button></div>
 
@@ -2526,9 +2525,10 @@ setInterval(()=>{if(user&&profile)checkAcceptedChallenge()},2500);setInterval(()
 db.auth.onAuthStateChange((event)=>{if(event==="PASSWORD_RECOVERY"&&!swiperBanLock){showScreen("account");$("recoveryForm").classList.remove("hidden");msg("authMessage","Choose a new password below.","good");setTimeout(()=>syncAccount().catch(e=>console.warn("Account sync after password recovery failed:",e)),0)}});
 setInterval(()=>{if(user){pollSwiperCalls();pollSwiperMessageNotifications()}},2300);
 document.addEventListener("visibilitychange",()=>{const v=$("arenaVideo");if(document.visibilityState==="visible"&&running&&!paused&&v&&!v.classList.contains("hidden")&&v.src){v.muted=true;v.play().catch(()=>{if($("arenaVideoStatus"))$("arenaVideoStatus").textContent="Tap the game screen to resume background video playback."})}});
-/* Smooth transition overlay for settings changes and mode/game navigation. */
+/* Ordered screen/mode transitions: compound actions must never overwrite each other. */
 (function installTransitionLoader(){
-  let overlay=null,hideTimer=0,midpointTimer=0,tickTimer=0,startedAt=0,active=false,pendingNavigation=null;
+  let overlay=null,hideTimer=0,midpointTimer=0,tickTimer=0,startedAt=0,active=false,midpointDone=false;
+  const pendingNavigations=[];
   const loadingLabels=["Loading.","Loading..","Loading…"];
   function ensureOverlay(){
     if(overlay&&overlay.isConnected)return overlay;
@@ -2540,9 +2540,22 @@ document.addEventListener("visibilitychange",()=>{const v=$("arenaVideo");if(doc
     document.body.appendChild(overlay);
     return overlay;
   }
+  function runPendingNavigations(){
+    const queue=pendingNavigations.splice(0);
+    for(const navigate of queue){
+      try{navigate()}catch(error){console.error("Swiper navigation failed:",error)}
+    }
+  }
   function showTransitionLoading(onMidpoint){
-    if(active){if(typeof onMidpoint==="function")pendingNavigation=onMidpoint;return}
-    active=true;pendingNavigation=typeof onMidpoint==="function"?onMidpoint:null;
+    if(typeof onMidpoint==="function"){
+      if(active&&midpointDone){
+        try{onMidpoint()}catch(error){console.error("Swiper navigation failed:",error)}
+        return;
+      }
+      pendingNavigations.push(onMidpoint);
+    }
+    if(active)return;
+    active=true;midpointDone=false;
     const el=ensureOverlay(),word=el.querySelector(".swiper-transition-word");
     startedAt=performance.now();
     el.classList.remove("swiper-transition-exit","swiper-transition-visible");
@@ -2555,28 +2568,39 @@ document.addEventListener("visibilitychange",()=>{const v=$("arenaVideo");if(doc
     update();tickTimer=setInterval(update,80);
     clearTimeout(hideTimer);clearTimeout(midpointTimer);
     midpointTimer=setTimeout(()=>{
-      const navigate=pendingNavigation;pendingNavigation=null;
-      if(navigate)navigate();
+      midpointDone=true;
+      runPendingNavigations();
     },600);
     hideTimer=setTimeout(()=>{
-      el.classList.remove("swiper-transition-visible");el.classList.add("swiper-transition-exit");clearInterval(tickTimer);
-      setTimeout(()=>{el.classList.remove("swiper-transition-exit");active=false;pendingNavigation=null},420);
+      el.classList.remove("swiper-transition-visible");el.classList.add("swiper-transition-exit");
+      clearInterval(tickTimer);
+      setTimeout(()=>{
+        el.classList.remove("swiper-transition-exit");
+        active=false;midpointDone=false;
+        if(pendingNavigations.length)runPendingNavigations();
+      },420);
     },1200);
   }
   const originalShowScreen=showScreen;
   showScreen=function(name){
     if(name!==screen&&(name==="menu"||name==="settings"||name==="game"||name==="match"||name==="online")){
-      const args=arguments;
-      showTransitionLoading(()=>originalShowScreen.apply(this,args));
+      const receiver=this,args=arguments;
+      showTransitionLoading(()=>originalShowScreen.apply(receiver,args));
       return;
     }
     return originalShowScreen.apply(this,arguments);
   };
   const originalChooseMode=chooseMode;
-  chooseMode=function(nextMode){if(nextMode!==mode){showTransitionLoading(()=>originalChooseMode.apply(this,arguments));return}return originalChooseMode.apply(this,arguments)};
-  document.addEventListener("change",event=>{if(event.target&&event.target.closest&&event.target.closest("#settingsPanel"))showTransitionLoading()},true);
-  document.addEventListener("click",event=>{const button=event.target&&event.target.closest?event.target.closest("#settingsPanel button"):null;if(button&&!button.matches("[data-back],#settingsPanel .nav-back"))showTransitionLoading()},true);
+  chooseMode=function(nextMode){
+    if(nextMode!==mode){
+      const receiver=this,args=arguments;
+      showTransitionLoading(()=>originalChooseMode.apply(receiver,args));
+      return;
+    }
+    return originalChooseMode.apply(this,arguments);
+  };
 })();
+
 showScreen("menu");
 const loadingEl=$("swiperLoading");
 let swiperLoadingMinimumDone=false;
