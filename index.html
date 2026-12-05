@@ -1726,7 +1726,7 @@ function launchGameplay(nextMode){
     const begin=()=>{
       try{
         const rect=arena.getBoundingClientRect();
-        if((rect.width<120||rect.height<100)&&launchGameplay._attempts<10){
+        if((rect.width<120||rect.height<100)&&(launchGameplay._attempts||0)<10){
           launchGameplay._attempts=(launchGameplay._attempts||0)+1;
           requestAnimationFrame(begin);
           return;
