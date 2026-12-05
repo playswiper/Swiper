@@ -1305,6 +1305,65 @@ body.playing-fullscreen .layout.view-game #laneControlButtons .lane-control{
   touch-action:manipulation!important;
 }
 </style>
+
+<style id="swiper-arena-visual-recovery">
+/* Restore the actual playfield artwork removed by the old global visual reset. */
+body.playing-fullscreen .layout.view-game .arena{
+  background:linear-gradient(180deg,#111722 0%,#111722 49.4%,#263346 49.5%,#263346 50.5%,#0c111a 50.6%,#0c111a 100%)!important;
+  border:1px solid #34445b!important;
+}
+body.playing-fullscreen .layout.view-game .arena:before{
+  display:block!important;
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:0!important;
+  pointer-events:none!important;
+  background:repeating-linear-gradient(90deg,transparent 0 47px,#ffffff08 48px),linear-gradient(180deg,transparent 0 49.6%,#8fa3bd22 49.8% 50.2%,transparent 50.4%)!important;
+}
+body.playing-fullscreen .layout.view-game .arena:after{
+  display:block!important;
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:1!important;
+  pointer-events:none!important;
+  background:linear-gradient(90deg,#080d16aa,transparent 20%,transparent 80%,#080d16aa)!important;
+}
+body.playing-fullscreen .layout.view-game .midline{
+  display:block!important;
+  position:absolute!important;
+  z-index:2!important;
+  left:0!important;
+  right:0!important;
+  top:50%!important;
+  height:1px!important;
+  background:#91a4bf33!important;
+  pointer-events:none!important;
+}
+body.playing-fullscreen .layout.view-game #player{
+  width:24px!important;
+  height:24px!important;
+  min-width:24px!important;
+  min-height:24px!important;
+  z-index:10!important;
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+}
+body.playing-fullscreen .layout.view-game #bot:not(.hidden){
+  width:22px!important;
+  height:22px!important;
+  z-index:9!important;
+  display:block!important;
+  visibility:visible!important;
+}
+body.playing-fullscreen .layout.view-game .spike{
+  z-index:6!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
+</style>
 </head>
 <body><script id="swiperWatchModeInit">(()=>{const mq=window.matchMedia("(max-width:260px) and (max-height:420px)");const apply=()=>{document.body.classList.toggle("swiper-watch-mode",mq.matches);document.documentElement.classList.toggle("swiper-watch-viewport",mq.matches)};apply();if(mq.addEventListener)mq.addEventListener("change",apply);else if(mq.addListener)mq.addListener(apply);window.addEventListener("orientationchange",apply,{passive:true});})();</script><div id="swiperReaderModeNotice" role="note" aria-label="Web view reminder">SWITCH BACK TO WEB VIEW FROM READING MODE</div>
 <div id="restrictedScreen" class="restricted-screen hidden" role="alert"><div class="restricted-card"><div class="restricted-mark">S</div><p class="eyebrow">SWIPER ACCOUNT STATUS</p><h1 id="restrictedTitle">Account restricted</h1><p id="restrictedText">This account cannot access Swiper right now.</p><p id="restrictedDetail" class="small"></p><a class="restrictedContact" href="mailto:messageswiper@gmail.com?subject=Swiper%20ban%20appeal">If you think this is a mistake, contact messageswiper@gmail.com</a><button id="restrictedLogout" class="primary">Sign out</button></div></div><audio id="swiperBgMusic" preload="auto" loop playsinline crossorigin="anonymous" aria-label="Swiper background music"><source src="https://raw.githubusercontent.com/Mystarnight-Extras/Swiper/main/1%20Hour%20Of%20Relaxed%20Scene-%5BAudioTrimmer.com%5D.mp3" type="audio/mpeg"></audio><div id="swiperLoading" role="status" aria-live="polite"><div class="swiper-loading-card"><div class="loading-brand">SWIPER</div><div class="loading-progress" role="img" aria-label="Loading animation"><span class="loading-step"></span><span class="loading-step"></span><span class="loading-step"></span><span class="loading-step"></span><span class="loading-step"></span><span class="loading-step"></span><span class="loading-step"></span><span class="loading-step"></span></div><div class="loading-caption" id="swiperLoadingCaption">LOADING...</div><div id="swiperFirstVisitCheck" class="swiper-first-visit-check" hidden><p>Quick security check — complete this once to enter Swiper.</p><div id="swiperFirstVisitTurnstile"></div><button class="primary" id="swiperFirstVisitContinue" type="button" disabled>Continue to Swiper</button></div></div></div><div class="wrap">
