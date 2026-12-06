@@ -54,6 +54,13 @@ Deno.serve(async(req:Request)=>{
  if(length>4096)return reply(origin,413,{error:"Request is too large."});
  let body:{provider_track_id?:unknown;activate?:unknown};
  try{body=await req.json()}catch{return reply(origin,400,{error:"Invalid track request."})}
+ const authorization=req.headers.get("authorization")??"";
+ const token=authorization.match(/^Bearer\\s+(.+)$/i)?.[1];
+ if(!token)return reply(origin,401,{error:"Sign in with a registered Swiper account first."});
+ const identity=await fetch(`${SUPABASE_URL}/auth/v1/user`,{headers:{"apikey":req.headers.get("apikey")??"","Authorization":"Bearer "+token,"Accept":"application/json"}});
+ if(!identity.ok)return reply(origin,401,{error:"Your account session could not be verified."});
+ const actor=await identity.json().catch(()=>null);
+ if(!actor?.id||actor.is_anonymous===true||actor.app_metadata?.provider==="anonymous"||actor.app_metadata?.providers?.includes("anonymous"))return reply(origin,403,{error:"A registered Swiper account is required."});
  const id=typeof body.provider_track_id==="string"?body.provider_track_id.trim():"";
  if(!/^[a-zA-Z0-9_-]{1,100}$/.test(id))return reply(origin,400,{error:"Invalid track ID."});
  try{
