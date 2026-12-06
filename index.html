@@ -2252,7 +2252,7 @@ function initSwiperGlobalChat(){
  const appendGlobalChatMessage=(displayName,content,preset=false,mine=false,createdAt=new Date())=>{const label=String(displayName||"Player").trim()||"Player";const item=document.createElement("article");item.className="swiper-global-message"+(mine?" mine":"");const avatar=document.createElement("span");avatar.className="swiper-global-message-avatar";avatar.textContent=label.slice(0,1).toUpperCase();avatar.setAttribute("aria-label",label);const bodyWrap=document.createElement("div");bodyWrap.className="swiper-global-message-bubble";const head=document.createElement("span");head.className="swiper-global-message-head";const name=document.createElement("strong");name.textContent=label;const time=document.createElement("time");const date=createdAt instanceof Date?createdAt:new Date(createdAt);time.textContent=Number.isNaN(date.getTime())?"":date.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});head.append(name,time);const body=document.createElement("span");body.className="swiper-global-message-text";body.textContent=content;bodyWrap.append(head,body);item.append(bodyWrap);list.append(item);list.scrollTop=list.scrollHeight};
  
  try{
-  globalLive=db.channel("swiper-global-chat-live",{config:{presence:{key:user?.id||("guest-"+Math.random().toString(36).slice(2))},broadcast:{self:false}}});
+  globalLive=db.channel("swiper-global-chat-live",{config:{presence:{key:"session-"+Math.random().toString(36).slice(2)},broadcast:{self:false}}});
   globalLive.on("presence",{event:"sync"},updateGlobalOnline)
    .on("presence",{event:"join"},({newPresences})=>{updateGlobalOnline();(newPresences||[]).forEach(p=>{const key=p.user_id||p.display_name;if(key&&!globalPresenceSeen.has(key)){globalPresenceSeen.add(key);if(p.display_name)globalSystem(p.display_name+" Joined The Chat")}})})
    .on("postgres_changes",{event:"INSERT",schema:"public",table:"swiper_global_chat_messages"},()=>{if(typeof refresh==="function")refresh()})
@@ -2391,7 +2391,7 @@ function initSwiperGlobalChat(){
   panel.hidden=!opening;launcher.setAttribute("aria-expanded",String(opening));
   if(opening){
    unreadChatCount=0;paintUnread();
-   if(globalLive&&globalLiveReady){const tracked=await globalLive.track({display_name:profile?.display_name||profile?.username||(user?"Player":"Guest"),user_id:user?.id||null});if(tracked?.error)setStatus("Could not join online chat presence.",true);updateGlobalOnline()}
+   if(globalLive&&globalLiveReady){const tracked=await globalLive.track({online:true});if(tracked?.error)setStatus("Could not join online chat presence.",true);updateGlobalOnline()}
    if(!user){launcher.classList.add("quick-words-needed");$("swiperGlobalChatABC")?.classList.add("guest-quick-highlight");switchTab("quick")}
    else{launcher.classList.remove("quick-words-needed");$("swiperGlobalChatABC")?.classList.remove("guest-quick-highlight");switchTab(activeTab)}
    await refresh();
