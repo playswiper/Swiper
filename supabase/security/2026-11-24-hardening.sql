@@ -298,7 +298,7 @@ create table if not exists public.swiper_score_runs (
   completed_at timestamptz,
   created_at timestamptz not null default now(),
   constraint swiper_score_runs_mode_difficulty_check check (
-    (mode='bot' and difficulty in ('easy','normal','hard','expert','impossible'))
+    (mode='bot' and difficulty is not null and difficulty in ('easy','normal','hard','expert','impossible'))
     or (mode='practice' and difficulty is null)
   )
 );
@@ -307,6 +307,10 @@ create index if not exists swiper_score_runs_user_status_idx
 alter table public.swiper_score_runs enable row level security;
 revoke all on table public.swiper_score_runs from public,anon,authenticated;
 grant all on table public.swiper_score_runs to service_role;
+drop policy if exists swiper_score_runs_deny_client_access on public.swiper_score_runs;
+create policy swiper_score_runs_deny_client_access
+on public.swiper_score_runs for all to anon,authenticated
+using (false) with check (false);
 
 drop policy if exists "Registered players submit practice and bot scores" on public.swipe_scores;
 revoke insert,update,delete on table public.swipe_scores from public,anon,authenticated;
