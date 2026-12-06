@@ -59,7 +59,7 @@ This prevents direct REST inserts and arbitrary client-supplied score values. It
 - Chat-rules acceptance reads through the private-state RPC.
 - Radio registration requires a registered account for the one-time station bootstrap; paid song requests and skip votes remain separately enforced.
 - Direct voice signaling uses private Realtime channels with database policies that check active conversation membership or match-room membership.
-- Security SQL is documented in [2026-11-24-hardening.sql](./2026-11-24-hardening.sql) and the [authoritative score-run migration](../migrations/20261206235800_swiper_authoritative_score_runs.sql).
+- Security SQL is documented in [2026-11-24-hardening.sql](./2026-11-24-hardening.sql) and the [authoritative score-run migration](../migrations/20261206233318_swiper_authoritative_score_runs.sql).
 
 ## Latest Supabase Advisor report
 
