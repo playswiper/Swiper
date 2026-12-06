@@ -1231,20 +1231,6 @@ body.swiper-offline-mode #swiperReaderModeNotice{
 @keyframes orbPackSparkle{0%,100%{opacity:.55;transform:scale(.85) rotate(-10deg)}50%{opacity:1;transform:scale(1.18) rotate(12deg)}}
 @media(prefers-reduced-motion:reduce){.orb-pack-art>b{animation:none}}
 </style>
-<style id="swiper-shop-ad-rewards-style">
-.swiper-ad-rewards{margin:18px 0;padding:16px;border:1px solid #35445b;border-radius:17px;background:linear-gradient(145deg,#151e2d,#0c121d)}
-.swiper-ad-reward-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.swiper-ad-reward-card{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0;padding:14px;border:1px solid #35445b;border-radius:13px;background:#101722}
-.swiper-ad-reward-card strong{color:#fff;font:700 16px Fredoka,sans-serif}.swiper-ad-reward-card p{margin:5px 0;color:#9eacbf;font-size:12px;line-height:1.5}
-.swiper-ad-reward-card button{width:100%;margin-top:auto}.swiper-ad-reward-card small{color:#91a2b9;font-size:11px}
-.swiper-shop-ad-disclosure{display:block;margin-top:12px;border:1px solid #35445b;border-radius:12px;background:#0d1420;overflow:hidden}
-.swiper-shop-ad-heading{padding:13px 15px;color:#dce7f6;font-weight:700;font-size:13px}
-.swiper-shop-ad-content{position:relative;padding:12px;border-top:1px solid #2c394d}
-#swiper-shop-reward-ad-slot{display:flex;justify-content:center;align-items:center;min-height:58px;overflow:hidden}
-#swiperShopAdTimer{margin:8px 0 0;text-align:center;color:#c2d3e9}
-@media(max-width:600px){.swiper-ad-reward-grid{grid-template-columns:1fr}.swiper-ad-rewards{padding:12px}}
-body.swiper-no-ads .swiper-ad-rewards,body.swiper-no-ads #swiperHomepageAd,body.swiper-no-ads #swiperHomepageAdExtra,body.swiper-no-ads #swiperHomepageAdThird,body.swiper-no-ads #swiperHomepageAdFourth,body.swiper-no-ads #swiperHomepageAdFifth,body.swiper-no-ads #swiperHomepageAdSixth,body.swiper-no-ads #swiperHomepageAdWide,body.swiper-no-ads #swiperGameplayAdStrip,body.swiper-no-ads #swiperGameplayAdBottom{display:none!important}
-</style>
 <style id="swiper-messages-screen-isolation">
 /* Messages is a dedicated destination, never a Practice/game view. */
 body.swiper-screen-messages #mainMenu,
@@ -1333,8 +1319,6 @@ body.playing-fullscreen .layout.view-game #laneControlButtons .lane-control{
 </div>
 </div>
 </details>
-<section id="swiperHomepageAdFifth" class="swiper-home-ad" aria-label="Additional third-party sponsored advertisement"><span class="swiper-game-ad-label">ADVERTISEMENT - THIRD-PARTY CONTENT</span><button class="swiper-ad-info" type="button" aria-label="Ad safety information" aria-expanded="false">i</button><span class="swiper-ad-warning" hidden>Ads help keep Swiper free for everyone! Ads are provided by third parties - be cautious with downloads, offers, payment requests, and personal information.</span><div id="swiper-home-fifth-ad-slot"></div></section>
-<section id="swiperHomepageAdSixth" class="swiper-home-ad" aria-label="Additional third-party sponsored advertisement"><span class="swiper-game-ad-label">ADVERTISEMENT - THIRD-PARTY CONTENT</span><button class="swiper-ad-info" type="button" aria-label="Ad safety information" aria-expanded="false">i</button><span class="swiper-ad-warning" hidden>Ads help keep Swiper free for everyone! Ads are provided by third parties - be cautious with downloads, offers, payment requests, and personal information.</span><div id="swiper-home-sixth-ad-slot"></div></section>
 </section>
 <section class="menu-screen hidden quick-play-screen" id="matchScreen"><button class="secondary nav-back" id="matchCancel">← Main menu</button><div class="menu-tag">Online matchmaking</div><div class="menu-logo" style="font-size:clamp(30px,6vw,52px)">QUICK PLAY</div><p class="small">Choose a match size to start searching.</p><div class="quick-size-grid"><button class="primary quick-size" data-quick-size="1">1v1</button><button class="primary quick-size" data-quick-size="2">2v2</button><button class="primary quick-size" data-quick-size="3">3v3</button><button class="primary quick-size" data-quick-size="4">4v4</button><button class="primary quick-size" data-quick-size="5">5v5</button></div><div class="match-spinner hidden" id="matchSpinner" aria-hidden="true"></div><h2 class="hidden" id="matchSearchingTitle" style="font-size:24px;margin:16px 0 6px">Looking for a match…</h2><div class="match-time hidden" id="matchElapsed">Time elapsed: 00:00</div><p class="small" id="matchStatus">Choose a size to search for players.</p><div class="match-mic-tools"><button type="button" class="secondary" id="matchMicButton">🎙 Enable microphone</button><span class="small" id="matchMicStatus" role="status">Microphone stays muted until you unmute it in the match.</span></div><button class="secondary" id="matchCancelBottom">Cancel search</button></section><section class="menu-screen hidden" id="onlineLobbyScreen"><button class="secondary nav-back" id="onlineLobbyBack">← Main menu</button><div class="menu-tag">Multiplayer</div><div class="menu-logo" style="font-size:clamp(30px,6vw,52px)">ONLINE PLAY</div><p>Create a lobby for friends or join an open lobby.</p><div class="field"><label for="lobbyMode">Game mode</label><select id="lobbyMode"><option value="1v1">1v1</option><option value="teams">Teams (2v2+)</option></select></div><div class="field"><label for="lobbyTeamSize">Lobby size</label><select id="lobbyTeamSize"><option value="1">1v1 Solo</option><option value="2">2v2</option><option value="3">3v3</option><option value="4">4v4</option><option value="5">5v5</option></select></div><button class="primary" id="createLobby">Create lobby</button><div class="sectionhead"><h2>Open lobbies</h2><button class="secondary" id="refreshLobbies">Refresh</button></div><div id="lobbyList" class="lobby-list">Loading open lobbies…</div><p class="small" id="lobbyStatus" role="status"></p></section>
 <div class="layout menu-hidden"><main class="panel">
@@ -1387,7 +1371,7 @@ body.playing-fullscreen .layout.view-game #laneControlButtons .lane-control{
 <div id="authHome"><div class="authbuttons"><button class="primary" id="openSignup" type="button">Create account</button><button class="secondary" id="openLogin" type="button">Sign in</button></div></div>
 <div id="authMethod" class="hidden"><h3 id="authMethodTitle">Choose how to continue</h3><p class="small">Choose your security method.</p><div class="authbuttons"><button class="secondary" id="choosePassword" type="button"><strong>Password</strong><br><span class="small">Weaker - use a password</span></button><button class="primary" id="choosePasskey" type="button"><strong>Passkey</strong><br><span class="small">Stronger - use Face ID, Touch ID, or device security</span></button></div><button class="link" id="authBack" type="button">← Back</button></div>
 <div id="authDetails" class="hidden"><div class="field" id="createUsernameField"><label for="username">Username</label><input id="username" maxlength="20" autocomplete="username" placeholder="Choose a username"></div><div class="field"><label for="email" id="emailLabel">Email or username</label><input id="email" type="text" autocomplete="username" placeholder="Email or username"></div><div class="field" id="passwordField"><label for="password" id="passwordLabel">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Your password"></div><div id="swiperTurnstile" class="turnstile-wrap" aria-label="Security verification"></div><div class="authbuttons"><button class="primary" id="submitAuth" type="button">Continue</button></div><button class="link" id="detailsBack" type="button">← Back</button></div>
-<label class="policy-consent" id="policyConsent"><input id="policyAgree" type="checkbox"><span>By creating a Swiper account, you agree to Swiper’s <a href="terms.html" target="_blank" rel="noopener noreferrer">Terms of Use</a> and acknowledge that you have read Swiper’s <a href="privacy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>. Swiper displays third-party ads provided by Adsterra. When ads load, Adsterra may process device and browsing information under its <a href="https://adsterra.com/privacy-policy-managed/" target="_blank" rel="noopener noreferrer">Privacy Policy</a> and <a href="https://adsterra.com/cookies/" target="_blank" rel="noopener noreferrer">Cookies Policy</a>.</span></label><button class="link" id="reset">Forgot password?</button></div>
+<label class="policy-consent" id="policyConsent"><input id="policyAgree" type="checkbox"><span>By creating a Swiper account, you agree to Swiper’s <a href="terms.html" target="_blank" rel="noopener noreferrer">Terms of Use</a> and acknowledge that you have read Swiper’s <a href="privacy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>. </span></label><button class="link" id="reset">Forgot password?</button></div>
 <div id="signedIn" class="hidden"><p>Signed in as <strong id="signedName"></strong></p>
 
 <button class="secondary" id="createPasskey" type="button" style="width:100%;margin:10px 0">Create a Passkey</button><button class="secondary" id="logout">Sign out</button></div><div id="authMessage" class="message" role="status"></div><div id="recoveryForm" class="hidden"><div class="field"><label for="newPassword">New password</label><input id="newPassword" type="password" autocomplete="new-password" placeholder="At least 6 characters"></div><button class="primary" id="saveNewPassword">Save new password</button></div>
@@ -3429,7 +3413,7 @@ body.swiper-practice-only #overlay #swiperReconnectUnlock:not([hidden]){display:
     <div id="swiperGlobalChatStatus" role="status">Connecting…</div>
    </div>
    <div id="swiperGlobalChatQuickView" hidden><div class="swiper-global-quick-toolbar"><button id="swiperGlobalChatQuickBack" type="button" aria-label="Back to chat">← Back to Chat</button><div class="swiper-global-quick-heading">Quick Words</div></div><input id="swiperGlobalQuickSearch" class="swiper-global-quick-search" type="search" placeholder="Search Quick Words…" autocomplete="off"><div class="swiper-global-quick-grid" aria-label="Preset messages"></div></div>
-   <div id="swiperGlobalChatInfoView" hidden><div class="swiper-global-info swiper-chat-rules-page"><div class="swiper-chat-rules-kicker">SWIPER COMMUNITY</div><h3>Chat Rules</h3><p class="swiper-chat-rules-intro">Keep Global Chat safe, friendly, and fun for everyone.</p><section><h4>Be respectful</h4><p>No bullying, harassment, hate speech, slurs, threats, or telling people to hurt themselves.</p></section><section><h4>Keep it appropriate</h4><p>No profanity, sexual content, nudity, explicit messages, or links to inappropriate material.</p></section><section><h4>Protect your privacy</h4><p>Never share your address, school, phone number, passwords, private account details, or live location. Do not ask other players for theirs.</p></section><section><h4>No spam or harmful links</h4><p>Do not flood chat, impersonate others, advertise repeatedly, scam players, or post suspicious links.</p></section><section><h4>Moderation is active</h4><p>Messages are checked before they appear. Rule-breaking messages are blocked. Repeated violations can lead to a warning, a 1-day chat suspension, a 1-hour website suspension, or a permanent chat suspension pending moderator review. Spam controls and slow mode also apply.</p></section><section><h4>Need help?</h4><p>Leave the conversation, block or report where available, and tell a trusted adult if someone makes you feel unsafe. Never arrange to meet someone you only know from chat.</p></section><p class="swiper-chat-rules-note">By using Global Chat, you agree to follow these rules. Quick Words are available to guests; regular messages and voice require an account.</p><button id="swiperGlobalChatInfoBack" type="button" data-swiper-chat-tab="chat">Back to Chat</button></div></div>
+   <div id="swiperGlobalChatInfoView" hidden><div class="swiper-global-info swiper-chat-rules-page"><div class="swiper-chat-rules-kicker">SWIPER COMMUNITY</div><h3>Chat Rules</h3><p class="swiper-chat-rules-intro">Keep Global Chat safe, friendly, and fun for everyone.</p><section><h4>Be respectful</h4><p>No bullying, harassment, hate speech, slurs, threats, or telling people to hurt themselves.</p></section><section><h4>Keep it appropriate</h4><p>No profanity, sexual content, nudity, explicit messages, or links to inappropriate material.</p></section><section><h4>Protect your privacy</h4><p>Never share your address, school, phone number, passwords, private account details, or live location. Do not ask other players for theirs.</p></section><section><h4>No spam or harmful links</h4><p>Do not flood chat, impersonate others, post promotional messages repeatedly, scam players, or post suspicious links.</p></section><section><h4>Moderation is active</h4><p>Messages are checked before they appear. Rule-breaking messages are blocked. Repeated violations can lead to a warning, a 1-day chat suspension, a 1-hour website suspension, or a permanent chat suspension pending moderator review. Spam controls and slow mode also apply.</p></section><section><h4>Need help?</h4><p>Leave the conversation, block or report where available, and tell a trusted adult if someone makes you feel unsafe. Never arrange to meet someone you only know from chat.</p></section><p class="swiper-chat-rules-note">By using Global Chat, you agree to follow these rules. Quick Words are available to guests; regular messages and voice require an account.</p><button id="swiperGlobalChatInfoBack" type="button" data-swiper-chat-tab="chat">Back to Chat</button></div></div>
 
   </div>
  </div>
@@ -4443,242 +4427,7 @@ body.swiper-orb-reveal-open{overflow:hidden!important;overscroll-behavior:none!i
 
 
 
-<!-- Shop advertising removed: Shop remains ad-free. -->
-
-
-<style id="swiper-gameplay-ad-style">
-#swiperGameplayAdStrip,#swiperGameplayAdBottom{display:none;box-sizing:border-box;flex:0 0 50px;width:100%;height:50px;min-height:50px;align-items:center;justify-content:center;gap:7px;padding:0 8px;overflow:hidden;background:#080d15;z-index:5}
-#swiperGameplayAdStrip{border-bottom:1px solid #263241}
-#swiperGameplayAdBottom{border-top:1px solid #263241}
-#swiperGameplayAdStrip[hidden],#swiperGameplayAdBottom[hidden]{display:none!important}
-#swiperGameplayAdStrip #swiper-game-ad-slot,#swiperGameplayAdBottom #swiper-game-ad-bottom-slot,#swiperHomepageAd #swiper-home-ad-slot{width:320px;height:50px;max-width:calc(100vw - 42px);overflow:hidden;display:flex;align-items:center;justify-content:center}
-#swiperGameplayAdStrip iframe,#swiperGameplayAdBottom iframe,#swiperHomepageAd iframe{max-width:100%;border:0}
-.swiper-game-ad-label{font:700 9px Fredoka,system-ui,sans-serif;letter-spacing:.07em;color:#f0cc7b;flex:0 0 auto}.swiper-ad-warning{width:100%;margin:0 auto 5px;color:#e5b879;font:500 9px/1.35 Fredoka,system-ui,sans-serif;text-align:center;max-width:640px}#swiperHomepageAd,#swiperHomepageAdExtra,#swiperHomepageAdThird,#swiperHomepageAdFourth{height:auto;min-height:58px;flex-wrap:wrap;padding:7px 8px}#swiperHomepageAd #swiper-home-ad-slot,#swiperHomepageAdExtra #swiper-home-extra-ad-slot,#swiperHomepageAdThird #swiper-home-third-ad-slot,#swiperHomepageAdFourth #swiper-home-fourth-ad-slot,#swiperHomepageAdFifth #swiper-home-fifth-ad-slot,#swiperHomepageAdSixth #swiper-home-sixth-ad-slot{flex:0 0 320px;max-width:100%;height:50px;overflow:visible}
-#swiperHomepageAd,.swiper-home-ad{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:7px;width:min(100% - 24px,380px);height:auto;min-height:58px;margin:14px auto 8px;padding:7px 8px;border:1px solid #263241;border-radius:12px;background:#090d13;overflow:visible}
-#swiperHomepageAdWide.swiper-home-ad-wide{width:min(calc(100% - 24px),520px)}
-#swiper-home-wide-ad-slot{display:flex;align-items:center;justify-content:center;width:468px;max-width:100%;height:60px;overflow:hidden}
-#swiper-home-wide-ad-slot iframe{display:block;max-width:100%;border:0}
-
-body.playing-fullscreen #swiperGameplayAdStrip,body.playing-fullscreen #swiperGameplayAdBottom{display:flex}
-body.playing-fullscreen .layout.view-game>main>.arena{flex:1 1 auto!important;min-height:0!important;height:auto!important;max-height:none!important}
-#swiperAdblockNotice{display:none;max-width:620px;margin:12px auto;padding:13px 15px;border:1px solid #805b37;border-radius:12px;background:#21180f;color:#f6d8ad;text-align:center;font:500 14px/1.5 Fredoka,system-ui,sans-serif}
-#swiperAdblockNotice button{margin:8px 5px 0}
-</style>
-<style id="swiper-ad-info-style">
-.swiper-ad-info{display:inline-grid;place-items:center;width:21px;height:21px;min-width:21px;padding:0;margin:0 0 0 4px;border:1px solid #8b744d;border-radius:50%;background:#171b22;color:#f3cf86;font:700 12px/1 Fredoka,system-ui,sans-serif;cursor:pointer;vertical-align:middle}
-.swiper-ad-info:hover,.swiper-ad-info:focus-visible{background:#302719;outline:2px solid #d6ae67;outline-offset:2px}
-.swiper-ad-warning[hidden]{display:none!important}
-.swiper-ad-warning:not([hidden]){display:block;flex-basis:100%;max-width:640px;padding:7px 9px;border:1px solid #665438;border-radius:8px;background:#17140f}
-#swiperGameplayAdStrip,#swiperGameplayAdBottom{height:auto;min-height:50px;flex-wrap:wrap;overflow:visible;padding:4px 8px}
-</style>
-<div id="swiperAdblockNotice" role="alert" aria-live="assertive">Swiper needs its ads enabled to play. Please disable your ad blocker for playswiper.com, then retry.<br><button type="button" id="swiperAdblockRetry" class="secondary">Check again</button></div>
-<script id="swiper-gameplay-ad-loader">
-(()=> {
- document.addEventListener('click',event=>{const button=event.target.closest('.swiper-ad-info');if(!button)return;const warning=button.parentElement.querySelector('.swiper-ad-warning');if(!warning)return;const open=warning.hidden;warning.hidden=!open;button.setAttribute('aria-expanded',String(open));});
- const top=document.getElementById('swiperGameplayAdStrip'),bottom=document.getElementById('swiperGameplayAdBottom'),home=document.getElementById('swiperHomepageAd'),extra=document.getElementById('swiperHomepageAdExtra'),third=document.getElementById('swiperHomepageAdThird'),fourth=document.getElementById('swiperHomepageAdFourth'),fifth=document.getElementById('swiperHomepageAdFifth'),sixth=document.getElementById('swiperHomepageAdSixth'),wide=document.getElementById('swiperHomepageAdWide'),notice=document.getElementById('swiperAdblockNotice');
- if(!top||!bottom||!home||!extra||!third||!fourth||!fifth||!sixth||!wide||!notice||window.__swiperGameplayAdWatch)return;
- const key='2313201feb92773bca3c23f1e7c1f220';let state='checking',adsMounted=false,loadingPromise=null;
- const playIds=new Set(['menuPractice','menuBot','menuQuick','overlayStart','start']);
- const setNotice=show=>{notice.style.display=show?'block':'none';};
- const loadBanner=async(slot)=>{
-  if(!slot||slot.dataset.loaded==='1')return true;
-  slot.dataset.loading='1';
-  for(let attempt=0;attempt<2;attempt++){
-   const cfg=document.createElement('script');cfg.text='window.atOptions={key:'+JSON.stringify(key)+',format:"iframe",height:50,width:320,params:{}};';slot.appendChild(cfg);
-   const loaded=await new Promise(resolve=>{
-    const script=document.createElement('script');let settled=false;
-    const finish=ok=>{if(settled)return;settled=true;clearTimeout(timer);script.onload=script.onerror=null;resolve(ok)};
-    const timer=setTimeout(()=>finish(false),9000);script.async=false;script.setAttribute('data-cfasync','false');script.onload=()=>finish(true);script.onerror=()=>finish(false);script.src='https://bauval.org/22/'+key;slot.appendChild(script);
-   });
-   if(loaded){slot.dataset.loaded='1';delete slot.dataset.loading;return true;}
-   if(attempt===0)await new Promise(resolve=>setTimeout(resolve,1200));
-  }
-  delete slot.dataset.loading;return false;
- };
- const loadWideBanner=async(slot)=>{
-  if(!slot||slot.dataset.loaded==='1')return true;
-  slot.dataset.loading='1';
-  const cfg=document.createElement('script');
-  cfg.text="window.atOptions={key:'e2cdeaaf9e2f52cb7b899b9098ce8ba3',format:'iframe',height:60,width:468,params:{}};";
-  slot.appendChild(cfg);
-  const loaded=await new Promise(resolve=>{
-   const script=document.createElement('script');let settled=false;
-   const finish=ok=>{if(settled)return;settled=true;clearTimeout(timer);script.onload=script.onerror=null;resolve(ok)};
-   const timer=setTimeout(()=>finish(false),12000);script.async=false;script.setAttribute('data-cfasync','false');script.onload=()=>finish(true);script.onerror=()=>finish(false);script.src='https://bauval.org/22/e2cdeaaf9e2f52cb7b899b9098ce8ba3';slot.appendChild(script);
-  });
-  if(loaded){slot.dataset.loaded='1';delete slot.dataset.loading;return true}
-  delete slot.dataset.loading;return false;
- };
- const mountAds=()=>{
-  // Emergency safety shutdown: third-party ad creatives have caused unsolicited redirects.
-  // Keep game access working while all remote ad scripts are disabled.
-  adsMounted=true;state='clear';setNotice(false);return Promise.resolve(true);
-  if(loadingPromise)return loadingPromise;
-  loadingPromise=(async()=>{
-   const first=await loadBanner(document.getElementById('swiper-home-ad-slot'));
-   if(!first){state='blocked';setNotice(true);return false;}
-   state='clear';setNotice(false);
-   await loadBanner(document.getElementById('swiper-home-extra-ad-slot'));
-   await loadBanner(document.getElementById('swiper-home-third-ad-slot'));
-   await loadBanner(document.getElementById('swiper-home-fourth-ad-slot'));
-   await loadBanner(document.getElementById('swiper-home-fifth-ad-slot'));
-   await loadBanner(document.getElementById('swiper-home-sixth-ad-slot'));
-   await loadWideBanner(document.getElementById('swiper-home-wide-ad-slot'));
-   await loadBanner(document.getElementById('swiper-game-ad-slot'));
-   await loadBanner(document.getElementById('swiper-game-ad-bottom-slot'));
-   adsMounted=true;return true;
-  })().finally(()=>{loadingPromise=null;});
-  return loadingPromise;
- };
- const refreshVisibility=()=>{
-  const active=document.body.classList.contains('playing-fullscreen');
-  top.hidden=!active;bottom.hidden=!active;
-  const menu=document.getElementById('mainMenu'),visible=!!menu&&menu.getClientRects().length>0;
-  home.hidden=active||!visible;extra.hidden=active||!visible;third.hidden=active||!visible;fourth.hidden=active||!visible;fifth.hidden=active||!visible;sixth.hidden=active||!visible;wide.hidden=active||!visible;
- };
- const check=async()=>{state='checking';setNotice(false);try{if(typeof user!=='undefined'&&user?.id&&typeof isSwiperGuestSession==='function'&&!isSwiperGuestSession()){const reward=await db.rpc('swiper_ad_reward_status');const until=new Date(reward.data?.ad_free_until||0).getTime();if(!reward.error&&until>Date.now()){document.body.classList.add('swiper-no-ads');state='clear';adsMounted=true;return}}}catch(e){console.warn('Could not check ad-free status:',e.message)}if(document.body.classList.contains('swiper-no-ads')){state='clear';adsMounted=true;return}const ok=await mountAds();if(!ok){state='blocked';setNotice(true)}};
- document.addEventListener('click',e=>{
-  const target=e.target instanceof Element?e.target.closest('button'):null;
-  if(!target||!playIds.has(target.id))return;
-  if(state!=='clear'||!adsMounted){e.preventDefault();e.stopImmediatePropagation();setNotice(true);if(state==='checking')notice.firstChild.textContent='Loading the ads needed to play… Please wait. '}
- },true);
- document.getElementById('swiperAdblockRetry')?.addEventListener('click',check);
- window.__swiperGameplayAdWatch=new MutationObserver(refreshVisibility);window.__swiperGameplayAdWatch.observe(document.body,{attributes:true,attributeFilter:['class']});
- refreshVisibility();check();
-})();
-</script>
-
-<script id="swiper-shop-ad-reward-client">
-(()=>{
- const $=id=>document.getElementById(id);
- const status=$("swiperShopAdStatus"),timer=$("swiperShopAdTimer"),slot=$("swiper-shop-reward-ad-slot");
- if(!status||!timer||!slot||window.__swiperShopAdRewards)return;
- window.__swiperShopAdRewards=true;
- const key="2313201feb92773bca3c23f1e7c1f220";
- let active=null,seconds=0,interval=null,adLoaded=false;
- const eligibleUser=u=>{
-  if(!u?.id)return false;
-  const meta=u.app_metadata||{},providers=Array.isArray(meta.providers)?meta.providers:[],identities=Array.isArray(u.identities)?u.identities:[];
-  const linked=!!(u.email||u.phone||identities.some(i=>i&&i.provider&&i.provider!=="anonymous")||providers.some(p=>p&&p!=="anonymous")||(meta.provider&&meta.provider!=="anonymous"));
-  if(linked||u.is_anonymous===false)return true;
-  return !(u.is_anonymous===true||meta.provider==="anonymous"||providers.includes("anonymous"));
-};
- const getEligibleUser=async()=>{
-  if(typeof db==="undefined"||!db?.auth?.getUser)return null;
-  const {data,error}=await db.auth.getUser();
-  if(error)throw error;
-  return eligibleUser(data?.user)?data.user:null;
- };
- const setStatus=t=>{status.textContent=t};
- let statusRequest=0;
- async function refreshRewardStatus(){
-  const request=++statusRequest;
-  try{
-   const account=await getEligibleUser();
-   if(!account){if(request===statusRequest)setStatus("Sign in with a registered account to earn ad rewards - guest sessions are not eligible");return;}
-   if(request===statusRequest)setStatus("You are signed in - checking your Shop rewards…");
-   const {data,error}=await db.rpc("swiper_ad_reward_status");
-   if(error)throw error;
-   if(request!==statusRequest)return;
-   const d=data||{};
-   updateLabels(d);
-   const until=new Date(d.ad_free_until||0).getTime();
-   if(until>Date.now()){
-    try{localStorage.setItem("swiper-ad-free-until",String(until))}catch{}
-    document.body.classList.add("swiper-no-ads");
-    setStatus("You're signed in - ad-free is active until "+new Date(until).toLocaleString());
-   }else{
-    setStatus("You're signed in - Shop ad rewards are ready!");
-   }
-  }catch(e){
-   if(request===statusRequest)setStatus("You're signed in, but rewards could not load: "+(e.message||"Please try again."));
-   console.warn("Shop ad reward status unavailable:",e.message);
-  }
- }
- const visible=()=>{
-  const r=slot.getBoundingClientRect();
-  return document.body.classList.contains("view-shop")&&document.visibilityState==="visible"&&r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight;
- };
- const updateLabels=(data={})=>{
-  if($("swiperCoinAdProgress"))$("swiperCoinAdProgress").textContent=(data.coin_claims??0)+" / 2 rewards claimed today";
-  if($("swiperAdFreeProgress"))$("swiperAdFreeProgress").textContent=(data.adfree_progress??0)+" / 4 ads completed";
-  const b=document.querySelector('[data-shop-ad-reward="adfree"]');
-  if(b)b.textContent="Watch ad "+((data.adfree_progress??0)+1)+" / 4";
- };
- async function loadAd(){
-  adLoaded=false;
-  setStatus("Shop ads are temporarily paused for safety - rewards will be available again when ads are safe");
-  return false;
-  slot.replaceChildren();
-  const cfg=document.createElement("script");
-  cfg.text='window.atOptions={key:'+JSON.stringify(key)+',format:"iframe",height:50,width:320,params:{}};';
-  slot.append(cfg);
-  const script=document.createElement("script");script.async=false;script.dataset.cfasync="false";
-  const loaded=await new Promise(resolve=>{
-   let done=false;const finish=v=>{if(done)return;done=true;clearTimeout(timeout);resolve(v)};
-   const timeout=setTimeout(()=>finish(false),10000);
-   script.onload=()=>finish(true);script.onerror=()=>finish(false);
-   script.src="https://bauval.org/22/"+key;slot.append(script);
-  });
-  adLoaded=loaded;
-  return loaded;
- }
- async function start(purpose,button){
-  if(active)return;
-  let account=null;
-  try{account=await getEligibleUser()}catch(e){setStatus("Could not verify your sign-in: "+(e.message||"Please try again."));return}
-  if(!account){setStatus("Sign in with a registered account to earn ad rewards - guest sessions are not eligible");return}
-  button.disabled=true;button.textContent="Preparing ad…";
-  try{
-   const loaded=await loadAd();
-   if(!loaded)throw new Error("The ad did not load - check your connection or try again");
-   const {data,error}=await db.rpc("swiper_ad_watch_start",{p_purpose:purpose});
-   if(error)throw error;
-   active={id:data.session_id,purpose,button,required:Number(data.required_seconds)|| (purpose==="coins"?15:10)};
-   seconds=0;
-   button.textContent="Watching…";
-   timer.textContent="Keep this ad visible - "+active.required+" seconds remaining";
-   setStatus("Ad timer started - keep this Shop ad visible");
-   interval=setInterval(async()=>{
-    if(!active)return;
-    if(visible()){
-     seconds++;
-     const left=Math.max(0,active.required-seconds);
-     timer.textContent=left?("Keep the ad visible - "+left+" seconds remaining"):"Verifying reward…";
-     if(!left){
-      clearInterval(interval);interval=null;
-      const current=active;active=null;
-      try{
-       const result=await db.rpc("swiper_ad_watch_complete",{p_session_id:current.id});
-       if(result.error)throw result.error;
-       const d=result.data||{};
-       updateLabels(d);
-       if(d.points_awarded) setStatus("Reward added - +500 coins! Your Shop wallet has been updated");
-       else if(d.ad_free_until){
-        const until=new Date(d.ad_free_until).getTime();
-        try{localStorage.setItem("swiper-ad-free-until",String(until))}catch{}
-        if(until>Date.now())document.body.classList.add("swiper-no-ads");
-        setStatus("Success - Swiper ads are hidden on this device for 24 hours");
-       }else setStatus("Ad counted - "+(d.adfree_progress||0)+" of 4 ad-free ads completed");
-       timer.textContent="Reward confirmed";
-      }catch(e){setStatus(e.message||"Could not confirm the reward");timer.textContent="Reward not confirmed"}
-      current.button.disabled=false;
-      const last=window.__swiperLastAdRewardData||{};
-      current.button.textContent=current.purpose==="coins"?"Watch for 500":"Watch ad "+((Number(last.adfree_progress)||0)+1)+" / 4";
-     }
-    }else timer.textContent="Paused - keep the ad visible";
-   },1000);
-  }catch(e){setStatus(e.message||"Could not start ad reward");button.disabled=false;button.textContent=purpose==="coins"?"Watch for 500":"Watch ad 1 / 4"}
- }
- document.querySelectorAll("[data-shop-ad-reward]").forEach(button=>button.addEventListener("click",()=>start(button.dataset.shopAdReward,button)));
-
- document.addEventListener("visibilitychange",()=>{if(active&&!visible())timer.textContent="Paused - return to Swiper and keep the ad visible"});
- window.addEventListener("swiper-account-synced",refreshRewardStatus);
- db.auth?.onAuthStateChange?.(()=>{setTimeout(refreshRewardStatus,0)});
- refreshRewardStatus();
- try{const until=Number(localStorage.getItem("swiper-ad-free-until")||0);if(until>Date.now())document.body.classList.add("swiper-no-ads");else localStorage.removeItem("swiper-ad-free-until")}catch{}
-})();
-</script>
+<style id="swiper-gameplay-fullscreen-arena-layout">body.playing-fullscreen .layout.view-game>main>.arena{flex:1 1 auto!important;min-height:0!important;height:auto!important;max-height:none!important}</style>
 <style id="swiper-blake-credit-easter-egg">
 #swiperBlakeCredit{position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center;padding:22px;background:#05080dbb;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);opacity:0;visibility:hidden;transition:opacity .28s ease,visibility .28s}
 #swiperBlakeCredit[aria-hidden="false"]{opacity:1;visibility:visible}
@@ -5194,9 +4943,6 @@ body.screen-menu .home-info-read-more > summary {
 body.screen-menu .home-info-read-more > summary::-webkit-details-marker {
   display: none;
 }
-body.screen-menu .swiper-home-ad {
-  display: none !important;
-}
 body.screen-menu .home-info #swiperSiteFooter:not([hidden]) {
   display: block !important;
   visibility: visible !important;
@@ -5219,7 +4965,7 @@ body.screen-menu #mainMenu #refreshOnline {
 }
 
 /* Last-resort cascade cleanup: legacy screen rules must never resurrect
-   inactive panels or removed homepage ad containers. */
+   inactive panels or retired homepage elements. */
 body.screen-menu .wrap > :not(#mainMenu):not(.home-info),
 body.screen-menu .wrap > #matchScreen,
 body.screen-menu .wrap > #onlineLobbyScreen,
@@ -5233,15 +4979,7 @@ body.screen-menu .wrap > .foot {
   height: 0 !important;
   overflow: hidden !important;
 }
-body.screen-menu .home-info > :not(style):not(.home-info-read-more):not(#swiperSiteFooter),
-body.screen-menu .home-info .swiper-home-ad,
-body.screen-menu #swiperHomepageAd,
-body.screen-menu #swiperHomepageAdExtra,
-body.screen-menu #swiperHomepageAdThird,
-body.screen-menu #swiperHomepageAdFourth,
-body.screen-menu #swiperHomepageAdFifth,
-body.screen-menu #swiperHomepageAdSixth,
-body.screen-menu #swiperHomepageAdWide {
+body.screen-menu .home-info > :not(style):not(.home-info-read-more):not(#swiperSiteFooter) {
   display: none !important;
   visibility: hidden !important;
   pointer-events: none !important;
