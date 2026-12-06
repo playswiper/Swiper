@@ -3151,7 +3151,7 @@ body.screen-menu .home-info{display:block!important}
 
 <style>
 /* Optional owner-credit page: open index.html?whoistheowner */
-body.owner-credit> :not(#ownerCreditScreen){display:none!important}
+body.owner-credit> :not(#ownerCreditScreen):not(#swiperBlakeCredit){display:none!important}
 #ownerCreditScreen{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;padding:24px;background:#10131b;color:#f4f7ff;text-align:center;font-family:"Fredoka",sans-serif}
 #ownerCreditScreen[hidden]{display:none!important}
 #ownerCreditScreen p{margin:0;font-size:clamp(28px,7vw,64px);font-weight:700;letter-spacing:.01em}
@@ -4658,56 +4658,65 @@ body.swiper-blake-credit-open> :not(#swiperBlakeCredit){filter:blur(5px);pointer
  "use strict";
  if(window.__swiperBlakeCreditInitialized)return;
  window.__swiperBlakeCreditInitialized=true;
- const DISPLAY_TIME=4800;
- let closeTimer=null,visible=false,retryTimer=null;
- // Show the creator credit on every page load, including refreshes and new visits.
- const shouldShow=true;
+
+ const DISPLAY_TIME=5200;
+ let closeTimer=null,visible=false,hasShown=false;
+
  const createPopup=()=>{
-  if(document.getElementById("swiperBlakeCredit"))return document.getElementById("swiperBlakeCredit");
-  const overlay=document.createElement("div");
+  let overlay=document.getElementById("swiperBlakeCredit");
+  if(overlay)return overlay;
+
+  overlay=document.createElement("div");
   overlay.id="swiperBlakeCredit";
   overlay.setAttribute("role","dialog");
   overlay.setAttribute("aria-modal","true");
   overlay.setAttribute("aria-hidden","true");
   overlay.setAttribute("aria-label","Swiper creator credit");
   overlay.innerHTML='<div class="swiper-blake-credit-card"><span class="swiper-blake-credit-kicker">A LITTLE CREDIT WHERE IT IS DUE</span><h2 class="swiper-blake-credit-title">This is fully coded by Blake S.</h2><span class="swiper-blake-credit-name">The 10 yr old coder.</span><button class="swiper-blake-credit-close" type="button">Awesome</button></div>';
-  overlay.addEventListener("click",event=>{if(event.target===overlay||event.target.closest(".swiper-blake-credit-close"))hide()});
+  overlay.addEventListener("click",event=>{
+   const target=event.target instanceof Element?event.target:null;
+   if(target&&(target===overlay||target.closest(".swiper-blake-credit-close")))hide();
+  });
   document.body.appendChild(overlay);
   return overlay;
  };
- const isBusy=()=>{
-  if(document.hidden)return true;
-  if(document.body.classList.contains("playing-fullscreen"))return true;
-  const gameView=document.querySelector(".layout.view-game");
-  if(gameView&&!gameView.hidden&&!gameView.classList.contains("hidden")&&getComputedStyle(gameView).display!=="none"&&getComputedStyle(gameView).visibility!=="hidden")return true;
-  const activeMatch=[...document.querySelectorAll("#matchScreen,#onlineLobbyScreen")].some(el=>!el.hidden&&!el.classList.contains("hidden")&&getComputedStyle(el).display!=="none");
-  if(activeMatch)return true;
-  if(document.querySelector('[role="dialog"]:not([hidden]):not(#swiperBlakeCredit)'))return true;
-  return false;
- };
+
  const hide=()=>{
   if(!visible)return;
   visible=false;
-  if(closeTimer)clearTimeout(closeTimer);
+  if(closeTimer)window.clearTimeout(closeTimer);
   closeTimer=null;
   const popup=document.getElementById("swiperBlakeCredit");
   if(popup)popup.setAttribute("aria-hidden","true");
   document.body.classList.remove("swiper-blake-credit-open");
  };
+
  const show=()=>{
-  if(isBusy()){retryTimer=setTimeout(show,30000);return}
+  if(hasShown)return;
+  if(!document.body){window.setTimeout(show,100);return;}
+  if(document.visibilityState==="hidden"){window.setTimeout(show,1000);return;}
+
   const popup=createPopup();
+  if(!popup){window.setTimeout(show,100);return;}
+
+  // Do not gate this on other dialogs: hidden modal contents elsewhere in
+  // Swiper also carry role="dialog" and previously blocked this popup forever.
+  hasShown=true;
   visible=true;
   popup.setAttribute("aria-hidden","false");
   document.body.classList.add("swiper-blake-credit-open");
-  closeTimer=setTimeout(hide,DISPLAY_TIME);
+  closeTimer=window.setTimeout(hide,DISPLAY_TIME);
  };
- if(shouldShow){
-  // Wait until the page has settled, then show only on this qualifying refresh.
-  const start=()=>setTimeout(show,900);
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});
-  else start();
+
+ const start=()=>window.setTimeout(show,700);
+ if(document.readyState==="loading"){
+  document.addEventListener("DOMContentLoaded",start,{once:true});
+ }else{
+  start();
  }
+ document.addEventListener("visibilitychange",()=>{
+  if(!hasShown&&document.visibilityState==="visible")show();
+ });
 })();
 </script>
 
