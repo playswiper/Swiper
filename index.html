@@ -2610,9 +2610,10 @@ async function refreshLeaderboardAutomatically(){
   try{await loadBoard()}catch(error){console.warn("Automatic leaderboard refresh failed:",error)}
   finally{leaderboardRefreshBusy=false}
 }
-setInterval(refreshLeaderboardAutomatically,30000);
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")void refreshLeaderboardAutomatically()});
-window.addEventListener("online",()=>void refreshLeaderboardAutomatically());
+setInterval(()=>{void refreshLeaderboardAutomatically();void updatePracticeLeaderboardStatus()},30000);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){void refreshLeaderboardAutomatically();void updatePracticeLeaderboardStatus()}});
+window.addEventListener("online",()=>{void refreshLeaderboardAutomatically();void updatePracticeLeaderboardStatus()});
+window.addEventListener("offline",()=>void updatePracticeLeaderboardStatus());
 
 // Practice only advertises global score saving when the signed-in account and
 // leaderboard service are both available. Guests can still practice locally.
