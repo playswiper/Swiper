@@ -4685,8 +4685,6 @@ body.swiper-blake-credit-open> :not(#swiperBlakeCredit){filter:blur(5px);pointer
    localStorage.setItem(SCHEDULE_KEY,JSON.stringify({count,target}));
    return false;
   }catch(error){
-   // Storage-restricted browsers still get an occasional popup rather than
-   // causing the entire feature to fail.
    return Math.random()<0.14;
   }
  };
@@ -4779,11 +4777,8 @@ body.swiper-blake-credit-open> :not(#swiperBlakeCredit){filter:blur(5px);pointer
 
  const forcePreview=new URLSearchParams(window.location.search).get("creatorpopup")==="1";
  if(forcePreview||shouldShowThisLoad()){
-  if(document.readyState==="loading"){
-   document.addEventListener("DOMContentLoaded",waitUntilLoadingFinishes,{once:true});
-  }else{
-   waitUntilLoadingFinishes();
-  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",waitUntilLoadingFinishes,{once:true});
+  else waitUntilLoadingFinishes();
  }
 })();
 </script>
