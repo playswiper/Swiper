@@ -4658,27 +4658,10 @@ body.swiper-blake-credit-open> :not(#swiperBlakeCredit){filter:blur(5px);pointer
  "use strict";
  if(window.__swiperBlakeCreditInitialized)return;
  window.__swiperBlakeCreditInitialized=true;
- const STORAGE_KEY="swiper_blake_credit_refresh_v1",DISPLAY_TIME=4800;
+ const DISPLAY_TIME=4800;
  let closeTimer=null,visible=false,retryTimer=null;
- const randomTarget=()=>Math.floor(Math.random()*6)+5;
- let refreshCount=0,target=randomTarget(),shouldShow=false;
- try{
-  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");
-  if(saved&&Number.isInteger(saved.count)&&Number.isInteger(saved.target)&&saved.target>=5&&saved.target<=10){
-   refreshCount=Math.max(0,saved.count);
-   target=saved.target;
-  }
-  refreshCount++;
-  if(refreshCount>=target){
-   shouldShow=true;
-   refreshCount=0;
-   target=randomTarget();
-  }
-  localStorage.setItem(STORAGE_KEY,JSON.stringify({count:refreshCount,target}));
- }catch(error){
-  // If storage is unavailable, use a per-page fallback rather than breaking Swiper.
-  shouldShow=Math.random()<.15;
- }
+ // Show the creator credit on every page load, including refreshes and new visits.
+ const shouldShow=true;
  const createPopup=()=>{
   if(document.getElementById("swiperBlakeCredit"))return document.getElementById("swiperBlakeCredit");
   const overlay=document.createElement("div");
