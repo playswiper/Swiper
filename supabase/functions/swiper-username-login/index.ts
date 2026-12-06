@@ -109,23 +109,24 @@ Deno.serve(async (req: Request) => {
   }
 
   try {
-    const ip = (
-      req.headers.get("cf-connecting-ip") ??
-      req.headers.get("x-real-ip") ??
-      req.headers.get("x-forwarded-for")?.split(",")[0] ??
-      "unknown"
-    ).trim().slice(0, 100);
+    // Only trust Cloudflare's edge-injected client IP. Never use
+    // x-real-ip or x-forwarded-for because callers can forge those headers.
+    const trustedIp = req.headers.get("cf-connecting-ip");
+    const isLocalOrigin = origin === "http://localhost:3000" || origin === "http://127.0.0.1:5500";
+    if (!trustedIp && !isLocalOrigin) {
+      return reply(origin, 503, { error: "Security check unavailable. Please retry." });
+    }
+    const ip = (trustedIp ?? "local-development").trim().slice(0, 100);
+    if (!ip || ip.length > 100) {
+      return reply(origin, 503, { error: "Security check unavailable. Please retry." });
+    }
 
     const [ipBucket, accountBucket, accountHash] = await Promise.all([
       hmac("swiper-username-login-ip:" + ip),
       hmac("swiper-username-login-account:" + ip + ":" + username),
       hmac("swiper-username-login-global-account:" + username),
     ]);
-    const [ipAllowed, accountAllowed, globalAccountAllowed] = await Promise.all([
-      serviceRpc("swiper_username_login_rate_limit", { p_bucket_key: ipBucket, p_limit: 40, p_window_seconds: 900 }),
-      serviceRpc("swiper_username_login_rate_limit", { p_bucket_key: accountBucket, p_limit: 8, p_window_seconds: 900 }),
-      serviceRpc("swiper_username_login_rate_limit", { p_bucket_key: accountHash, p_limit: 20, p_window_seconds: 900 }),
-    ]);
+
     const auditAttempt = async (outcome: "success" | "invalid_credentials" | "unknown_account" | "rate_limited") => {
       try {
         await serviceRpc("swiper_auth_log_attempt", {
@@ -137,26 +138,52 @@ Deno.serve(async (req: Request) => {
         // An audit write must never expose account details or block sign-in.
       }
     };
-    if (ipAllowed !== true || accountAllowed !== true || globalAccountAllowed !== true) {
-      await auditAttempt("rate_limited");
-      return reply(origin, 429, { error: "Too many sign-in attempts. Wait 15 minutes and try again." });
-    }
 
     const email = await serviceRpc("swiper_auth_email_for_username", { p_username: username });
     if (typeof email !== "string" || !email.includes("@")) {
-      await auditAttempt("unknown_account");
+      // Do not consume any account/IP rate-limit bucket until GoTrue has
+      // verified the CAPTCHA token. Keep the response generic to avoid
+      // disclosing whether a username exists.
       return reply(origin, 401, { error: "Invalid username or password." });
     }
 
-    // Use the public API key only in the apikey header. This works with both
-    // legacy anon keys and the newer publishable keys without treating a
-    // non-JWT publishable key as a Bearer token.
+    // GoTrue validates gotrue_meta_security.captcha_token before credential
+    // verification. Do this before touching any custom rate-limit bucket so
+    // garbage/expired CAPTCHA tokens cannot lock an account out.
     const authResponse = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
       method: "POST",
       headers: { "apikey": suppliedKey, "Content-Type": "application/json" },
       body: JSON.stringify({ email, password, gotrue_meta_security: { captcha_token: captchaToken } }),
     });
     const session = await authResponse.json().catch(() => null);
+
+    const authErrorCode = typeof session?.code === "string"
+      ? session.code
+      : typeof session?.error_code === "string"
+        ? session.error_code
+        : "";
+    const authErrorMessage = typeof session?.msg === "string"
+      ? session.msg
+      : typeof session?.message === "string"
+        ? session.message
+        : "";
+    if (authErrorCode === "captcha_failed" || /captcha/i.test(authErrorMessage)) {
+      return reply(origin, 400, { error: "Complete the security check and try again." });
+    }
+
+    // A GoTrue response other than captcha_failed means the CAPTCHA check
+    // passed. Only now increment the IP, per-IP/account, and global account
+    // buckets. This keeps invalid CAPTCHA requests from causing lockouts.
+    const [ipAllowed, accountAllowed, globalAccountAllowed] = await Promise.all([
+      serviceRpc("swiper_username_login_rate_limit", { p_bucket_key: ipBucket, p_limit: 40, p_window_seconds: 900 }),
+      serviceRpc("swiper_username_login_rate_limit", { p_bucket_key: accountBucket, p_limit: 8, p_window_seconds: 900 }),
+      serviceRpc("swiper_username_login_rate_limit", { p_bucket_key: accountHash, p_limit: 20, p_window_seconds: 900 }),
+    ]);
+    if (ipAllowed !== true || accountAllowed !== true || globalAccountAllowed !== true) {
+      await auditAttempt("rate_limited");
+      return reply(origin, 429, { error: "Too many sign-in attempts. Wait 15 minutes and try again." });
+    }
+
     if (!authResponse.ok || !session?.access_token || !session?.refresh_token) {
       await auditAttempt("invalid_credentials");
       return reply(origin, 401, { error: "Invalid username or password." });
