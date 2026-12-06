@@ -25,24 +25,24 @@ Browser clients are now read-only for radio database mutations. Direct client in
 | Edge Function | Live version | Controls |
 |---|---:|---|
 | `swiper-username-login` | 6 | CAPTCHA, origin/API-key validation, IP and account throttles, hashed login audit |
-| `swiper-radio-register-track` | 2 | Audius metadata fetched server-side, 80 requests/IP/15 minutes, service-only track writes |
+| `swiper-radio-register-track` | 6 | Registered-account bearer verification, Audius metadata fetched server-side, 80 requests/IP/15 minutes, one-time empty-station initialization only |
 | `swiper-radio-skip-vote` | 5 | 12 requests/IP/10 minutes, one vote per IP per track using an HMAC ID, service-only vote writes |
 | `swiper-radio-advance` | 2 | 30 requests/IP/15 minutes; database verifies the expected current track and duration |
 
 The radio queue's paid request flow remains the `radio_request_track()` RPC, which checks the registered account and charges 750 coins. The client can no longer bypass it with a direct queue insert.
 
-All four Edge Functions are ACTIVE. Their gateway `verify_jwt=false` setting is intentional: these endpoints support login and guest radio use, and each handler validates the public API key, allowed browser origin, request shape, and server-side limits. Service-role credentials remain server-side.
+All four Edge Functions are ACTIVE. `swiper-radio-register-track` uses `verify_jwt=false` because it validates the bearer token itself against Auth and rejects anonymous accounts before any service-role operation. The other endpoints validate their own request types and limits. Service-role credentials remain server-side.
 
 ### Score and reward integrity
 
 - Direct client writes to `swipe_scores` are revoked.
-- Solo practice and bot runs start with a one-use server-owned run session; the client cannot provide the score, mode, or difficulty at submission time.
-- The server derives the accepted score from elapsed run time, excludes paused time, validates the registered account/profile and consumes each run exactly once.
+- Solo practice and bot runs start with a one-use server-owned run session; the client cannot provide a score, mode, or difficulty at submission time.
+- The server derives the accepted score from elapsed run time, excludes paused time, validates the registered account/profile, and consumes each run exactly once.
 - Score insertion and rank/game-count updates happen in one database transaction; a two-second per-account cooldown limits rapid duplicate submissions.
-- The old `swipe_record_game()` helper and legacy client-supplied score RPC are not executable by client roles.
-- Removed a duplicate score-reward trigger. Exactly one registered-account reward trigger remains.
+- The old `swipe_record_game()` helper and the legacy client-supplied score RPC are not executable by client roles.
+- The `swiper_score_runs` table is RLS-enabled and inaccessible to client table queries; only scoped RPCs can start, pause, resume, and submit a run.
 
-This prevents direct REST inserts and accidental duplicate coin awards. It is not a complete anti-cheat guarantee: the score value still originates from the client, so truly cheat-proof scores would require server-authoritative gameplay or a verifiable run protocol.
+This prevents direct REST inserts and arbitrary client-supplied score values. It does not make the browser's gameplay physics cryptographically verifiable; fully cheat-proof scoring would require a server-authoritative game simulation.
 
 ### Login audit
 
@@ -57,8 +57,9 @@ This prevents direct REST inserts and accidental duplicate coin awards. It is no
 
 - Signup UI minimum raised from 6 to 8 characters. This is client-side validation only; the project's server-side Auth password-length setting was not changed through the available project controls.
 - Chat-rules acceptance reads through the private-state RPC.
-- Radio registration, skip voting, and station advancement use the new Edge Functions.
-- Security SQL is documented in [2026-11-24-hardening.sql](./2026-11-24-hardening.sql).
+- Radio registration requires a registered account for the one-time station bootstrap; paid song requests and skip votes remain separately enforced.
+- Direct voice signaling uses private Realtime channels with database policies that check active conversation membership or match-room membership.
+- Security SQL is documented in [2026-11-24-hardening.sql](./2026-11-24-hardening.sql) and the [authoritative score-run migration](../migrations/20261206235800_swiper_authoritative_score_runs.sql).
 
 ## Latest Supabase Advisor report
 
