@@ -4644,12 +4644,19 @@ body.playing-fullscreen .layout.view-game>main>.arena{flex:1 1 auto!important;mi
 <style id="swiper-blake-credit-easter-egg">
 #swiperBlakeCredit{position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center;padding:22px;background:#05080dbb;backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0);opacity:0;visibility:hidden;transition:opacity .28s ease,backdrop-filter .28s ease,visibility .28s}
 #swiperBlakeCredit[aria-hidden="false"]{opacity:1;visibility:visible;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
-#swiperBlakeCredit .swiper-blake-credit-card{width:min(430px,100%);padding:clamp(25px,6vw,38px) 24px;text-align:center;background:linear-gradient(145deg,#171e2b,#0c111a);border:1px solid #40516a;border-radius:23px;box-shadow:0 24px 90px #000c,0 0 38px #8ba8d51c;transform:translateY(12px) scale(.96);transition:transform .34s cubic-bezier(.2,.85,.25,1)}
+#swiperBlakeCredit .swiper-blake-credit-card{width:min(440px,100%);padding:clamp(25px,6vw,38px) 24px;text-align:center;background:linear-gradient(145deg,#171e2b,#0c111a);border:1px solid #40516a;border-radius:23px;box-shadow:0 24px 90px #000c,0 0 38px #8ba8d51c;transform:translateY(12px) scale(.96);transition:transform .34s cubic-bezier(.2,.85,.25,1)}
 #swiperBlakeCredit[aria-hidden="false"] .swiper-blake-credit-card{transform:translateY(0) scale(1)}
-#swiperBlakeCredit .swiper-blake-credit-kicker{display:block;margin-bottom:13px;color:#9aabc2;font:700 10px/1.4 Fredoka,sans-serif;letter-spacing:2.5px;text-transform:uppercase}
 #swiperBlakeCredit .swiper-blake-credit-title{margin:0;color:#f4f7ff;font:700 clamp(25px,6vw,36px)/1.15 Fredoka,sans-serif;letter-spacing:-.5px}
-#swiperBlakeCredit .swiper-blake-credit-name{display:block;margin-top:12px;color:#b9c8dc;font:600 16px/1.4 Fredoka,sans-serif}
-#swiperBlakeCredit .swiper-blake-credit-close{margin-top:23px;min-width:112px;padding:10px 18px;border:1px solid #3a485d;border-radius:11px;background:#202a39;color:#f4f7ff;font:700 13px Fredoka,sans-serif}
+#swiperBlakeCredit .swiper-blake-credit-location{display:block;margin-top:13px;color:#b9c8dc;font:600 16px/1.4 Fredoka,sans-serif}
+#swiperBlakeCredit .swiper-blake-credit-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:24px}
+#swiperBlakeCredit .swiper-blake-credit-button{min-width:112px;padding:11px 18px;border:1px solid #3a485d;border-radius:11px;background:#202a39;color:#f4f7ff;font:700 14px Fredoka,sans-serif;cursor:pointer}
+#swiperBlakeCredit .swiper-blake-credit-button:hover{background:#29374a}
+#swiperBlakeCredit .swiper-blake-credit-button.donate{border-color:#927548;background:#3b3020;color:#ffe0a2}
+#swiperBlakeCredit .swiper-blake-credit-button.donate:hover{background:#514127}
+#swiperBlakeCredit .swiper-blake-credit-support-copy{margin:12px 0 0;color:#b9c8dc;font:500 15px/1.5 Fredoka,sans-serif}
+#swiperBlakeCredit .swiper-blake-credit-support-link{display:inline-flex;align-items:center;justify-content:center;min-height:42px;margin-top:18px;padding:10px 18px;border:1px solid #927548;border-radius:11px;background:#3b3020;color:#ffe0a2;text-decoration:none;font:700 14px Fredoka,sans-serif}
+#swiperBlakeCredit .swiper-blake-credit-support-link:hover{background:#514127}
+#swiperBlakeCredit .swiper-blake-credit-panel[hidden]{display:none!important}
 body.swiper-blake-credit-open> :not(#swiperBlakeCredit){filter:blur(5px);pointer-events:none!important;transition:filter .28s ease}
 @media(prefers-reduced-motion:reduce){#swiperBlakeCredit,#swiperBlakeCredit .swiper-blake-credit-card{transition:none!important}body.swiper-blake-credit-open> :not(#swiperBlakeCredit){transition:none!important}}
 </style>
@@ -4660,22 +4667,73 @@ body.swiper-blake-credit-open> :not(#swiperBlakeCredit){filter:blur(5px);pointer
  window.__swiperBlakeCreditInitialized=true;
 
  const DISPLAY_TIME=5200;
+ const SCHEDULE_KEY="swiperCreatorPopupScheduleV2";
+ const DONATION_URL="https://ko-fi.com/s/c19f622539";
  let closeTimer=null,visible=false,hasShown=false;
+
+ const randomInterval=()=>5+Math.floor(Math.random()*6);
+ const shouldShowThisLoad=()=>{
+  try{
+   const saved=JSON.parse(localStorage.getItem(SCHEDULE_KEY)||"null");
+   let count=Number.isInteger(saved?.count)&&saved.count>=0?saved.count:0;
+   let target=Number.isInteger(saved?.target)&&saved.target>=5&&saved.target<=10?saved.target:randomInterval();
+   count++;
+   if(count>=target){
+    localStorage.setItem(SCHEDULE_KEY,JSON.stringify({count:0,target:randomInterval()}));
+    return true;
+   }
+   localStorage.setItem(SCHEDULE_KEY,JSON.stringify({count,target}));
+   return false;
+  }catch(error){
+   // Storage-restricted browsers still get an occasional popup rather than
+   // causing the entire feature to fail.
+   return Math.random()<0.14;
+  }
+ };
 
  const createPopup=()=>{
   let overlay=document.getElementById("swiperBlakeCredit");
   if(overlay)return overlay;
-
   overlay=document.createElement("div");
   overlay.id="swiperBlakeCredit";
   overlay.setAttribute("role","dialog");
   overlay.setAttribute("aria-modal","true");
   overlay.setAttribute("aria-hidden","true");
-  overlay.setAttribute("aria-label","Swiper creator credit");
-  overlay.innerHTML='<div class="swiper-blake-credit-card"><span class="swiper-blake-credit-kicker">A LITTLE CREDIT WHERE IT IS DUE</span><h2 class="swiper-blake-credit-title">This is fully coded by Blake S.</h2><span class="swiper-blake-credit-name">The 10 yr old coder.</span><button class="swiper-blake-credit-close" type="button">Awesome</button></div>';
+  overlay.setAttribute("aria-label","Swiper creator information");
+  overlay.innerHTML='<div class="swiper-blake-credit-card">'+
+   '<section class="swiper-blake-credit-panel swiper-blake-credit-main">'+
+    '<h2 class="swiper-blake-credit-title">Swiper is fully coded by Blake S.</h2>'+
+    '<span class="swiper-blake-credit-location">I live in the USA 🇺🇸</span>'+
+    '<div class="swiper-blake-credit-actions">'+
+     '<button class="swiper-blake-credit-button donate" type="button" data-open-support>Donate</button>'+
+     '<button class="swiper-blake-credit-button" type="button" data-credit-close>Awesome</button>'+
+    '</div>'+
+   '</section>'+
+   '<section class="swiper-blake-credit-panel swiper-blake-credit-support" hidden>'+
+    '<h2 class="swiper-blake-credit-title">Support Swiper</h2>'+
+    '<p class="swiper-blake-credit-support-copy">Thanks for wanting to support the game! The current Swiper support option is buying coins through the official Ko-fi shop.</p>'+
+    '<a class="swiper-blake-credit-support-link" href="'+DONATION_URL+'" target="_blank" rel="noopener noreferrer">Support Swiper on Ko-fi</a>'+
+    '<div class="swiper-blake-credit-actions">'+
+     '<button class="swiper-blake-credit-button" type="button" data-support-back>Back</button>'+
+     '<button class="swiper-blake-credit-button" type="button" data-credit-close>Close</button>'+
+    '</div>'+
+   '</section>'+
+  '</div>';
   overlay.addEventListener("click",event=>{
    const target=event.target instanceof Element?event.target:null;
-   if(target&&(target===overlay||target.closest(".swiper-blake-credit-close")))hide();
+   if(!target)return;
+   if(target===overlay||target.closest("[data-credit-close]")){hide();return;}
+   if(target.closest("[data-open-support]")){
+    if(closeTimer)window.clearTimeout(closeTimer);
+    closeTimer=null;
+    overlay.querySelector(".swiper-blake-credit-main").hidden=true;
+    overlay.querySelector(".swiper-blake-credit-support").hidden=false;
+    return;
+   }
+   if(target.closest("[data-support-back]")){
+    overlay.querySelector(".swiper-blake-credit-support").hidden=true;
+    overlay.querySelector(".swiper-blake-credit-main").hidden=false;
+   }
   });
   document.body.appendChild(overlay);
   return overlay;
@@ -4692,31 +4750,41 @@ body.swiper-blake-credit-open> :not(#swiperBlakeCredit){filter:blur(5px);pointer
  };
 
  const show=()=>{
-  if(hasShown)return;
-  if(!document.body){window.setTimeout(show,100);return;}
+  if(hasShown||!document.body)return;
   if(document.visibilityState==="hidden"){window.setTimeout(show,1000);return;}
-
   const popup=createPopup();
-  if(!popup){window.setTimeout(show,100);return;}
-
-  // Do not gate this on other dialogs: hidden modal contents elsewhere in
-  // Swiper also carry role="dialog" and previously blocked this popup forever.
+  if(!popup)return;
   hasShown=true;
   visible=true;
+  popup.querySelector(".swiper-blake-credit-main").hidden=false;
+  popup.querySelector(".swiper-blake-credit-support").hidden=true;
   popup.setAttribute("aria-hidden","false");
   document.body.classList.add("swiper-blake-credit-open");
   closeTimer=window.setTimeout(hide,DISPLAY_TIME);
  };
 
- const start=()=>window.setTimeout(show,700);
- if(document.readyState==="loading"){
-  document.addEventListener("DOMContentLoaded",start,{once:true});
- }else{
-  start();
+ const waitUntilLoadingFinishes=()=>{
+  const check=()=>{
+   const loader=document.getElementById("swiperLoading");
+   const challenge=document.getElementById("swiperFirstVisitCheck");
+   const challengeVisible=!!challenge&&!challenge.hidden&&challenge.getClientRects().length>0;
+   if((!loader||!loader.isConnected)&&!challengeVisible){
+    window.setTimeout(show,450);
+    return;
+   }
+   window.setTimeout(check,250);
+  };
+  check();
+ };
+
+ const forcePreview=new URLSearchParams(window.location.search).get("creatorpopup")==="1";
+ if(forcePreview||shouldShowThisLoad()){
+  if(document.readyState==="loading"){
+   document.addEventListener("DOMContentLoaded",waitUntilLoadingFinishes,{once:true});
+  }else{
+   waitUntilLoadingFinishes();
+  }
  }
- document.addEventListener("visibilitychange",()=>{
-  if(!hasShown&&document.visibilityState==="visible")show();
- });
 })();
 </script>
 
