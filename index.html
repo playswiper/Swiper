@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en">
 <head>
-<link rel="icon" type="image/jpeg" sizes="any" href="https://raw.githubusercontent.com/playswiper/Swiper/main/Images/FalviconMainImage.jpeg?v=20261119-1">
-<link rel="shortcut icon" type="image/jpeg" href="https://raw.githubusercontent.com/playswiper/Swiper/main/Images/FalviconMainImage.jpeg?v=20261119-1">
-<link rel="apple-touch-icon" href="https://raw.githubusercontent.com/playswiper/Swiper/main/Images/FalviconMainImage.jpeg?v=20261119-1">
+<link rel="icon" type="image/jpeg" sizes="any" href="https://raw.githubusercontent.com/playswiper/Swiper/main/Images/FalviconMainImage.jpeg?v=20261206-2">
+<link rel="shortcut icon" type="image/jpeg" href="https://raw.githubusercontent.com/playswiper/Swiper/main/Images/FalviconMainImage.jpeg?v=20261206-2">
+<link rel="apple-touch-icon" href="https://raw.githubusercontent.com/playswiper/Swiper/main/Images/FalviconMainImage.jpeg?v=20261206-2">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#10131b">
@@ -4678,8 +4678,10 @@ body.swiper-blake-credit-open> :not(#swiperBlakeCredit){filter:blur(5px);pointer
  const isBusy=()=>{
   if(document.hidden)return true;
   if(document.body.classList.contains("playing-fullscreen"))return true;
-  if(document.querySelector(".layout.view-game"))return true;
-  if(document.querySelector("#matchScreen:not(.hidden),#onlineLobbyScreen:not(.hidden)"))return true;
+  const gameView=document.querySelector(".layout.view-game");
+  if(gameView&&!gameView.hidden&&!gameView.classList.contains("hidden")&&getComputedStyle(gameView).display!=="none"&&getComputedStyle(gameView).visibility!=="hidden")return true;
+  const activeMatch=[...document.querySelectorAll("#matchScreen,#onlineLobbyScreen")].some(el=>!el.hidden&&!el.classList.contains("hidden")&&getComputedStyle(el).display!=="none");
+  if(activeMatch)return true;
   if(document.querySelector('[role="dialog"]:not([hidden]):not(#swiperBlakeCredit)'))return true;
   return false;
  };
@@ -4702,7 +4704,9 @@ body.swiper-blake-credit-open> :not(#swiperBlakeCredit){filter:blur(5px);pointer
  };
  if(shouldShow){
   // Wait until the page has settled, then show only on this qualifying refresh.
-  setTimeout(show,900);
+  const start=()=>setTimeout(show,900);
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});
+  else start();
  }
 })();
 </script>
