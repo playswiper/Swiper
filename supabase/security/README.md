@@ -36,10 +36,10 @@ All four Edge Functions are ACTIVE. Their gateway `verify_jwt=false` setting is 
 ### Score and reward integrity
 
 - Direct client writes to `swipe_scores` are revoked.
-- `swipe_submit_score()` checks registered-account status, profile ownership, ban/deletion status, score range, mode, and bot difficulty.
-- Score insertion and rank/game-count updates happen in one database transaction.
-- A two-second per-account cooldown limits rapid duplicate submissions.
-- The old `swipe_record_game()` helper is no longer executable by client roles.
+- Solo practice and bot runs start with a one-use server-owned run session; the client cannot provide the score, mode, or difficulty at submission time.
+- The server derives the accepted score from elapsed run time, excludes paused time, validates the registered account/profile and consumes each run exactly once.
+- Score insertion and rank/game-count updates happen in one database transaction; a two-second per-account cooldown limits rapid duplicate submissions.
+- The old `swipe_record_game()` helper and legacy client-supplied score RPC are not executable by client roles.
 - Removed a duplicate score-reward trigger. Exactly one registered-account reward trigger remains.
 
 This prevents direct REST inserts and accidental duplicate coin awards. It is not a complete anti-cheat guarantee: the score value still originates from the client, so truly cheat-proof scores would require server-authoritative gameplay or a verifiable run protocol.
