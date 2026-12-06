@@ -4658,8 +4658,27 @@ body.swiper-blake-credit-open> :not(#swiperBlakeCredit){filter:blur(5px);pointer
  "use strict";
  if(window.__swiperBlakeCreditInitialized)return;
  window.__swiperBlakeCreditInitialized=true;
- const MIN_DELAY=4*60*1000,MAX_DELAY=8*60*1000,DISPLAY_TIME=4800;
- let nextTimer=null,closeTimer=null,visible=false;
+ const STORAGE_KEY="swiper_blake_credit_refresh_v1",DISPLAY_TIME=4800;
+ let closeTimer=null,visible=false,retryTimer=null;
+ const randomTarget=()=>Math.floor(Math.random()*6)+5;
+ let refreshCount=0,target=randomTarget(),shouldShow=false;
+ try{
+  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");
+  if(saved&&Number.isInteger(saved.count)&&Number.isInteger(saved.target)&&saved.target>=5&&saved.target<=10){
+   refreshCount=Math.max(0,saved.count);
+   target=saved.target;
+  }
+  refreshCount++;
+  if(refreshCount>=target){
+   shouldShow=true;
+   refreshCount=0;
+   target=randomTarget();
+  }
+  localStorage.setItem(STORAGE_KEY,JSON.stringify({count:refreshCount,target}));
+ }catch(error){
+  // If storage is unavailable, use a per-page fallback rather than breaking Swiper.
+  shouldShow=Math.random()<.15;
+ }
  const createPopup=()=>{
   if(document.getElementById("swiperBlakeCredit"))return document.getElementById("swiperBlakeCredit");
   const overlay=document.createElement("div");
@@ -4689,25 +4708,19 @@ body.swiper-blake-credit-open> :not(#swiperBlakeCredit){filter:blur(5px);pointer
   const popup=document.getElementById("swiperBlakeCredit");
   if(popup)popup.setAttribute("aria-hidden","true");
   document.body.classList.remove("swiper-blake-credit-open");
-  schedule();
  };
  const show=()=>{
-  if(isBusy()){schedule(30000);return}
+  if(isBusy()){retryTimer=setTimeout(show,30000);return}
   const popup=createPopup();
   visible=true;
   popup.setAttribute("aria-hidden","false");
   document.body.classList.add("swiper-blake-credit-open");
   closeTimer=setTimeout(hide,DISPLAY_TIME);
  };
- const schedule=(delay)=>{
-  if(nextTimer)clearTimeout(nextTimer);
-  const wait=delay??(MIN_DELAY+Math.random()*(MAX_DELAY-MIN_DELAY));
-  nextTimer=setTimeout(show,wait);
- };
- document.addEventListener("visibilitychange",()=>{
-  if(!document.hidden&&!visible&&!nextTimer)schedule(12000);
- });
- schedule();
+ if(shouldShow){
+  // Wait until the page has settled, then show only on this qualifying refresh.
+  setTimeout(show,900);
+ }
 })();
 </script>
 
