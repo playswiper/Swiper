@@ -4640,7 +4640,78 @@ body.playing-fullscreen .layout.view-game>main>.arena{flex:1 1 auto!important;mi
  refreshRewardStatus();
  try{const until=Number(localStorage.getItem("swiper-ad-free-until")||0);if(until>Date.now())document.body.classList.add("swiper-no-ads");else localStorage.removeItem("swiper-ad-free-until")}catch{}
 })();
-</script></body></html>
+</script>
+<style id="swiper-blake-credit-easter-egg">
+#swiperBlakeCredit{position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center;padding:22px;background:#05080dbb;backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0);opacity:0;visibility:hidden;transition:opacity .28s ease,backdrop-filter .28s ease,visibility .28s}
+#swiperBlakeCredit[aria-hidden="false"]{opacity:1;visibility:visible;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+#swiperBlakeCredit .swiper-blake-credit-card{width:min(430px,100%);padding:clamp(25px,6vw,38px) 24px;text-align:center;background:linear-gradient(145deg,#171e2b,#0c111a);border:1px solid #40516a;border-radius:23px;box-shadow:0 24px 90px #000c,0 0 38px #8ba8d51c;transform:translateY(12px) scale(.96);transition:transform .34s cubic-bezier(.2,.85,.25,1)}
+#swiperBlakeCredit[aria-hidden="false"] .swiper-blake-credit-card{transform:translateY(0) scale(1)}
+#swiperBlakeCredit .swiper-blake-credit-kicker{display:block;margin-bottom:13px;color:#9aabc2;font:700 10px/1.4 Fredoka,sans-serif;letter-spacing:2.5px;text-transform:uppercase}
+#swiperBlakeCredit .swiper-blake-credit-title{margin:0;color:#f4f7ff;font:700 clamp(25px,6vw,36px)/1.15 Fredoka,sans-serif;letter-spacing:-.5px}
+#swiperBlakeCredit .swiper-blake-credit-name{display:block;margin-top:12px;color:#b9c8dc;font:600 16px/1.4 Fredoka,sans-serif}
+#swiperBlakeCredit .swiper-blake-credit-close{margin-top:23px;min-width:112px;padding:10px 18px;border:1px solid #3a485d;border-radius:11px;background:#202a39;color:#f4f7ff;font:700 13px Fredoka,sans-serif}
+body.swiper-blake-credit-open> :not(#swiperBlakeCredit){filter:blur(5px);pointer-events:none!important;transition:filter .28s ease}
+@media(prefers-reduced-motion:reduce){#swiperBlakeCredit,#swiperBlakeCredit .swiper-blake-credit-card{transition:none!important}body.swiper-blake-credit-open> :not(#swiperBlakeCredit){transition:none!important}}
+</style>
+<script id="swiper-blake-credit-easter-egg">
+(()=> {
+ "use strict";
+ if(window.__swiperBlakeCreditInitialized)return;
+ window.__swiperBlakeCreditInitialized=true;
+ const MIN_DELAY=4*60*1000,MAX_DELAY=8*60*1000,DISPLAY_TIME=4800;
+ let nextTimer=null,closeTimer=null,visible=false;
+ const createPopup=()=>{
+  if(document.getElementById("swiperBlakeCredit"))return document.getElementById("swiperBlakeCredit");
+  const overlay=document.createElement("div");
+  overlay.id="swiperBlakeCredit";
+  overlay.setAttribute("role","dialog");
+  overlay.setAttribute("aria-modal","true");
+  overlay.setAttribute("aria-hidden","true");
+  overlay.setAttribute("aria-label","Swiper creator credit");
+  overlay.innerHTML='<div class="swiper-blake-credit-card"><span class="swiper-blake-credit-kicker">A LITTLE CREDIT WHERE IT IS DUE</span><h2 class="swiper-blake-credit-title">This is fully coded by Blake S.</h2><span class="swiper-blake-credit-name">The 10 yr old coder.</span><button class="swiper-blake-credit-close" type="button">Awesome</button></div>';
+  overlay.addEventListener("click",event=>{if(event.target===overlay||event.target.closest(".swiper-blake-credit-close"))hide()});
+  document.body.appendChild(overlay);
+  return overlay;
+ };
+ const isBusy=()=>{
+  if(document.hidden)return true;
+  if(document.body.classList.contains("playing-fullscreen"))return true;
+  if(document.querySelector(".layout.view-game"))return true;
+  if(document.querySelector("#matchScreen:not(.hidden),#onlineLobbyScreen:not(.hidden)"))return true;
+  if(document.querySelector('[role="dialog"]:not([hidden]):not(#swiperBlakeCredit)'))return true;
+  return false;
+ };
+ const hide=()=>{
+  if(!visible)return;
+  visible=false;
+  if(closeTimer)clearTimeout(closeTimer);
+  closeTimer=null;
+  const popup=document.getElementById("swiperBlakeCredit");
+  if(popup)popup.setAttribute("aria-hidden","true");
+  document.body.classList.remove("swiper-blake-credit-open");
+  schedule();
+ };
+ const show=()=>{
+  if(isBusy()){schedule(30000);return}
+  const popup=createPopup();
+  visible=true;
+  popup.setAttribute("aria-hidden","false");
+  document.body.classList.add("swiper-blake-credit-open");
+  closeTimer=setTimeout(hide,DISPLAY_TIME);
+ };
+ const schedule=(delay)=>{
+  if(nextTimer)clearTimeout(nextTimer);
+  const wait=delay??(MIN_DELAY+Math.random()*(MAX_DELAY-MIN_DELAY));
+  nextTimer=setTimeout(show,wait);
+ };
+ document.addEventListener("visibilitychange",()=>{
+  if(!document.hidden&&!visible&&!nextTimer)schedule(12000);
+ });
+ schedule();
+})();
+</script>
+
+</body></html>
 
 <style id="swiper-radio-mini-final-layout">
 /* Closed state is artwork only — no pill, text, empty frame, or stretched dock. */
