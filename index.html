@@ -1415,7 +1415,18 @@ body.playing-fullscreen .layout.view-game #laneControlButtons .lane-control{
 <details id="chatMoreDetails" class="chat-more-details"><summary>Show more — Group settings</summary><div class="chat-more-fields"><div class="field"><label for="chatRename">Group name</label><input id="chatRename" maxlength="50" placeholder="Weekend crew"><label for="chatIconUrl">Group image URL (optional)</label><input id="chatIconUrl" maxlength="500" placeholder="https://example.com/image.png"><label for="chatIconFile">Or upload an image</label><input id="chatIconFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif"><span class="small">Choose a file or paste a link. Files up to 5 MB.</span></div><button class="secondary" id="saveChatDetails">Save group details</button></div></details>
 <div id="chatMessages" class="social-list" style="max-height:260px;overflow:auto"></div><div class="field"><label for="chatMessageInput">Message</label><textarea id="chatMessageInput" maxlength="2000" rows="2" placeholder="Write a message…"></textarea></div><div class="chat-media-actions"><button type="button" class="secondary" id="chatImageButton">Send image</button><input id="chatImageFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden><button type="button" class="secondary" id="chatGifButton">GIF library</button><button class="primary" id="sendChatMessage">Send message</button></div><section id="chatGifPicker" class="chat-gif-picker hidden" aria-label="Search GIF library"><div class="chat-gif-head"><strong>Search free GIFs</strong><button type="button" class="secondary" id="chatGifClose">Close</button></div><div class="chat-gif-search"><input id="chatGifQuery" maxlength="80" placeholder="Search GIFs…" aria-label="Search GIFs"><button type="button" class="primary" id="chatGifSearch">Search</button></div><div id="chatGifResults" class="chat-gif-results"><p class="small">Search free GIF files from Wikimedia Commons.</p></div><p class="small">GIF results provided by <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener noreferrer">Tenor</a>.</p></section><button class="primary" id="chatRoomCall">Call friend</button><button class="primary hidden" id="groupCallStart">Call group</button><div id="groupCallInvitePanel" class="hidden" style="margin:10px 0;padding:12px;border:1px solid var(--line);border-radius:12px"><strong>Invite people to this call</strong><p class="small">Copy this link and send it to friends who should join the group call.</p><input id="groupCallInviteUrl" readonly aria-label="Group call invitation link"><button class="secondary" id="copyGroupCallInvite">Get link</button></div><div class="voice-controls hidden" aria-hidden="true"><button class="secondary" id="voiceJoin" tabindex="-1">Join voice chat</button><button class="secondary hidden" id="voiceLeave" tabindex="-1">Leave voice chat</button><span id="voiceStatus" class="small">Voice is off.</span><audio id="voiceAudio" autoplay playsinline></audio></div></div>
 </div><div id="messagesSocialMessage" class="message" role="status"></div></section></section><section class="panel" id="leaderPanel"><button class="secondary nav-back" data-back>← Main menu</button><div class="sectionhead"><h2>Leaderboard</h2><span class="small">Best score per player</span></div><p class="small leaderboard-swipe-hint" aria-live="polite">All scores — Swipe left or right to change</p><div class="leaderboard-mode-access" aria-label="Leaderboard categories"><button type="button" data-board-mode="all">All</button><button type="button" data-board-mode="practice">Practice</button><button type="button" data-board-mode="bot">Bot Play</button><button type="button" data-board-mode="quick">Online</button></div><div id="leaderboard" class="leader-list"><div class="empty">Loading scores…</div></div><div class="controls"><button class="secondary" id="refresh">Refresh leaderboard</button></div><div id="boardMessage" class="message"></div></section>
-<section class="panel" id="communityPanel"><button class="secondary nav-back" data-back>← Main menu</button><div class="sectionhead"><h2>Community Levels</h2></div><div class="community-tabs"><button class="active" id="communityEditTab">Editor</button><button id="communityViewTab">Viewer</button></div><div id="communityEditor"><div class="field"><label for="levelTitle">Level name</label><input id="levelTitle" maxlength="40" placeholder="Midnight Run"></div><div class="field"><label for="levelDifficulty">Difficulty</label><select id="levelDifficulty"><option value="1">1 Relaxed</option><option value="2">2 Easy</option><option value="3" selected>3 Normal</option><option value="4">4 Tricky</option><option value="5">5 Challenging</option><option value="6">6 Hard</option><option value="7">7 Very hard</option><option value="8">8 Expert</option><option value="9">9 Extreme</option><option value="10">10 Master</option></select></div><div class="field"><label for="levelPreviewUrl">Level image preview URL (optional)</label><input id="levelPreviewUrl" type="url" maxlength="500" placeholder="https://example.com/level-image.jpg"><label for="levelPreviewFile">Or upload an image</label><input id="levelPreviewFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif"><span class="small">Choose a file or paste a link. Files up to 5 MB.</span><div id="levelPreviewSample" class="level-preview-sample hidden"></div></div><p class="editor-hint">Use the spacing slider between each pair of segments to choose exactly how close those two spikes appear.</p><div class="field"><label for="levelVideoBackgroundUrl">Custom video background URL (optional)</label><input id="levelVideoBackgroundUrl" type="url" maxlength="1000" placeholder="https://example.com/background.mp4"><label for="levelVideoBackgroundFile">Or upload a video background</label><input id="levelVideoBackgroundFile" type="file" accept="video/mp4,video/webm,video/ogg,video/quicktime"><span class="small">Videos up to 1 GB. Very large uploads depend on your online service storage plan and connection. A direct video URL is an alternative.</span></div><div class="field"><label for="levelSpikeImageUrl">Custom spike image URL (optional)</label><input id="levelSpikeImageUrl" type="url" maxlength="500" placeholder="https://example.com/spike.png"><label for="levelSpikeImageFile">Or upload a spike image</label><input id="levelSpikeImageFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif"><span class="small">PNG with transparency works best. Images up to 5 MB.</span></div><div class="field"><label for="editorSpikeSpeed">Spike speed</label><div class="level-setting-row"><span class="small">Slow ← → Fast</span><output id="editorSpikeSpeedValue">220 px/s</output><input id="editorSpikeSpeed" type="range" min="100" max="500" step="10" value="220"></div></div><p class="editor-hint">Tap a tile to switch its spike between the top and bottom. Add or remove tiles to design your level.</p><div class="editor-toolbar"><button class="secondary" id="addLevelStep">＋ Add segment</button><button class="secondary" id="removeLevelStep">− Remove last</button><span class="small" id="levelStepCount">12 segments</span></div><div class="level-track-wrap"><div class="level-pattern" id="levelPattern" aria-label="Level spike pattern"></div></div><div class="editor-actions"><button class="primary" id="publishLevel">Publish level</button></div><div class="message" id="communityMessage" role="status"></div></div><div id="communityViewer" class="hidden"><div class="controls"><button class="secondary" id="refreshLevels">Refresh levels</button></div><div id="communityLevels"><div class="empty">Loading community levels…</div></div></div></section><section class="panel" id="shopPanel"><button class="secondary nav-back" data-back>← Main menu</button><div class="sectionhead"><h2>Shop</h2><span class="small">Cosmetics, Orbs & Packs</span></div><div class="shop-tabs" role="tablist" aria-label="Shop sections"><button class="shop-tab active" id="shopTabDollar" type="button" role="tab" aria-selected="true" data-shop-tab="dollar">Dollar Store</button><button class="shop-tab" id="shopTabOrbs" type="button" role="tab" aria-selected="false" data-shop-tab="orbs">Orbs & Packs</button></div><section id="shopDollarPanel" class="shop-tab-panel">
+<section class="panel" id="communityPanel"><button class="secondary nav-back" data-back>← Main menu</button><div class="sectionhead"><h2>Community Levels</h2></div><div class="community-tabs"><button class="active" id="communityEditTab">Editor</button><button id="communityViewTab">Viewer</button></div><div id="communityEditor"><div class="field"><label for="levelTitle">Level name</label><input id="levelTitle" maxlength="40" placeholder="Midnight Run"></div><div class="field"><label for="levelDifficulty">Difficulty</label><select id="levelDifficulty"><option value="1">1 Relaxed</option><option value="2">2 Easy</option><option value="3" selected>3 Normal</option><option value="4">4 Tricky</option><option value="5">5 Challenging</option><option value="6">6 Hard</option><option value="7">7 Very hard</option><option value="8">8 Expert</option><option value="9">9 Extreme</option><option value="10">10 Master</option></select></div><div class="field"><label for="levelPreviewUrl">Level image preview URL (optional)</label><input id="levelPreviewUrl" type="url" maxlength="500" placeholder="https://example.com/level-image.jpg"><label for="levelPreviewFile">Or upload an image</label><input id="levelPreviewFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif"><span class="small">Choose a file or paste a link. Files up to 5 MB.</span><div id="levelPreviewSample" class="level-preview-sample hidden"></div></div><p class="editor-hint">Use the spacing slider between each pair of segments to choose exactly how close those two spikes appear.</p><div class="field"><label for="levelVideoBackgroundUrl">Custom video background URL (optional)</label><input id="levelVideoBackgroundUrl" type="url" maxlength="1000" placeholder="https://example.com/background.mp4"><label for="levelVideoBackgroundFile">Or upload a video background</label><input id="levelVideoBackgroundFile" type="file" accept="video/mp4,video/webm,video/ogg,video/quicktime"><span class="small">Videos up to 1 GB. Very large uploads depend on your online service storage plan and connection. A direct video URL is an alternative.</span></div><div class="field"><label for="levelSpikeImageUrl">Custom spike image URL (optional)</label><input id="levelSpikeImageUrl" type="url" maxlength="500" placeholder="https://example.com/spike.png"><label for="levelSpikeImageFile">Or upload a spike image</label><input id="levelSpikeImageFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif"><span class="small">PNG with transparency works best. Images up to 5 MB.</span></div><div class="field"><label for="editorSpikeSpeed">Spike speed</label><div class="level-setting-row"><span class="small">Slow ← → Fast</span><output id="editorSpikeSpeedValue">220 px/s</output><input id="editorSpikeSpeed" type="range" min="100" max="500" step="10" value="220"></div></div><p class="editor-hint">Tap a tile to switch its spike between the top and bottom. Add or remove tiles to design your level.</p><div class="editor-toolbar"><button class="secondary" id="addLevelStep">＋ Add segment</button><button class="secondary" id="removeLevelStep">− Remove last</button><span class="small" id="levelStepCount">12 segments</span></div><div class="level-track-wrap"><div class="level-pattern" id="levelPattern" aria-label="Level spike pattern"></div></div><div class="editor-actions"><button class="primary" id="publishLevel">Publish level</button></div><div class="message" id="communityMessage" role="status"></div></div><div id="communityViewer" class="hidden"><div class="controls"><button class="secondary" id="refreshLevels">Refresh levels</button></div><div id="communityLevels"><div class="empty">Loading community levels…</div></div></div></section><section class="panel" id="shopPanel">
+<section class="panel" id="shopPanel"><button class="secondary nav-back" data-back>← Main menu</button>
+<div class="sectionhead"><h2>Support Swiper</h2><span class="small">Help keep development going</span></div>
+<section id="swiperDonationOnly" aria-labelledby="swiperDonationTitle">
+ <div class="swiper-donation-mark" aria-hidden="true">♡</div>
+ <span class="swiper-donation-eyebrow">INDEPENDENT GAME PROJECT</span>
+ <h3 id="swiperDonationTitle">Support Swiper</h3>
+ <p>I live in the USA and love coding. I have spent a long time building Swiper, improving it, and fixing bugs. I would really appreciate a donation to help support the game and keep development going. Every bit of support means a lot — thank you for playing Swiper!</p>
+ <a class="swiper-donation-button" href="https://ko-fi.com/s/2f893de61f" target="_blank" rel="noopener noreferrer">♡ Donate to Swiper</a>
+ <p class="swiper-donation-note">Donations are optional. Thank you for supporting an independent project.</p>
+</section>
+<div id="swiperLegacyShopHidden" hidden><div class="sectionhead"><h2>Shop</h2><span class="small">Cosmetics, Orbs & Packs</span></div><div class="shop-tabs" role="tablist" aria-label="Shop sections"><button class="shop-tab active" id="shopTabDollar" type="button" role="tab" aria-selected="true" data-shop-tab="dollar">Dollar Store</button><button class="shop-tab" id="shopTabOrbs" type="button" role="tab" aria-selected="false" data-shop-tab="orbs">Orbs & Packs</button></div><section id="shopDollarPanel" class="shop-tab-panel">
 <div class="swiper-fundraiser" id="swiperFundraiser" aria-live="polite">
   <div class="swiper-fundraiser-top"><div><span class="swiper-fundraiser-kicker">SWIPER COMMUNITY GOAL</span><h3>Help us reach $1,100</h3><p>Every confirmed Swiper Shop order moves the goal forward.</p></div><span class="swiper-fundraiser-mark">SWIPER</span></div>
   <div class="swiper-fundraiser-amounts"><strong id="swiperFundraiserRaised">$0.00</strong><span>of $1,100.00</span><b id="swiperFundraiserPercent">0%</b></div>
@@ -1434,6 +1445,7 @@ body.playing-fullscreen .layout.view-game #laneControlButtons .lane-control{
  <div class="orb-inventory-grid" id="orbInventoryGrid"><div class="empty">Sign in to view your collection.</div></div>
  <div class="orb-reveal-overlay" id="orbRevealOverlay" hidden><div class="orb-reveal-card" id="orbRevealCard"><div class="orb-reveal-kicker">PACK OPENED</div><div class="orb-reveal-art" id="orbRevealArt"></div><h2 id="orbRevealName">Orb discovered</h2><div class="orb-reveal-rarity" id="orbRevealRarity"></div><button class="primary" id="orbRevealClose">Continue</button></div></div>
 </section>
+</section></div>
 </section>
 <section class="panel" id="tradePanel">
  <button class="secondary nav-back" data-back>← Main menu</button>
@@ -4642,22 +4654,31 @@ body.playing-fullscreen .layout.view-game>main>.arena{flex:1 1 auto!important;mi
 })();
 </script>
 <style id="swiper-blake-credit-easter-egg">
-#swiperBlakeCredit{position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center;padding:22px;background:#05080dbb;backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0);opacity:0;visibility:hidden;transition:opacity .28s ease,backdrop-filter .28s ease,visibility .28s}
-#swiperBlakeCredit[aria-hidden="false"]{opacity:1;visibility:visible;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
-#swiperBlakeCredit .swiper-blake-credit-card{width:min(440px,100%);padding:clamp(25px,6vw,38px) 24px;text-align:center;background:linear-gradient(145deg,#171e2b,#0c111a);border:1px solid #40516a;border-radius:23px;box-shadow:0 24px 90px #000c,0 0 38px #8ba8d51c;transform:translateY(12px) scale(.96);transition:transform .34s cubic-bezier(.2,.85,.25,1)}
+#swiperBlakeCredit{position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center;padding:22px;background:#05080dbb;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);opacity:0;visibility:hidden;transition:opacity .28s ease,visibility .28s}
+#swiperBlakeCredit[aria-hidden="false"]{opacity:1;visibility:visible}
+#swiperBlakeCredit .swiper-blake-credit-card{width:min(460px,100%);max-height:min(88dvh,760px);overflow:auto;padding:clamp(25px,6vw,38px) 24px;text-align:center;background:linear-gradient(145deg,#171e2b,#0c111a);border:1px solid #40516a;border-radius:23px;box-shadow:0 24px 90px #000c,0 0 38px #8ba8d51c;transform:translateY(12px) scale(.96);transition:transform .34s cubic-bezier(.2,.85,.25,1)}
 #swiperBlakeCredit[aria-hidden="false"] .swiper-blake-credit-card{transform:translateY(0) scale(1)}
 #swiperBlakeCredit .swiper-blake-credit-title{margin:0;color:#f4f7ff;font:700 clamp(25px,6vw,36px)/1.15 Fredoka,sans-serif;letter-spacing:-.5px}
-#swiperBlakeCredit .swiper-blake-credit-location{display:block;margin-top:13px;color:#b9c8dc;font:600 16px/1.4 Fredoka,sans-serif}
+#swiperBlakeCredit .swiper-blake-credit-location{display:block;margin-top:13px;color:#b9c8dc;font:600 16px/1.5 Fredoka,sans-serif}
+#swiperBlakeCredit .swiper-blake-credit-copy{margin:14px 0 0;color:#aebbd0;font:500 15px/1.6 Fredoka,sans-serif}
 #swiperBlakeCredit .swiper-blake-credit-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:24px}
 #swiperBlakeCredit .swiper-blake-credit-button{min-width:112px;padding:11px 18px;border:1px solid #3a485d;border-radius:11px;background:#202a39;color:#f4f7ff;font:700 14px Fredoka,sans-serif;cursor:pointer}
 #swiperBlakeCredit .swiper-blake-credit-button:hover{background:#29374a}
 #swiperBlakeCredit .swiper-blake-credit-button.donate{border-color:#927548;background:#3b3020;color:#ffe0a2}
 #swiperBlakeCredit .swiper-blake-credit-button.donate:hover{background:#514127}
-#swiperBlakeCredit .swiper-blake-credit-support-copy{margin:12px 0 0;color:#b9c8dc;font:500 15px/1.5 Fredoka,sans-serif}
-#swiperBlakeCredit .swiper-blake-credit-support-link{display:inline-flex;align-items:center;justify-content:center;min-height:42px;margin-top:18px;padding:10px 18px;border:1px solid #927548;border-radius:11px;background:#3b3020;color:#ffe0a2;text-decoration:none;font:700 14px Fredoka,sans-serif}
+#swiperBlakeCredit .swiper-blake-credit-support-copy{margin:12px 0 0;color:#b9c8dc;font:500 15px/1.6 Fredoka,sans-serif}
+#swiperBlakeCredit .swiper-blake-credit-support-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:18px;padding:11px 20px;border:1px solid #927548;border-radius:11px;background:#3b3020;color:#ffe0a2;text-decoration:none;font:700 14px Fredoka,sans-serif}
 #swiperBlakeCredit .swiper-blake-credit-support-link:hover{background:#514127}
-#swiperBlakeCredit .swiper-blake-credit-panel[hidden]{display:none!important}
+#swiperBlakeCredit .swiper-blake-credit-panel[hidden],#swiperLegacyShopHidden[hidden]{display:none!important}
 body.swiper-blake-credit-open> :not(#swiperBlakeCredit){filter:blur(5px);pointer-events:none!important;transition:filter .28s ease}
+#swiperDonationOnly{width:min(620px,100%);margin:24px auto 12px;padding:clamp(24px,5vw,42px);text-align:center;border:1px solid #35445b;border-radius:22px;background:radial-gradient(ellipse at 50% 0%,#26354a 0%,#151e2c 55%,#0d131e 100%);box-shadow:0 18px 55px #0005}
+#swiperDonationOnly .swiper-donation-mark{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 15px;border:1px solid #927548;border-radius:18px;background:#3b3020;color:#ffe0a2;font-size:32px}
+#swiperDonationOnly .swiper-donation-eyebrow{color:#b99a64;font:700 10px Fredoka,sans-serif;letter-spacing:1.7px}
+#swiperDonationOnly h3{margin:8px 0 12px;color:#f4f7ff;font:700 clamp(25px,6vw,34px)/1.15 Fredoka,sans-serif}
+#swiperDonationOnly p{max-width:490px;margin:0 auto;color:#b9c8dc;font:500 15px/1.7 Fredoka,sans-serif}
+#swiperDonationOnly .swiper-donation-button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin:22px auto 12px;padding:12px 25px;border:1px solid #a8874c;border-radius:13px;background:linear-gradient(135deg,#6d512a,#3d3020);color:#ffe6b3;text-decoration:none;font:700 16px Fredoka,sans-serif;box-shadow:0 8px 22px #0004}
+#swiperDonationOnly .swiper-donation-button:hover{filter:brightness(1.13);transform:translateY(-1px)}
+#swiperDonationOnly .swiper-donation-note{font-size:12px;color:#8291a7}
 @media(prefers-reduced-motion:reduce){#swiperBlakeCredit,#swiperBlakeCredit .swiper-blake-credit-card{transition:none!important}body.swiper-blake-credit-open> :not(#swiperBlakeCredit){transition:none!important}}
 </style>
 <script id="swiper-blake-credit-easter-egg">
@@ -4665,12 +4686,9 @@ body.swiper-blake-credit-open> :not(#swiperBlakeCredit){filter:blur(5px);pointer
  "use strict";
  if(window.__swiperBlakeCreditInitialized)return;
  window.__swiperBlakeCreditInitialized=true;
-
- const DISPLAY_TIME=5200;
  const SCHEDULE_KEY="swiperCreatorPopupScheduleV2";
- const DONATION_URL="https://ko-fi.com/s/c19f622539";
- let closeTimer=null,visible=false,hasShown=false;
-
+ const DONATION_URL="https://ko-fi.com/s/2f893de61f";
+ let visible=false,hasShown=false;
  const randomInterval=()=>5+Math.floor(Math.random()*6);
  const shouldShowThisLoad=()=>{
   try{
@@ -4678,17 +4696,17 @@ body.swiper-blake-credit-open> :not(#swiperBlakeCredit){filter:blur(5px);pointer
    let count=Number.isInteger(saved?.count)&&saved.count>=0?saved.count:0;
    let target=Number.isInteger(saved?.target)&&saved.target>=5&&saved.target<=10?saved.target:randomInterval();
    count++;
-   if(count>=target){
-    localStorage.setItem(SCHEDULE_KEY,JSON.stringify({count:0,target:randomInterval()}));
-    return true;
-   }
-   localStorage.setItem(SCHEDULE_KEY,JSON.stringify({count,target}));
-   return false;
-  }catch(error){
-   return Math.random()<0.14;
-  }
+   if(count>=target){localStorage.setItem(SCHEDULE_KEY,JSON.stringify({count:0,target:randomInterval()}));return true;}
+   localStorage.setItem(SCHEDULE_KEY,JSON.stringify({count,target}));return false;
+  }catch(error){return Math.random()<0.14;}
  };
-
+ const hide=()=>{
+  if(!visible)return;
+  visible=false;
+  const popup=document.getElementById("swiperBlakeCredit");
+  if(popup)popup.setAttribute("aria-hidden","true");
+  document.body.classList.remove("swiper-blake-credit-open");
+ };
  const createPopup=()=>{
   let overlay=document.getElementById("swiperBlakeCredit");
   if(overlay)return overlay;
@@ -4697,84 +4715,48 @@ body.swiper-blake-credit-open> :not(#swiperBlakeCredit){filter:blur(5px);pointer
   overlay.setAttribute("role","dialog");
   overlay.setAttribute("aria-modal","true");
   overlay.setAttribute("aria-hidden","true");
-  overlay.setAttribute("aria-label","Swiper creator information");
+  overlay.setAttribute("aria-label","Swiper creator and donation information");
   overlay.innerHTML='<div class="swiper-blake-credit-card">'+
    '<section class="swiper-blake-credit-panel swiper-blake-credit-main">'+
     '<h2 class="swiper-blake-credit-title">Swiper is fully coded by Blake S.</h2>'+
-    '<span class="swiper-blake-credit-location">I live in the USA 🇺🇸</span>'+
-    '<div class="swiper-blake-credit-actions">'+
-     '<button class="swiper-blake-credit-button donate" type="button" data-open-support>Donate</button>'+
-     '<button class="swiper-blake-credit-button" type="button" data-credit-close>Awesome</button>'+
-    '</div>'+
+    '<span class="swiper-blake-credit-location">I live in the USA 🇺🇸 and I love coding.</span>'+
+    '<p class="swiper-blake-credit-copy">I have spent a long time building Swiper, adding features, improving the game, and fixing bugs. I would really appreciate a donation to help support Swiper and keep development going. Every bit of support means a lot. Thank you!</p>'+
+    '<div class="swiper-blake-credit-actions"><button class="swiper-blake-credit-button donate" type="button" data-open-support>Donate</button><button class="swiper-blake-credit-button" type="button" data-credit-close>Close</button></div>'+
    '</section>'+
    '<section class="swiper-blake-credit-panel swiper-blake-credit-support" hidden>'+
     '<h2 class="swiper-blake-credit-title">Support Swiper</h2>'+
-    '<p class="swiper-blake-credit-support-copy">Thanks for wanting to support the game! The current Swiper support option is buying coins through the official Ko-fi shop.</p>'+
-    '<a class="swiper-blake-credit-support-link" href="'+DONATION_URL+'" target="_blank" rel="noopener noreferrer">Support Swiper on Ko-fi</a>'+
-    '<div class="swiper-blake-credit-actions">'+
-     '<button class="swiper-blake-credit-button" type="button" data-support-back>Back</button>'+
-     '<button class="swiper-blake-credit-button" type="button" data-credit-close>Close</button>'+
-    '</div>'+
-   '</section>'+
-  '</div>';
+    '<p class="swiper-blake-credit-support-copy">If you enjoy Swiper, please consider making a donation. I have put a lot of time and care into creating this game, and your support would mean a lot and help me keep working on it.</p>'+
+    '<a class="swiper-blake-credit-support-link" href="'+DONATION_URL+'" target="_blank" rel="noopener noreferrer">Continue to Ko-fi to donate</a>'+
+    '<div class="swiper-blake-credit-actions"><button class="swiper-blake-credit-button" type="button" data-support-back>Back</button><button class="swiper-blake-credit-button" type="button" data-credit-close>Close</button></div>'+
+   '</section></div>';
   overlay.addEventListener("click",event=>{
-   const target=event.target instanceof Element?event.target:null;
-   if(!target)return;
+   const target=event.target instanceof Element?event.target:null;if(!target)return;
    if(target===overlay||target.closest("[data-credit-close]")){hide();return;}
-   if(target.closest("[data-open-support]")){
-    if(closeTimer)window.clearTimeout(closeTimer);
-    closeTimer=null;
-    overlay.querySelector(".swiper-blake-credit-main").hidden=true;
-    overlay.querySelector(".swiper-blake-credit-support").hidden=false;
-    return;
-   }
-   if(target.closest("[data-support-back]")){
-    overlay.querySelector(".swiper-blake-credit-support").hidden=true;
-    overlay.querySelector(".swiper-blake-credit-main").hidden=false;
-   }
+   if(target.closest("[data-open-support]")){overlay.querySelector(".swiper-blake-credit-main").hidden=true;overlay.querySelector(".swiper-blake-credit-support").hidden=false;return;}
+   if(target.closest("[data-support-back]")){overlay.querySelector(".swiper-blake-credit-support").hidden=true;overlay.querySelector(".swiper-blake-credit-main").hidden=false;}
   });
-  document.body.appendChild(overlay);
-  return overlay;
+  document.body.appendChild(overlay);return overlay;
  };
-
- const hide=()=>{
-  if(!visible)return;
-  visible=false;
-  if(closeTimer)window.clearTimeout(closeTimer);
-  closeTimer=null;
-  const popup=document.getElementById("swiperBlakeCredit");
-  if(popup)popup.setAttribute("aria-hidden","true");
-  document.body.classList.remove("swiper-blake-credit-open");
- };
-
  const show=()=>{
   if(hasShown||!document.body)return;
   if(document.visibilityState==="hidden"){window.setTimeout(show,1000);return;}
-  const popup=createPopup();
-  if(!popup)return;
-  hasShown=true;
-  visible=true;
+  const popup=createPopup();if(!popup)return;
+  hasShown=true;visible=true;
   popup.querySelector(".swiper-blake-credit-main").hidden=false;
   popup.querySelector(".swiper-blake-credit-support").hidden=true;
   popup.setAttribute("aria-hidden","false");
   document.body.classList.add("swiper-blake-credit-open");
-  closeTimer=window.setTimeout(hide,DISPLAY_TIME);
  };
-
  const waitUntilLoadingFinishes=()=>{
   const check=()=>{
    const loader=document.getElementById("swiperLoading");
    const challenge=document.getElementById("swiperFirstVisitCheck");
-   const challengeVisible=!!challenge&&!challenge.hidden&&challenge.getClientRects().length>0;
-   if((!loader||!loader.isConnected)&&!challengeVisible){
-    window.setTimeout(show,450);
-    return;
-   }
+   const loaderVisible=!!loader&&!loader.hidden&&getComputedStyle(loader).display!=="none"&&getComputedStyle(loader).visibility!=="hidden"&&loader.getClientRects().length>0;
+   const challengeVisible=!!challenge&&!challenge.hidden&&getComputedStyle(challenge).display!=="none"&&challenge.getClientRects().length>0;
+   if(!loaderVisible&&!challengeVisible){window.setTimeout(show,450);return;}
    window.setTimeout(check,250);
-  };
-  check();
+  };check();
  };
-
  const forcePreview=new URLSearchParams(window.location.search).get("creatorpopup")==="1";
  if(forcePreview||shouldShowThisLoad()){
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",waitUntilLoadingFinishes,{once:true});
