@@ -482,3 +482,56 @@ for all
 to service_role
 using (true)
 with check (true);
+
+-- 10) Direct voice signaling is private and limited to active chat or match members.
+drop policy if exists swiper_voice_broadcast_read on realtime.messages;
+create policy swiper_voice_broadcast_read
+on realtime.messages
+for select
+to authenticated
+using (
+  extension in ('broadcast','presence')
+  and (
+    (
+      realtime.topic() ~ '^swiper-voice-[0-9a-fA-F-]{36}$'
+      and public.swipe_is_conversation_member(
+        substring(realtime.topic() from '^swiper-voice-([0-9a-fA-F-]{36})$')::uuid
+      )
+    )
+    or (
+      realtime.topic() ~ '^swiper-voice-match-[0-9a-fA-F-]{36}$'
+      and exists (
+        select 1 from public.swipe_room_players rp
+        where rp.room_id=substring(realtime.topic() from '^swiper-voice-match-([0-9a-fA-F-]{36})$')::uuid
+          and rp.user_id=(select auth.uid())
+      )
+    )
+  )
+  and coalesce(((select auth.jwt())->>'is_anonymous')::boolean,false)=false
+);
+
+drop policy if exists swiper_voice_broadcast_send on realtime.messages;
+create policy swiper_voice_broadcast_send
+on realtime.messages
+for insert
+to authenticated
+with check (
+  extension in ('broadcast','presence')
+  and (
+    (
+      realtime.topic() ~ '^swiper-voice-[0-9a-fA-F-]{36}$'
+      and public.swipe_is_conversation_member(
+        substring(realtime.topic() from '^swiper-voice-([0-9a-fA-F-]{36})$')::uuid
+      )
+    )
+    or (
+      realtime.topic() ~ '^swiper-voice-match-[0-9a-fA-F-]{36}$'
+      and exists (
+        select 1 from public.swipe_room_players rp
+        where rp.room_id=substring(realtime.topic() from '^swiper-voice-match-([0-9a-fA-F-]{36})$')::uuid
+          and rp.user_id=(select auth.uid())
+      )
+    )
+  )
+  and coalesce(((select auth.jwt())->>'is_anonymous')::boolean,false)=false
+);
