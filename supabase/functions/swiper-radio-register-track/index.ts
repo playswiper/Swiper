@@ -55,7 +55,7 @@ Deno.serve(async(req:Request)=>{
  let body:{provider_track_id?:unknown;activate?:unknown};
  try{body=await req.json()}catch{return reply(origin,400,{error:"Invalid track request."})}
  const authorization=req.headers.get("authorization")??"";
- const token=authorization.match(/^Bearer\\s+(.+)$/i)?.[1];
+ const token=authorization.match(/^Bearer\s+(.+)$/i)?.[1];
  if(!token)return reply(origin,401,{error:"Sign in with a registered Swiper account first."});
  const identity=await fetch(`${SUPABASE_URL}/auth/v1/user`,{headers:{"apikey":req.headers.get("apikey")??"","Authorization":"Bearer "+token,"Accept":"application/json"}});
  if(!identity.ok)return reply(origin,401,{error:"Your account session could not be verified."});
