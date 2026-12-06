@@ -38,6 +38,7 @@ All four Edge Functions are ACTIVE. `swiper-radio-register-track` uses `verify_j
 - Direct client writes to `swipe_scores` are revoked.
 - Solo practice and bot runs start with a one-use server-owned run session; the client cannot provide a score, mode, or difficulty at submission time.
 - The server derives the accepted score from elapsed run time, excludes paused time, validates the registered account/profile, and consumes each run exactly once.
+- Lane changes are recorded through an owner-scoped RPC with server-side throttling; score submission requires server-observed input activity proportional to run duration.
 - Score insertion and rank/game-count updates happen in one database transaction; a two-second per-account cooldown limits rapid duplicate submissions.
 - The old `swipe_record_game()` helper and the legacy client-supplied score RPC are not executable by client roles.
 - The `swiper_score_runs` table is RLS-enabled and inaccessible to client table queries; only scoped RPCs can start, pause, resume, and submit a run.
