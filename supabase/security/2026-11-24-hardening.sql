@@ -307,6 +307,7 @@ create index if not exists swiper_score_runs_user_status_idx
 alter table public.swiper_score_runs enable row level security;
 revoke all on table public.swiper_score_runs from public,anon,authenticated;
 grant all on table public.swiper_score_runs to service_role;
+alter table public.swiper_score_runs add column if not exists input_count integer not null default 0 check (input_count>=0), add column if not exists last_lane smallint, add column if not exists last_input_at timestamptz;
 drop policy if exists swiper_score_runs_deny_client_access on public.swiper_score_runs;
 create policy swiper_score_runs_deny_client_access
 on public.swiper_score_runs for all to anon,authenticated
@@ -393,6 +394,24 @@ begin
 end
 $function$;
 
+create or replace function public.swiper_record_score_run_move(p_run_id uuid,p_lane integer)
+returns integer language plpgsql security definer set search_path=''
+as $function$
+declare v_uid uuid:=auth.uid(); v_run public.swiper_score_runs%rowtype;
+begin
+ if v_uid is null then raise exception 'Sign in required.' using errcode='42501'; end if;
+ if p_lane not in (0,1) then raise exception 'Invalid lane.'; end if;
+ if exists(select 1 from auth.users u where u.id=v_uid and coalesce(u.is_anonymous,true)) then raise exception 'Guest runs cannot submit leaderboard scores.' using errcode='42501'; end if;
+ select * into v_run from public.swiper_score_runs where id=p_run_id and user_id=v_uid for update;
+ if not found or v_run.status<>'active' then raise exception 'This score run is no longer active.'; end if;
+ if v_run.paused_at is not null then raise exception 'Resume your run before moving.'; end if;
+ if v_run.last_lane is not distinct from p_lane then return v_run.input_count; end if;
+ if v_run.last_input_at is not null and clock_timestamp()-v_run.last_input_at<interval '120 milliseconds' then raise exception 'Please slow down your lane changes.'; end if;
+ update public.swiper_score_runs set input_count=input_count+1,last_lane=p_lane,last_input_at=clock_timestamp() where id=p_run_id returning input_count into v_run.input_count;
+ return v_run.input_count;
+end
+$function$;
+
 drop function if exists public.swipe_submit_score(integer,text,text);
 create or replace function public.swipe_submit_score(p_run_id uuid)
 returns jsonb
@@ -409,6 +428,7 @@ declare
   v_ranked jsonb;
   v_anonymous boolean;
   v_elapsed integer;
+  v_required_inputs integer;
 begin
   if v_uid is null then
     raise exception 'Sign in with a registered Swiper account to submit scores.' using errcode='42501';
@@ -431,6 +451,10 @@ begin
   end if;
   if v_elapsed>21600 then
     raise exception 'This run exceeded the maximum allowed duration.';
+  end if;
+  v_required_inputs:=greatest(1,ceil(v_elapsed::numeric/20)::integer);
+  if v_run.input_count<v_required_inputs then
+    raise exception 'This run is missing required lane-change activity.';
   end if;
   v_score:=greatest(0,v_elapsed);
   select p.username into v_username
@@ -462,11 +486,13 @@ $function$;
 revoke all on function public.swiper_start_score_run(text,text) from public,anon,authenticated;
 revoke all on function public.swiper_pause_score_run(uuid) from public,anon,authenticated;
 revoke all on function public.swiper_resume_score_run(uuid) from public,anon,authenticated;
+revoke all on function public.swiper_record_score_run_move(uuid,integer) from public,anon,authenticated;
 revoke all on function public.swipe_submit_score(uuid) from public,anon,authenticated;
 revoke all on function public.swipe_record_game(integer) from public,anon,authenticated;
 grant execute on function public.swiper_start_score_run(text,text) to authenticated;
 grant execute on function public.swiper_pause_score_run(uuid) to authenticated;
 grant execute on function public.swiper_resume_score_run(uuid) to authenticated;
+grant execute on function public.swiper_record_score_run_move(uuid,integer) to authenticated;
 grant execute on function public.swipe_submit_score(uuid) to authenticated;
 
 -- 9) Remove stale direct room-player write policies. Multiplayer state changes
