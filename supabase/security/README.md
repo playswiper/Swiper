@@ -74,9 +74,9 @@ This prevents direct REST inserts and arbitrary client-supplied score values. It
 
 ### Performance
 
-- 14 unindexed foreign keys.
-- 14 Auth/RLS initialization-plan notices.
-- 39 indexes currently reported unused.
+- 0 unindexed foreign keys after adding indexes for all 15 reported constraints.
+- 0 Auth/RLS initialization-plan notices after wrapping the remaining per-row auth calls in scalar subqueries.
+- 53 indexes currently reported unused in the latest advisor snapshot. Newly added foreign-key indexes may remain unused until their tables receive relevant traffic; do not drop them solely from a short-window usage report.
 - The two multiple-permissive-policy warnings were removed by consolidating global-chat reads and splitting moderator update-log writes from public reads.
 
 ### Health
