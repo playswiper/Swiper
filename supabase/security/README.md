@@ -67,7 +67,7 @@ This prevents direct REST inserts and arbitrary client-supplied score values. It
 ### Security
 
 - 0 public SECURITY DEFINER functions executable by `anon`.
-- 53 SECURITY DEFINER RPCs remain executable by `authenticated`. These are application RPCs; their access checks must continue to be reviewed individually. Do not mass-revoke them because matchmaking, chat, calls, profiles, moderation, shop, and trades depend on them.
+- 57 SECURITY DEFINER RPCs remain executable by `authenticated`. These are application RPCs; their access checks must continue to be reviewed individually. Do not mass-revoke them because matchmaking, chat, calls, profiles, moderation, shop, and trades depend on them.
 - Anonymous-access policy notices remain for guest-play and intentionally public-read features, plus the two `cron` extension tables. These need feature-by-feature review rather than blanket removal.
 - Leaked Password Protection remains disabled because Supabase lists it as Pro Plan and above. The 8-character signup check is not a substitute for Have I Been Pwned password screening.
 
@@ -93,3 +93,38 @@ The database ACLs, RLS state, Edge Function deployment states, and GitHub wiring
 - [Supabase Health Advisor](https://supabase.com/dashboard/project/upghyzhawctughyojwpo/advisors/health)
 - [Swiper repository](https://github.com/playswiper/Swiper)
 - [Supabase password security documentation](https://supabase.com/docs/guides/auth/password-security)
+
+
+## Follow-up hardening — 2026-12-06
+
+### Multiplayer competitive scoring
+
+- `swipe_update_match_lane()` now validates the active player and server-owned match clock, records only real lane transitions, and throttles transitions to at most one per 120 ms.
+- `swipe_submit_match_score()` ignores the client-supplied score, derives the score from the server-owned match clock, and requires server-observed lane changes (at least one per 20 seconds) before accepting a competitive result.
+- The legacy `swipe_use_match_attack()` endpoint is no longer executable by browser roles. It previously allowed unlimited attacks without checking the selected perk and has no active browser caller.
+- This raises the cost of idle farming and client score forgery, but browser physics are still not server-simulated. Do not describe multiplayer as cheat-proof.
+
+### Upload limits
+
+- The public `swiper-uploads` bucket is restricted to the explicit image/video MIME allowlist and a 50 MB server-side object limit; private chat media remains in a separate private bucket.
+- The level editor now accepts only MP4, WebM, Ogg, and QuickTime videos up to the bucket's 50 MB limit. Image uploads remain limited to 5 MB and an explicit raster-image allowlist. SVG/HTML uploads are not accepted.
+- MIME allowlists and object-size limits are enforced by Storage; browser-side checks are only usability checks. Supabase Storage does not perform malware/content scanning for these uploads. Treat user media as untrusted and render it only in the intended image/video contexts.
+
+### Guest data access
+
+- Guest/anonymous JWTs are excluded from profile search, private conversations, private chat messages, chat-media reads/uploads, global chat, shop balances/transactions, and match-result history.
+- Guest matchmaking and room state remain intentionally available to signed-in anonymous sessions. Room metadata is gameplay state, not private chat/profile data.
+
+### Password policy limitation
+
+- New password signups now receive a stronger client-side minimum (12 characters with upper/lowercase, digit, and symbol). This is not server-side enforcement and can be bypassed by calling Auth directly.
+- Supabase leaked-password protection uses Have I Been Pwned screening and is plan-gated to Pro and above. It remains disabled on this project; enable it in Auth settings after upgrading. A true server-side password strength policy must also be configured in Auth settings or an Auth hook; do not treat the client validation as a security boundary.
+
+### Performance
+
+- Added covering indexes for the 15 foreign keys listed by the Supabase Performance Advisor. Re-run the advisor after index creation to confirm the finding count.
+
+### Remaining review items
+
+- 57 authenticated SECURITY DEFINER RPCs remain a meaningful audit surface. They are not all vulnerabilities; each should continue to be reviewed by feature, especially trade transitions, wallet mutations, moderation, and room lifecycle.
+- Full server-authoritative collision simulation, malware scanning, password policy configuration, and browser end-to-end multiplayer testing remain outstanding.
