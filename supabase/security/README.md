@@ -39,6 +39,7 @@ All four Edge Functions are ACTIVE. `swiper-radio-register-track` uses `verify_j
 - Solo practice and bot runs start with a one-use server-owned run session; the client cannot provide a score, mode, or difficulty at submission time.
 - The server derives the accepted score from elapsed run time, excludes paused time, validates the registered account/profile, and consumes each run exactly once.
 - Lane changes are recorded through an owner-scoped RPC with server-side throttling; score submission requires server-observed input activity proportional to run duration.
+- Multiplayer results are explicitly marked non-competitive. Match scores are displayed for match resolution only and are not inserted into the competitive leaderboard or ranked progression until collision outcomes can be verified by a server simulation.
 - Score insertion and rank/game-count updates happen in one database transaction; a two-second per-account cooldown limits rapid duplicate submissions.
 - The old `swipe_record_game()` helper and the legacy client-supplied score RPC are not executable by client roles.
 - The `swiper_score_runs` table is RLS-enabled and inaccessible to client table queries; only scoped RPCs can start, pause, resume, and submit a run.
@@ -128,3 +129,12 @@ The database ACLs, RLS state, Edge Function deployment states, and GitHub wiring
 
 - 57 authenticated SECURITY DEFINER RPCs remain a meaningful audit surface. They are not all vulnerabilities; each should continue to be reviewed by feature, especially trade transitions, wallet mutations, moderation, and room lifecycle.
 - Full server-authoritative collision simulation, malware scanning, password policy configuration, and browser end-to-end multiplayer testing remain outstanding.
+
+
+### Targeted SECURITY DEFINER review
+
+- Reviewed the live trade lifecycle RPCs: request/response/cancel are participant-scoped; offer updates lock the trade and inventory rows, reserve only available quantities, and confirmation requires both participants, both offers, deterministic inventory locks, and revalidation before atomic transfer.
+- Reviewed shop purchase flows: registered-account checks, server-owned prices/catalog, wallet row locks, ownership checks, and transaction ledger writes are performed inside the database transaction.
+- Reviewed moderation: privileged moderation RPCs check the non-anonymous admin email claim; moderator table policies check moderator-badge membership.
+- Reviewed matchmaking/room status: player membership is checked for status, heartbeat, lane updates, and score submission; matchmaking uses transaction-scoped advisory locks to prevent duplicate simultaneous seats.
+- Revoked browser execution of the unused match-attack RPC after finding that it allowed unlimited effects without perk/cooldown validation.
