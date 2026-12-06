@@ -29,6 +29,11 @@ async function hmac(value:string){
  const sig=await crypto.subtle.sign("HMAC",key,new TextEncoder().encode(value));
  return [...new Uint8Array(sig)].map(b=>b.toString(16).padStart(2,"0")).join("");
 }
+async function serviceGet(path:string){
+ const r=await fetch(`${SUPABASE_URL}/rest/v1/${path}`,{headers:{"apikey":SERVICE_KEY,"Authorization":"Bearer "+SERVICE_AUTH,"Accept":"application/json"}});
+ if(!r.ok)throw new Error("Radio station state could not be checked.");
+ return await r.json();
+}
 async function serviceRpc(name:string,args:Record<string,unknown>){
  const r=await fetch(`${SUPABASE_URL}/rest/v1/rpc/${name}`,{
   method:"POST",headers:{"apikey":SERVICE_KEY,"Authorization":"Bearer "+SERVICE_AUTH,"Content-Type":"application/json","Accept":"application/json"},
@@ -76,7 +81,10 @@ Deno.serve(async(req:Request)=>{
   });
   if(typeof saved!=="string")throw new Error("Track registration failed.");
   if(body.activate===true){
-   await serviceRpc("radio_switch_to_audius",{p_track_id:saved});
+   const station=await serviceGet("radio_station?select=current_track_id&id=eq.1");
+   if(station?.[0]?.current_track_id)return reply(origin,409,{error:"The station is already initialized. Use the song-request or skip-vote workflow."});
+   const initialized=await serviceRpc("radio_switch_to_audius",{p_track_id:saved});
+   if(initialized!==true)return reply(origin,409,{error:"The station was initialized by another request. Use the song-request workflow."});
   }
   return reply(origin,200,{id:saved,provider_track_id:id,title,artist,artwork_url:artwork,duration_seconds:duration});
  }catch(error){
