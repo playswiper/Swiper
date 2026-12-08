@@ -452,6 +452,18 @@ body.swiper-practice-only .home-info{display:none!important}
 .swiper-replay-controls{display:flex;align-items:center;gap:10px}.swiper-replay-controls input{flex:1;min-width:0;accent-color:#d4b46a}.swiper-replay-controls button,.swiper-replay-close{border:1px solid #39475a;background:#202936;color:#fff;border-radius:10px;padding:9px 13px}
 .swiper-replay-close{margin-top:14px;width:100%}
 @media(max-width:520px){.swiper-replay-card{padding:15px}.leader-actions{gap:4px}.score-replay{padding:6px 7px!important}}
+
+/* Swiper polish: stable orb animation, immersive replay, compact leaderboard controls, custom prompt. */
+.orb-pack-art,.orb-pack-art-box,.orb-reveal-art,.orb-reveal-art img{transform-style:preserve-3d;backface-visibility:hidden}
+.orb-pack-art{isolation:isolate;will-change:transform}.orb-pack-art-box{transform-origin:50% 60%;animation:orbPackIdle 3.2s ease-in-out infinite}.orb-pack-art>b{transform-origin:center;will-change:transform,opacity}
+@keyframes orbPackIdle{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(-5deg) translateY(-3px)}}
+.orb-reveal-art{animation:orbRevealFloatStable 2.8s ease-in-out infinite!important;will-change:transform}.orb-reveal-art img{animation:none!important;transform:scale(var(--orb-image-zoom,1));transform-origin:center;will-change:auto}
+@keyframes orbRevealFloatStable{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-7px,0)}}
+.score-replay{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;min-width:76px!important;height:34px!important;padding:0 10px!important;white-space:nowrap!important;line-height:1!important;border-radius:9px!important;font-size:12px!important;box-sizing:border-box!important}.score-replay svg{width:14px;height:14px;display:block;fill:currentColor;flex:0 0 14px}.leader-actions{min-width:0;justify-content:flex-end}.leader-row{grid-template-columns:27px minmax(0,1fr) auto minmax(76px,auto)}
+.swiper-replay-fullscreen{padding:0!important;place-items:stretch!important;background:#070a10!important}.swiper-replay-fullscreen .swiper-replay-card{width:100%!important;height:100dvh!important;max-width:none!important;max-height:none!important;border:0!important;border-radius:0!important;padding:calc(env(safe-area-inset-top) + 14px) clamp(12px,3vw,34px) calc(env(safe-area-inset-bottom) + 14px)!important;display:flex!important;flex-direction:column!important;gap:8px!important;overflow:hidden!important;background:#101722!important;box-shadow:none!important}.swiper-replay-fullscreen .swiper-replay-card h2{flex:0 0 auto;font-size:clamp(22px,3vw,32px)}.swiper-replay-fullscreen .swiper-replay-meta{flex:0 0 auto;margin-bottom:4px}.swiper-replay-fullscreen .swiper-replay-track{flex:1 1 auto!important;height:auto!important;min-height:180px!important;width:100%!important;border-radius:14px!important;background:linear-gradient(to bottom,#111722 0 49.5%,#354257 49.5% 50.5%,#111722 50.5% 100%)!important}.swiper-replay-fullscreen .swiper-replay-runner{width:clamp(25px,3vw,38px);height:clamp(25px,3vw,38px)}.swiper-replay-fullscreen .swiper-replay-controls{flex:0 0 auto;min-height:44px}.swiper-replay-fullscreen .swiper-replay-close{flex:0 0 auto;margin-top:2px;min-height:44px}.swiper-replay-fullscreen .swiper-replay-progress{flex:0 0 6px;margin:4px 0}
+.swiper-confirm-modal{position:fixed;inset:0;z-index:100200;display:grid;place-items:center;padding:18px;background:#05080deF;backdrop-filter:blur(10px)}.swiper-confirm-modal[hidden]{display:none!important}.swiper-confirm-card{width:min(430px,100%);padding:23px;border:1px solid #34445b;border-radius:20px;background:#151b27;box-shadow:0 24px 80px #000b;color:#f4f7ff;animation:swiperConfirmIn .2s ease-out}.swiper-confirm-kicker{font-size:10px;letter-spacing:2px;color:#91a4bd;font-weight:800}.swiper-confirm-card h2{margin:7px 0;font-size:23px}.swiper-confirm-card p{margin:0;color:#aab7c9;white-space:pre-line;line-height:1.6}.swiper-confirm-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:20px}.swiper-confirm-actions button{min-height:44px}body.swiper-confirm-open{overflow:hidden!important}@keyframes swiperConfirmIn{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+@media(max-width:520px){.leader-row{grid-template-columns:24px minmax(0,1fr) auto 76px;gap:6px;padding:8px}.score-replay{min-width:76px!important;padding:0 7px!important}.swiper-replay-fullscreen .swiper-replay-card{padding-left:9px!important;padding-right:9px!important}}
+@media(prefers-reduced-motion:reduce){.orb-pack-art-box,.orb-reveal-art,.swiper-confirm-card{animation:none!important}}
 </style>
 <style id="swiper-screen-wallet-bottom-fix-v1">
 /* Social pages own the whole panel; leave room for fixed app controls. */
@@ -1539,8 +1551,9 @@ function explodeCharacter(el,color){if(!el||!arena)return;const er=el.getBoundin
 function setRunNote(text){const note=$("runNote");if(note)note.textContent=String(text??"")}
 function ready(title="Stay on the move.",text="Swipe up or down to dodge spikes. It gets faster the longer you survive."){$("overlayTitle").textContent=title;$("overlayText").textContent=text;$("overlayStart").textContent="Start game";const reconnectButton=$("swiperReconnectUnlock");if(reconnectButton)reconnectButton.hidden=true;overlay.hidden=false;player.style.display="none";bot.style.display=mode==="bot"?"block":"none";$("start").textContent="Start game";if($("pause"))$("pause").textContent="Pause"}
 function chooseMode(m){if(!modes.includes(m))return;const teamHud=$("teamHud");if(teamHud&&m!=="quick")teamHud.classList.add("hidden");if(running||paused)stopRun();mode=m;if(m!=="community"){let savedArena=null;try{savedArena=localStorage.getItem("swiper-arena-video-url-v1")}catch(e){}const av=$("arenaVideo");if(av&&savedArena){if(av.src!==savedArena)av.src=savedArena;av.classList.remove("hidden");av.loop=true;av.playsInline=true;av.muted=false;av.volume=1;av.pause()}else if(av&&arenaVideoObjectUrl&&av.src===arenaVideoObjectUrl){av.classList.remove("hidden");av.loop=true;av.playsInline=true;av.muted=true;av.pause()}else if(av&&av.src){av.classList.remove("hidden");av.loop=true;av.playsInline=true;av.muted=true;av.pause()}else if(av){av.classList.add("hidden")}}document.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("active",b.dataset.mode===m));$("modeTitle").textContent=m==="practice"?"Practice run":m==="bot"?"Bot Play":m==="community"?communityLevelTitle:"Quick Play";$("difficultyWrap").classList.toggle("hidden",m!=="bot");bot.classList.toggle("hidden",m!=="bot");setRunNote(m==="practice"?"Your personal best is saved on this device.":m==="bot"?"Dodge the same spikes as the bot. Survive longer to win the race.":m==="community"?"Follow the level's spike pattern.":"Quick Play is a fast solo survival run.");ready()}
+function showSwiperConfirm({title="Are you sure?",message="",yesText="Yes",noText="No"}={}){return new Promise(resolve=>{const modal=$("swiperConfirmModal"),titleEl=$("swiperConfirmTitle"),messageEl=$("swiperConfirmMessage"),yes=$("swiperConfirmYes"),no=$("swiperConfirmNo");if(!modal){resolve(false);return}titleEl.textContent=title;messageEl.textContent=message;yes.textContent=yesText;no.textContent=noText;modal.hidden=false;document.body.classList.add("swiper-confirm-open");let settled=false;const finish=value=>{if(settled)return;settled=true;modal.hidden=true;document.body.classList.remove("swiper-confirm-open");yes.removeEventListener("click",onYes);no.removeEventListener("click",onNo);modal.removeEventListener("click",onBackdrop);document.removeEventListener("keydown",onKey);resolve(value)};const onYes=()=>finish(true),onNo=()=>finish(false),onBackdrop=e=>{if(e.target===modal)finish(false)},onKey=e=>{if(e.key==="Escape")finish(false)};yes.addEventListener("click",onYes);no.addEventListener("click",onNo);modal.addEventListener("click",onBackdrop);document.addEventListener("keydown",onKey);no.focus()})}
 let leaderboardEntryChoice=false;
-async function startGame(){if(mode==="quick"&&matchRoomId&&(quickSubmitted||quickSubmitFailed||quickFinished))return;if(!paused&&(mode==="practice"||mode==="bot")){leaderboardEntryChoice=false;if(user?.id&&!isSwiperGuestSession()){leaderboardEntryChoice=window.confirm("Enter this game on the global leaderboard?\\n\\nEntry fee: 350 coins.\\nThe fee is charged now and is not refunded if you lose.\\n\\nChoose Cancel to play without a leaderboard entry.");}else if(window.confirm("Leaderboard entry costs 350 coins and requires a registered account.\\n\\nWould you like to sign in first?")){msg("boardMessage","Sign in with a registered account before entering a leaderboard game.","error");}}if(mode==="quick"&&matchRoomId&&(quickSubmitted||quickSubmitFailed||quickFinished))return;if(paused){if(activeScoreRunId){const resumed=await db.rpc("swiper_resume_score_run",{p_run_id:activeScoreRunId});if(resumed.error)console.warn("Could not resume server-owned score timer:",resumed.error.message)}paused=false;running=true;const bgVideo=$("arenaVideo");if(bgVideo&&!bgVideo.classList.contains("hidden")&&bgVideo.src){bgVideo.muted=false;bgVideo.volume=1;bgVideo.play().catch(()=>{const st=$("arenaVideoStatus");if(st)st.textContent="Tap the game screen to enable video sound."})}lastTime=performance.now();if(songLevelMode&&songMedia){songAudioContext?.resume().catch(()=>{});songMedia.play().catch(()=>{})}overlay.hidden=true;if($("pause"))$("pause").textContent="Pause";raf=requestAnimationFrame(runGameplayFrame);return}if(mode==="practice"||mode==="bot"){activeScoreRunId=null;scoreRunMoveQueue=[];lastScoreRunMoveAt=0;if(user?.id&&!isSwiperGuestSession()){try{const started=await db.rpc("swiper_start_score_run",{p_mode:mode,p_difficulty:mode==="bot"?difficulty:null,p_leaderboard_enabled:leaderboardEntryChoice});if(started.error)throw started.error;activeScoreRunId=started.data;if(leaderboardEntryChoice)void refreshSwiperWalletBalance()}catch(error){console.warn("Could not start server-owned score run:",error?.message||error);if(leaderboardEntryChoice){alert("Leaderboard entry could not start. No game was started and no coins were charged. "+(error?.message||"Please try again."));return}}}}clearObjects();const quickCountdownMs=mode==="quick"&&matchRoomId?Math.max(0,quickMatchStartMs-Date.now()):4000;countdownUntil=performance.now()+((mode==="practice"||mode==="bot")?2000:quickCountdownMs);countdownShown=0;const bgVideoSound=$("arenaVideo");if(bgVideoSound&&!bgVideoSound.classList.contains("hidden")&&bgVideoSound.src){bgVideoSound.muted=false;bgVideoSound.volume=1;bgVideoSound.play().catch(()=>{const st=$("arenaVideoStatus");if(st)st.textContent="Tap the game screen to enable video sound."})}practiceRunMoves=[];bestGhostIndex=0;if($("bestGhost"))$("bestGhost").classList.add("hidden");if(songLevelMode&&songMedia){songMedia.pause();songMedia.currentTime=0;songAudioContext?.resume().catch(()=>{});songMedia.play().catch(e=>{ $("songStatus").textContent="Could not play this file: "+e.message; songLevelMode=false })}if(mode==="quick"){resetQuickLevel()}if(mode==="community"){communitySpawnIndex=0;communityNextSpawnAt=0}score=0;botScore=0;submitted=-1;const scoreWatermark=$("arenaScoreWatermark");if(scoreWatermark)scoreWatermark.textContent="0";running=true;paused=false;const bgVideo=$("arenaVideo");if(bgVideo&&!bgVideo.classList.contains("hidden")&&bgVideo.src){bgVideo.loop=true;bgVideo.playsInline=true;bgVideo.preload="auto";bgVideo.muted=false;bgVideo.volume=1;bgVideo.loop=true;bgVideo.playsInline=true;bgVideo.preload="auto";try{const playPromise=bgVideo.play();if(playPromise)playPromise.catch(()=>{const status=$("arenaVideoStatus");if(status)status.textContent="Video is saved, but playback was blocked. Try a direct MP4/WebM URL or tap Start again."})}catch(e){const status=$("arenaVideoStatus");if(status)status.textContent="Video could not start: "+(e.message||String(e))}}lastTime=performance.now();runStarted=countdownUntil;lastSpawn=countdownUntil;survivalScoreTick=countdownUntil;centerSince=0;lastPlayerMove=lastTime;const initialLane=mode==="quick"?0:(Math.random()<.5?0:1);if(mode==="quick"){lane=0;playerY=8;player.style.top="8%"}else setLane(initialLane);if(activeScoreRunId&&initialLane!==0){scoreRunMoveQueue.push(db.rpc("swiper_record_score_run_move",{p_run_id:activeScoreRunId,p_lane:initialLane}).then(({error})=>{if(error)console.warn("Initial replay lane was not recorded:",error.message)}))}player.dataset.tag=(profile?.display_name||profile?.username||"Guest")+(profile?.mod_badge?" [MOD]":"")+(Number(profile?.tournament_crowns||0)>0?" 👑":"");const profileOutline=profile?.avatar_accent_color||"#FF402B";player.style.setProperty("--profile-outline",profileOutline);document.documentElement.style.setProperty("--profile-outline",profileOutline);const selectedPreset=effectiveAvatarPreset(),tomatoAvatar=selectedPreset==="tomato",crownAvatar=selectedPreset==="crown";player.classList.toggle("tomato-avatar",tomatoAvatar);player.dataset.shape="circle";player.textContent=tomatoAvatar?"🍅":crownAvatar?"👑":"";player.style.background=(tomatoAvatar||crownAvatar)?"transparent":profile?.avatar_image_url?"center / cover no-repeat url("+JSON.stringify(profile.avatar_image_url)+")":"center / cover no-repeat url("+JSON.stringify(DEFAULT_GUEST_AVATAR)+") "+(profile?.avatar_color||"#39465b");player.dataset.shape=profile?.avatar_shape||"square";if(user&&profile)refreshEquippedOrbCache().then(()=>renderSwiperOrbEffects(player,orbEquippedCache));updateEquippedEmojiOrbit();setBotLane(Math.random()<.5?0:1);botNextThinkAt=0;$("score").textContent="0";player.style.display="block";bot.style.display=(mode==="bot"||mode==="quick"&&quickGameStarted)?"block":"none";bot.dataset.tag=mode==="bot"?"BOT":mode==="quick"?"Opponent":"BOT";bot.style.setProperty("--tag-color","#ff405b");overlay.hidden=true;if(mode==="quick"&&matchRoomId){$("start").hidden=true;if($("restart"))$("restart").hidden=true;if($("pause"))$("pause").hidden=true}else{$("start").hidden=false;if($("restart"))$("restart").hidden=false;if($("pause"))$("pause").hidden=false}$("start").textContent="Restart";if($("pause"))$("pause").textContent="Pause";cancelAnimationFrame(raf);raf=requestAnimationFrame(runGameplayFrame)}
+async function startGame(){if(mode==="quick"&&matchRoomId&&(quickSubmitted||quickSubmitFailed||quickFinished))return;if(!paused&&(mode==="practice"||mode==="bot")){leaderboardEntryChoice=false;if(user?.id&&!isSwiperGuestSession()){leaderboardEntryChoice=await showSwiperConfirm({title:"Leaderboard entry",message:"Enter this game on the global leaderboard?\n\nEntry fee: 350 coins. The fee is charged now and is not refunded if you lose.",yesText:"Enter leaderboard",noText:"Play without entry"});}else if(await showSwiperConfirm({title:"Sign in required",message:"Leaderboard entry costs 350 coins and requires a registered account. Would you like to sign in first?",yesText:"Sign in",noText:"Play without entry"})){msg("boardMessage","Sign in with a registered account before entering a leaderboard game.","error");}}if(mode==="quick"&&matchRoomId&&(quickSubmitted||quickSubmitFailed||quickFinished))return;if(paused){if(activeScoreRunId){const resumed=await db.rpc("swiper_resume_score_run",{p_run_id:activeScoreRunId});if(resumed.error)console.warn("Could not resume server-owned score timer:",resumed.error.message)}paused=false;running=true;const bgVideo=$("arenaVideo");if(bgVideo&&!bgVideo.classList.contains("hidden")&&bgVideo.src){bgVideo.muted=false;bgVideo.volume=1;bgVideo.play().catch(()=>{const st=$("arenaVideoStatus");if(st)st.textContent="Tap the game screen to enable video sound."})}lastTime=performance.now();if(songLevelMode&&songMedia){songAudioContext?.resume().catch(()=>{});songMedia.play().catch(()=>{})}overlay.hidden=true;if($("pause"))$("pause").textContent="Pause";raf=requestAnimationFrame(runGameplayFrame);return}if(mode==="practice"||mode==="bot"){activeScoreRunId=null;scoreRunMoveQueue=[];lastScoreRunMoveAt=0;if(user?.id&&!isSwiperGuestSession()){try{const started=await db.rpc("swiper_start_score_run",{p_mode:mode,p_difficulty:mode==="bot"?difficulty:null,p_leaderboard_enabled:leaderboardEntryChoice});if(started.error)throw started.error;activeScoreRunId=started.data;if(leaderboardEntryChoice)void refreshSwiperWalletBalance()}catch(error){console.warn("Could not start server-owned score run:",error?.message||error);if(leaderboardEntryChoice){alert("Leaderboard entry could not start. No game was started and no coins were charged. "+(error?.message||"Please try again."));return}}}}clearObjects();const quickCountdownMs=mode==="quick"&&matchRoomId?Math.max(0,quickMatchStartMs-Date.now()):4000;countdownUntil=performance.now()+((mode==="practice"||mode==="bot")?2000:quickCountdownMs);countdownShown=0;const bgVideoSound=$("arenaVideo");if(bgVideoSound&&!bgVideoSound.classList.contains("hidden")&&bgVideoSound.src){bgVideoSound.muted=false;bgVideoSound.volume=1;bgVideoSound.play().catch(()=>{const st=$("arenaVideoStatus");if(st)st.textContent="Tap the game screen to enable video sound."})}practiceRunMoves=[];bestGhostIndex=0;if($("bestGhost"))$("bestGhost").classList.add("hidden");if(songLevelMode&&songMedia){songMedia.pause();songMedia.currentTime=0;songAudioContext?.resume().catch(()=>{});songMedia.play().catch(e=>{ $("songStatus").textContent="Could not play this file: "+e.message; songLevelMode=false })}if(mode==="quick"){resetQuickLevel()}if(mode==="community"){communitySpawnIndex=0;communityNextSpawnAt=0}score=0;botScore=0;submitted=-1;const scoreWatermark=$("arenaScoreWatermark");if(scoreWatermark)scoreWatermark.textContent="0";running=true;paused=false;const bgVideo=$("arenaVideo");if(bgVideo&&!bgVideo.classList.contains("hidden")&&bgVideo.src){bgVideo.loop=true;bgVideo.playsInline=true;bgVideo.preload="auto";bgVideo.muted=false;bgVideo.volume=1;bgVideo.loop=true;bgVideo.playsInline=true;bgVideo.preload="auto";try{const playPromise=bgVideo.play();if(playPromise)playPromise.catch(()=>{const status=$("arenaVideoStatus");if(status)status.textContent="Video is saved, but playback was blocked. Try a direct MP4/WebM URL or tap Start again."})}catch(e){const status=$("arenaVideoStatus");if(status)status.textContent="Video could not start: "+(e.message||String(e))}}lastTime=performance.now();runStarted=countdownUntil;lastSpawn=countdownUntil;survivalScoreTick=countdownUntil;centerSince=0;lastPlayerMove=lastTime;const initialLane=mode==="quick"?0:(Math.random()<.5?0:1);if(mode==="quick"){lane=0;playerY=8;player.style.top="8%"}else setLane(initialLane);if(activeScoreRunId&&initialLane!==0){scoreRunMoveQueue.push(db.rpc("swiper_record_score_run_move",{p_run_id:activeScoreRunId,p_lane:initialLane}).then(({error})=>{if(error)console.warn("Initial replay lane was not recorded:",error.message)}))}player.dataset.tag=(profile?.display_name||profile?.username||"Guest")+(profile?.mod_badge?" [MOD]":"")+(Number(profile?.tournament_crowns||0)>0?" 👑":"");const profileOutline=profile?.avatar_accent_color||"#FF402B";player.style.setProperty("--profile-outline",profileOutline);document.documentElement.style.setProperty("--profile-outline",profileOutline);const selectedPreset=effectiveAvatarPreset(),tomatoAvatar=selectedPreset==="tomato",crownAvatar=selectedPreset==="crown";player.classList.toggle("tomato-avatar",tomatoAvatar);player.dataset.shape="circle";player.textContent=tomatoAvatar?"🍅":crownAvatar?"👑":"";player.style.background=(tomatoAvatar||crownAvatar)?"transparent":profile?.avatar_image_url?"center / cover no-repeat url("+JSON.stringify(profile.avatar_image_url)+")":"center / cover no-repeat url("+JSON.stringify(DEFAULT_GUEST_AVATAR)+") "+(profile?.avatar_color||"#39465b");player.dataset.shape=profile?.avatar_shape||"square";if(user&&profile)refreshEquippedOrbCache().then(()=>renderSwiperOrbEffects(player,orbEquippedCache));updateEquippedEmojiOrbit();setBotLane(Math.random()<.5?0:1);botNextThinkAt=0;$("score").textContent="0";player.style.display="block";bot.style.display=(mode==="bot"||mode==="quick"&&quickGameStarted)?"block":"none";bot.dataset.tag=mode==="bot"?"BOT":mode==="quick"?"Opponent":"BOT";bot.style.setProperty("--tag-color","#ff405b");overlay.hidden=true;if(mode==="quick"&&matchRoomId){$("start").hidden=true;if($("restart"))$("restart").hidden=true;if($("pause"))$("pause").hidden=true}else{$("start").hidden=false;if($("restart"))$("restart").hidden=false;if($("pause"))$("pause").hidden=false}$("start").textContent="Restart";if($("pause"))$("pause").textContent="Pause";cancelAnimationFrame(raf);raf=requestAnimationFrame(runGameplayFrame)}
 function stopRun(){running=false;paused=false;cancelAnimationFrame(raf);const bgVideo=$("arenaVideo");if(bgVideo){bgVideo.muted=false;bgVideo.volume=1;bgVideo.loop=true;bgVideo.playsInline=true;/* Keep the background video running at its current position across game-over and restart. */}if(songLevelMode&&songMedia)songMedia.pause();clearObjects()}
 function resetQuickLevel(){let h=2166136261;for(const ch of String(matchRoomId||"swipe"))h=Math.imul(h^ch.charCodeAt(0),16777619);quickRngState=(h>>>0)||1;quickSpawnIndex=0;quickNextSpawnAt=0}
 function quickRandom(){quickRngState^=quickRngState<<13;quickRngState^=quickRngState>>>17;quickRngState^=quickRngState<<5;return (quickRngState>>>0)/4294967296}
@@ -1965,7 +1978,7 @@ async function updateOrbDropRates(){
 }
 function queueOrbDropRates(){clearTimeout(orbDropRateTimer);orbDropRateTimer=setTimeout(updateOrbDropRates,180)}
 function setOrbLuck(value){const field=$("orbLuck");const luck=readPackLuck(value);field.value=luck.toString();updateOrbPackCost();queueOrbDropRates()}$("orbLuck").addEventListener("input",()=>{const field=$("orbLuck");if(field.value==="")return;const parsed=readPackLuck(field.value);if(parsed.toString()!==field.value)field.value=parsed.toString();updateOrbPackCost();queueOrbDropRates()});$("orbLuckDown").addEventListener("click",()=>setOrbLuck(readPackLuck($("orbLuck").value)-1n));$("orbLuckUp").addEventListener("click",()=>setOrbLuck(readPackLuck($("orbLuck").value)+1n));$("orbLuckMax").addEventListener("click",async()=>{const button=$("orbLuckMax");if(!user||isSwiperGuestSession()){orbSetStatus("Sign in to calculate affordable pack luck.",true);return}button.disabled=true;const oldLabel=button.textContent;button.textContent="Checking coins…";try{const {data,error}=await db.from("swiper_shop_wallets").select("points").eq("user_id",user.id).maybeSingle();if(error)throw error;const balance=parseOrbWalletPoints(data?.points);orbWalletBalanceExact=balance;$("orbWalletBalance").textContent=balance.toLocaleString()+" coins";const affordable=balance/10n;const selected=affordable>MAX_PACK_LUCK?MAX_PACK_LUCK:affordable<1n?1n:affordable;setOrbLuck(selected);const cost=selected*10n;orbSetStatus(balance<10n?"You need at least 10 coins for a pack.": "Highest affordable luck: "+selected.toLocaleString()+"×. Cost: "+cost.toLocaleString()+" coins; remaining: "+(balance-cost).toLocaleString()+".");}catch(error){orbSetStatus(error?.message||"Could not check your wallet balance.",true)}finally{button.disabled=false;button.textContent=oldLabel;updateOrbPackCost()}});
-$("orbBuyPack").addEventListener("click",async()=>{const button=$("orbBuyPack");button.disabled=true;button.textContent="Buying…";try{const luck=readPackLuck($("orbLuck").value);const {data,error}=await db.rpc("swiper_shop_buy_pack",{p_quantity:1,p_luck:luck.toString()});if(error)throw error;await loadOrbCenter();orbSetStatus("Bought one Orb Pack with "+luck+"× luck for "+Number(data.points_spent||0).toLocaleString()+" coins.");}catch(error){orbSetStatus(error.message||"Could not buy an Orb Pack.",true)}finally{button.textContent="Buy 1 pack";updateOrbPackCost()}});
+let orbPackPurchaseBusy=false;$("orbBuyPack").addEventListener("click",async()=>{const button=$("orbBuyPack");if(orbPackPurchaseBusy||button.disabled)return;orbPackPurchaseBusy=true;button.disabled=true;button.textContent="Buying…";try{const luck=readPackLuck($("orbLuck").value);const {data,error}=await db.rpc("swiper_shop_buy_pack",{p_quantity:1,p_luck:luck.toString()});if(error)throw error;if(Number(data?.packs_purchased)!==1)throw new Error("The shop did not confirm exactly one pack. Refresh before trying again.");await loadOrbCenter();orbSetStatus("Purchased exactly 1 Orb Pack with "+luck+"× luck for "+Number(data.points_spent||0).toLocaleString()+" coins. You now have "+orbPackCache.length+" unopened pack(s).");}catch(error){orbSetStatus(error.message||"Could not buy an Orb Pack.",true)}finally{orbPackPurchaseBusy=false;button.textContent="Buy 1 pack";updateOrbPackCost()}});
 $("orbInventoryGrid").addEventListener("click",async e=>{
  const button=e.target.closest("[data-orb-equip]");if(!button)return;
  const id=button.dataset.orbEquip;button.disabled=true;
@@ -2617,7 +2630,7 @@ const top=[...bestByPlayer.values()].sort((a,b)=>Number(b.score)-Number(a.score)
 holder.replaceChildren();
 if(modeChanged){void holder.offsetWidth;holder.classList.add("board-fade")}
 if(!top.length){const e=document.createElement("div");e.className="empty";e.textContent="No scores yet. Be the first!";holder.append(e);return}
-const boardIds=[...new Set(top.map(x=>x.user_id).filter(Boolean))];let boardProfiles=new Map();if(boardIds.length){const bp=await db.from("swipe_profiles").select("id,username,display_name,tournament_crowns,is_verified").in("id",boardIds);if(!bp.error)boardProfiles=new Map((bp.data||[]).map(p=>[p.id,p]))}top.forEach((entry,i)=>{const row=document.createElement("div");row.className="leader-row";const rank=document.createElement("div");rank.className="rank";rank.textContent="#"+(i+1);const middle=document.createElement("div");const name=document.createElement("div");name.className="pname";const bp=boardProfiles.get(entry.user_id);name.textContent=(bp?.display_name||bp?.username||entry.player_name)+(i===0?" 👑":"");if(i===0)row.classList.add("current-top-player");if(bp?.is_verified)name.append(verifiedMark(true));const sub=document.createElement("div");sub.className="sub";sub.textContent="Best score";middle.append(name,sub);const points=document.createElement("div");points.className="lscore";points.textContent=entry.score;const actions=document.createElement("div");actions.className="leader-actions";if(entry.id&&(entry.replay_run_id||(entry.mode==="quick"&&entry.room_id))){const replay=document.createElement("button");replay.type="button";replay.className="secondary score-replay";replay.textContent="▶ Play";replay.title=entry.mode==="quick"&&entry.room_id?"Watch this verified match":"Watch this recorded run";replay.addEventListener("click",()=>entry.mode==="quick"&&entry.room_id?playMatchReplay(entry.room_id):playScoreReplay(entry));actions.append(replay)}const report=document.createElement("button");report.type="button";report.className="secondary score-report";report.textContent="🚩";report.setAttribute("aria-label","Report score");report.title="Report this score if you believe it is cheating";report.addEventListener("click",()=>reportScore(entry));actions.append(report);row.append(rank,middle,points,actions);holder.append(row)});
+const boardIds=[...new Set(top.map(x=>x.user_id).filter(Boolean))];let boardProfiles=new Map();if(boardIds.length){const bp=await db.from("swipe_profiles").select("id,username,display_name,tournament_crowns,is_verified").in("id",boardIds);if(!bp.error)boardProfiles=new Map((bp.data||[]).map(p=>[p.id,p]))}top.forEach((entry,i)=>{const row=document.createElement("div");row.className="leader-row";const rank=document.createElement("div");rank.className="rank";rank.textContent="#"+(i+1);const middle=document.createElement("div");const name=document.createElement("div");name.className="pname";const bp=boardProfiles.get(entry.user_id);name.textContent=(bp?.display_name||bp?.username||entry.player_name)+(i===0?" 👑":"");if(i===0)row.classList.add("current-top-player");if(bp?.is_verified)name.append(verifiedMark(true));const sub=document.createElement("div");sub.className="sub";sub.textContent="Best score";middle.append(name,sub);const points=document.createElement("div");points.className="lscore";points.textContent=entry.score;const actions=document.createElement("div");actions.className="leader-actions";if(entry.id&&(entry.replay_run_id||(entry.mode==="quick"&&entry.room_id))){const replay=document.createElement("button");replay.type="button";replay.className="secondary score-replay";replay.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10-6.5z"></path></svg><span>Play</span>';replay.title=entry.mode==="quick"&&entry.room_id?"Watch this verified match":"Watch this recorded run";replay.addEventListener("click",()=>entry.mode==="quick"&&entry.room_id?playMatchReplay(entry.room_id):playScoreReplay(entry));actions.append(replay)}const report=document.createElement("button");report.type="button";report.className="secondary score-report";report.textContent="🚩";report.setAttribute("aria-label","Report score");report.title="Report this score if you believe it is cheating";report.addEventListener("click",()=>reportScore(entry));actions.append(report);row.append(rank,middle,points,actions);holder.append(row)});
 msg("boardMessage","Showing the top "+top.length+" player bests — "+({all:"all modes",practice:"Practice",bot:"Bot Play",quick:"Online"}[activeBoardMode])+".","good")
 }
 
@@ -2668,7 +2681,7 @@ async function playScoreReplay(entry){
   if(error){msg("boardMessage","Replay unavailable: "+error.message,"error");return}
   const events=Array.isArray(data?.events)?data.events:[];
   if(!events.length){msg("boardMessage","No gameplay replay was recorded for this score.","error");return}
-  const backdrop=document.createElement("div");backdrop.className="swiper-replay-backdrop";backdrop.setAttribute("role","dialog");backdrop.setAttribute("aria-modal","true");
+  const backdrop=document.createElement("div");backdrop.className="swiper-replay-backdrop swiper-replay-fullscreen";backdrop.setAttribute("role","dialog");backdrop.setAttribute("aria-modal","true");
   const card=document.createElement("div");card.className="swiper-replay-card";
   const heading=document.createElement("h2");heading.textContent="Gameplay replay";
   const meta=document.createElement("div");meta.className="swiper-replay-meta";meta.textContent=entry.player_name+" · Score "+entry.score+" · "+String(entry.mode||"").toUpperCase()+" · recorded lane + obstacle events";
@@ -4666,6 +4679,7 @@ body.swiper-blake-credit-open> :not(#swiperBlakeCredit){filter:blur(5px);pointer
 })();
 </script>
 
+<div id="swiperConfirmModal" class="swiper-confirm-modal" hidden role="dialog" aria-modal="true" aria-labelledby="swiperConfirmTitle"><div class="swiper-confirm-card"><div class="swiper-confirm-kicker">SWIPER</div><h2 id="swiperConfirmTitle">Confirm</h2><p id="swiperConfirmMessage"></p><div class="swiper-confirm-actions"><button id="swiperConfirmNo" class="secondary" type="button">No</button><button id="swiperConfirmYes" class="primary" type="button">Yes</button></div></div></div>
 </body></html>
 
 <style id="swiper-radio-mini-final-layout">
@@ -4998,137 +5012,3 @@ html:has(body.screen-menu) {
   overflow-x: hidden;
 }
 body.screen-menu {
-  width: 100%;
-  min-height: 100svh;
-  overflow-x: hidden !important;
-  overflow-y: auto !important;
-  overscroll-behavior-y: auto;
-}
-body.screen-menu .wrap {
-  width: 100%;
-  height: auto !important;
-  min-height: 100svh !important;
-  max-height: none !important;
-  margin: 0 auto;
-  overflow: visible !important;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-}
-body.screen-menu .wrap > :not(#mainMenu):not(.home-info) {
-  display: none !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
-}
-body.screen-menu .wrap > #mainMenu {
-  display: flex !important;
-  visibility: visible !important;
-  pointer-events: auto !important;
-  flex: 0 0 auto;
-  width: 100%;
-  height: auto !important;
-  min-height: 100svh !important;
-  max-height: none !important;
-  margin: 0;
-  overflow: visible !important;
-}
-body.screen-menu #matchScreen,
-body.screen-menu #onlineLobbyScreen,
-body.screen-menu .layout,
-body.screen-menu .menu-screen:not(#mainMenu) {
-  display: none !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
-}
-body.screen-menu .home-info {
-  display: block !important;
-  visibility: visible !important;
-  flex: 0 0 auto;
-  width: min(100% - 28px, 1050px);
-  margin: 14px auto 24px;
-  overflow: visible !important;
-}
-body.screen-menu .home-info-read-more {
-  margin: 0 auto 12px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-}
-body.screen-menu .home-info-read-more > summary {
-  display: block;
-  padding: 12px 16px;
-  border: 1px solid #2b3547;
-  border-radius: 12px;
-  background: #151b27;
-  color: #f4f7ff;
-  cursor: pointer;
-  text-align: center;
-  font-weight: 700;
-  list-style: none;
-}
-body.screen-menu .home-info-read-more > summary::-webkit-details-marker {
-  display: none;
-}
-body.screen-menu .home-info #swiperSiteFooter:not([hidden]) {
-  display: block !important;
-  visibility: visible !important;
-  pointer-events: auto !important;
-}
-body.screen-menu #mainMenu .menu-buttons button,
-body.screen-menu #mainMenu .menu-more > summary,
-body.screen-menu #mainMenu #refreshOnline {
-  pointer-events: auto !important;
-  opacity: 1 !important;
-  filter: none !important;
-  cursor: pointer !important;
-}
-@media (max-height: 560px) {
-  body.screen-menu #mainMenu {
-    justify-content: flex-start;
-    padding-top: 12px;
-    padding-bottom: 12px;
-  }
-}
-
-/* Last-resort cascade cleanup: legacy screen rules must never resurrect
-   inactive panels or retired homepage elements. */
-body.screen-menu .wrap > :not(#mainMenu):not(.home-info),
-body.screen-menu .wrap > #matchScreen,
-body.screen-menu .wrap > #onlineLobbyScreen,
-body.screen-menu .wrap > .layout,
-body.screen-menu .wrap > .foot {
-  display: none !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
-  position: absolute !important;
-  width: 0 !important;
-  height: 0 !important;
-  overflow: hidden !important;
-}
-body.screen-menu .home-info > :not(style):not(.home-info-read-more):not(#swiperSiteFooter) {
-  display: none !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
-  position: absolute !important;
-  width: 0 !important;
-  height: 0 !important;
-  overflow: hidden !important;
-}
-body.screen-menu .home-info {
-  display: block !important;
-  position: relative !important;
-  width: min(100% - 28px, 1050px) !important;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  overflow: visible !important;
-}
-body.screen-menu .home-info-read-more,
-body.screen-menu .home-info #swiperSiteFooter:not([hidden]) {
-  position: relative !important;
-  width: auto !important;
-  height: auto !important;
-  visibility: visible !important;
-  pointer-events: auto !important;
-}
-</style>
