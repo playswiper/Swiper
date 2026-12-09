@@ -2886,7 +2886,8 @@ async function renderSwiperEventReplay(data,entry={}){
   const startingY=Number.isFinite(Number(scene.starting_player_y))?Math.max(0,Math.min(100,Number(scene.starting_player_y))):50;
   const movementStyle=scene.movement_style||"smooth";
   const defaultTransition=movementStyle==="snap"?0:movementStyle==="dash"?58:115;
-  const laneTimeline=laneEvents.filter(ev=>!(Number(ev.t||0)<250&&Number(ev.lane)===initialLane));
+  const laneTimeline=laneEvents.slice();
+  if(laneTimeline.length&&Number(laneTimeline[0].lane)===initialLane)laneTimeline.shift();
   const backgroundColor=/^(#[0-9a-f]{6}|rgba?\([0-9.,% ]+\))$/i.test(String(scene.arena_background_color||""))?scene.arena_background_color:"#111111";
   const backgroundVideoUrl=typeof scene.arena_video_url==="string"&&/^https:\/\//i.test(scene.arena_video_url)?scene.arena_video_url:null;
 
@@ -3058,7 +3059,7 @@ async function renderSwiperEventReplay(data,entry={}){
       const x=recordedX-distance;
       node.style.left=x+"%";
       node.style.top=ev.floating?"50%":Number(ev.lane)===1?"96%":"4%";
-      node.style.display=x< -8||x>112?"none":"block";
+      node.style.display=x< -4||x>112?"none":"block";
     }
     fill.style.width=(elapsed/duration*100)+"%";
     seek.value=String(Math.round(elapsed));
