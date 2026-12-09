@@ -2696,6 +2696,7 @@ async function playScoreReplay(entry){
   if(firstAppearance.runner_preset==="tomato"||firstAppearance.runner_preset==="crown"){runner.textContent=firstAppearance.runner_preset==="tomato"?"🍅":"👑";runner.style.background="transparent";runner.style.display="grid";runner.style.placeItems="center";runner.style.fontSize="30px"}
   else if(firstAppearance.runner_image_url&&/^https:\/\//i.test(firstAppearance.runner_image_url)){runner.style.backgroundImage="url("+JSON.stringify(firstAppearance.runner_image_url)+")";runner.style.backgroundColor=firstAppearance.runner_color||"#39465b"}
   else{runner.style.background=firstAppearance.runner_color||"#39465b";runner.style.borderRadius=firstAppearance.runner_shape==="circle"?"50%":"10px"}
+  if(firstAppearance.runner_emoji){const orbit=document.createElement("span");orbit.textContent=firstAppearance.runner_emoji;orbit.style.cssText="position:absolute;right:-15px;top:-13px;font-size:19px;line-height:1;filter:drop-shadow(0 2px 3px #000);pointer-events:none";runner.append(orbit)}
   track.append(grid,topLabel,bottomLabel,runner);
   const obstacleNodes=new Map();
   for(const ev of events.filter(e=>e.type==="spike")){
