@@ -1542,6 +1542,7 @@ let running=false,paused=false,lane=0,botLane=0,botNextThinkAt=0,score=0,botScor
 let objects=[],lastTime=0,lastSpawn=0,raf=0,authBusy=false,submitted=-1,survivalScoreTick=0;
 let scoreRunStateTail=Promise.resolve(),scoreRunPauseStartedAt=0,scoreRunServerStartPerf=NaN,scoreRunTotalPausedMs=0;
 let recordingPracticePendingWrites=[],recordingPracticePendingPasses=[];
+let recordingPracticeFrameBuffer=[],lastPracticeFrameAt=0,recordingPracticeFrameFlushPromise=null;
 function scoreRunClientElapsedMs(){
   const now=performance.now();
   if(!Number.isFinite(scoreRunServerStartPerf))return Math.max(0,Math.round(now-runStarted+2000));
@@ -1552,6 +1553,36 @@ function scoreRunClientElapsedMs(){
 function makeScoreRunEventId(){
   try{if(globalThis.crypto&&typeof globalThis.crypto.randomUUID==="function")return globalThis.crypto.randomUUID()}catch(e){}
   return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==="x"?r:(r&3|8)).toString(16)});
+}
+function makePracticeReplayFrame(type="frame",reason=""){
+  return {t:scoreRunClientElapsedMs(),y:Math.max(0,Math.min(100,Number(playerY)||0)),lane:lane?1:0,speed:Math.max(0,Math.min(200,Number(window.__swiperReplaySpeedPct)||0)),type,id:makeScoreRunEventId(),reason:String(reason||"").slice(0,120)};
+}
+function queuePracticeReplayFrame(now){
+  if(!recordingPracticeRunId||mode!=="practice"||!running||now<countdownUntil)return;
+  if(now-lastPracticeFrameAt<100)return;
+  lastPracticeFrameAt=now;
+  recordingPracticeFrameBuffer.push(makePracticeReplayFrame());
+  if(recordingPracticeFrameBuffer.length>=10)void flushPracticeReplayFrames().catch(error=>console.warn("Practice motion frames are waiting to sync:",error?.message||error));
+}
+async function flushPracticeReplayFrames(){
+  if(recordingPracticeFrameFlushPromise)return recordingPracticeFrameFlushPromise;
+  recordingPracticeFrameFlushPromise=(async()=>{
+    while(recordingPracticeFrameBuffer.length){
+      const batch=recordingPracticeFrameBuffer.splice(0,20);
+      let saved=false,lastError=null;
+      for(let attempt=0;attempt<3&&!saved;attempt++){
+        try{
+          const {error}=await db.rpc("swiper_record_practice_replay_frames",{p_run_id:recordingPracticeRunId,p_frames:batch});
+          if(error)throw error;
+          saved=true;
+        }catch(error){lastError=error;if(attempt<2)await new Promise(resolve=>setTimeout(resolve,300*(attempt+1)))}
+      }
+      if(!saved){recordingPracticeFrameBuffer.unshift(...batch);throw lastError||new Error("Motion frames could not be saved.")}
+    }
+    return true;
+  })();
+  try{return await recordingPracticeFrameFlushPromise}
+  finally{recordingPracticeFrameFlushPromise=null}
 }
 async function callScoreRunEvent(rpc,args,label,onSuccess=null){
   let lastError=null;
@@ -1611,7 +1642,7 @@ function ready(title="Stay on the move.",text="Swipe up or down to dodge spikes.
 function chooseMode(m){if(!modes.includes(m))return;const teamHud=$("teamHud");if(teamHud&&m!=="quick")teamHud.classList.add("hidden");if(running||paused)stopRun();mode=m;if(m!=="community"){let savedArena=null;try{savedArena=localStorage.getItem("swiper-arena-video-url-v1")}catch(e){}const av=$("arenaVideo");if(av&&savedArena){if(av.src!==savedArena)av.src=savedArena;av.classList.remove("hidden");av.loop=true;av.playsInline=true;av.muted=false;av.volume=1;av.pause()}else if(av&&arenaVideoObjectUrl&&av.src===arenaVideoObjectUrl){av.classList.remove("hidden");av.loop=true;av.playsInline=true;av.muted=true;av.pause()}else if(av&&av.src){av.classList.remove("hidden");av.loop=true;av.playsInline=true;av.muted=true;av.pause()}else if(av){av.classList.add("hidden")}}document.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("active",b.dataset.mode===m));$("modeTitle").textContent=m==="practice"?"Practice run":m==="bot"?"Bot Play":m==="community"?communityLevelTitle:"Quick Play";$("difficultyWrap").classList.toggle("hidden",m!=="bot");bot.classList.toggle("hidden",m!=="bot");setRunNote(m==="practice"?"Your personal best is saved on this device.":m==="bot"?"Dodge the same spikes as the bot. Survive longer to win the race.":m==="community"?"Follow the level's spike pattern.":"Quick Play is a fast solo survival run.");ready()}
 function showSwiperConfirm({title="Are you sure?",message="",yesText="Yes",noText="No"}={}){return new Promise(resolve=>{const modal=$("swiperConfirmModal"),titleEl=$("swiperConfirmTitle"),messageEl=$("swiperConfirmMessage"),yes=$("swiperConfirmYes"),no=$("swiperConfirmNo");if(!modal){resolve(false);return}titleEl.textContent=title;messageEl.textContent=message;yes.textContent=yesText;no.textContent=noText;modal.hidden=false;document.body.classList.add("swiper-confirm-open");let settled=false;const finish=value=>{if(settled)return;settled=true;modal.hidden=true;document.body.classList.remove("swiper-confirm-open");yes.removeEventListener("click",onYes);no.removeEventListener("click",onNo);modal.removeEventListener("click",onBackdrop);document.removeEventListener("keydown",onKey);resolve(value)};const onYes=()=>finish(true),onNo=()=>finish(false),onBackdrop=e=>{if(e.target===modal)finish(false)},onKey=e=>{if(e.key==="Escape")finish(false)};yes.addEventListener("click",onYes);no.addEventListener("click",onNo);modal.addEventListener("click",onBackdrop);document.addEventListener("keydown",onKey);no.focus()})}
 let leaderboardEntryChoice=false;
-async function startGame(){if(mode==="quick"&&matchRoomId&&(quickSubmitted||quickSubmitFailed||quickFinished))return;if(recordingPracticeRequested)leaderboardEntryChoice=false;if(!paused&&(mode==="practice"||mode==="bot")&&!recordingPracticeRequested){leaderboardEntryChoice=false;if(user?.id&&!isSwiperGuestSession()){leaderboardEntryChoice=await showSwiperConfirm({title:"Leaderboard entry",message:"Enter this game on the global leaderboard?\n\nEntry fee: 350 coins. The fee is charged now and is not refunded if you lose.",yesText:"Enter leaderboard",noText:"Play without entry"});}else if(await showSwiperConfirm({title:"Sign in required",message:"Leaderboard entry costs 350 coins and requires a registered account. Would you like to sign in first?",yesText:"Sign in",noText:"Play without entry"})){msg("boardMessage","Sign in with a registered account before entering a leaderboard game.","error");}}if(mode==="quick"&&matchRoomId&&(quickSubmitted||quickSubmitFailed||quickFinished))return;if(paused){if(activeScoreRunId){const resumed=await db.rpc("swiper_resume_score_run",{p_run_id:activeScoreRunId});if(resumed.error)console.warn("Could not resume server-owned score timer:",resumed.error.message)}const resumedAt=performance.now();if(scoreRunPauseStartedAt){const pauseDuration=resumedAt-scoreRunPauseStartedAt;runStarted+=pauseDuration;survivalScoreTick+=pauseDuration;lastSpawn+=pauseDuration;if(countdownUntil>resumedAt)countdownUntil+=pauseDuration;scoreRunTotalPausedMs+=Math.floor(pauseDuration/1000)*1000;scoreRunPauseStartedAt=0}paused=false;running=true;const bgVideo=$("arenaVideo");if(bgVideo&&!bgVideo.classList.contains("hidden")&&bgVideo.src){bgVideo.muted=false;bgVideo.volume=1;bgVideo.play().catch(()=>{const st=$("arenaVideoStatus");if(st)st.textContent="Tap the game screen to enable video sound."})}lastTime=performance.now();if(songLevelMode&&songMedia){songAudioContext?.resume().catch(()=>{});songMedia.play().catch(()=>{})}overlay.hidden=true;if($("pause"))$("pause").textContent="Pause";raf=requestAnimationFrame(runGameplayFrame);return}if(mode==="practice"||mode==="bot"){activeScoreRunId=null;scoreRunMoveQueue=[];scoreRunStateTail=Promise.resolve();scoreRunPauseStartedAt=0;lastScoreRunMoveAt=0;if(user?.id&&!isSwiperGuestSession()){try{const startRequestPerf=performance.now();const started=await db.rpc("swiper_start_score_run",{p_mode:mode,p_difficulty:mode==="bot"?difficulty:null,p_leaderboard_enabled:recordingPracticeRequested?false:leaderboardEntryChoice});const startResponsePerf=performance.now();if(started.error)throw started.error;scoreRunServerStartPerf=startRequestPerf+(startResponsePerf-startRequestPerf)/2;scoreRunTotalPausedMs=0;recordingPracticePendingWrites=[];recordingPracticePendingPasses=[];activeScoreRunId=started.data;if(recordingPracticeRequested&&mode==="practice"){recordingPracticeRunId=activeScoreRunId;recordingPracticeRequested=false;let recTag=$("swiperPracticeRecordingIndicator");if(!recTag){recTag=document.createElement("span");recTag.id="swiperPracticeRecordingIndicator";recTag.style.cssText="display:inline-flex;align-items:center;gap:6px;margin-top:4px;padding:4px 9px;border:1px solid #52647d;border-radius:999px;background:#182333;color:#dbe7f8;font:700 10px Fredoka,sans-serif;letter-spacing:.7px";$("modeTitle")?.insertAdjacentElement("afterend",recTag)}recTag.textContent="● RECORDING SPIKES + MOVES";}if(leaderboardEntryChoice&&!recordingPracticeRunId)void refreshSwiperWalletBalance()}catch(error){console.warn("Could not start server-owned score run:",error?.message||error);if(leaderboardEntryChoice||recordingPracticeRequested){const wasRecording=recordingPracticeRequested;recordingPracticeRequested=false;recordingPracticeRunId=null;alert(wasRecording?"Practice recording could not start, so no recording was started. "+(error?.message||"Please try again."):"Leaderboard entry could not start. No game was started and no coins were charged. "+(error?.message||"Please try again."));return}}}}clearObjects();const quickCountdownMs=mode==="quick"&&matchRoomId?Math.max(0,quickMatchStartMs-Date.now()):4000;countdownUntil=performance.now()+((mode==="practice"||mode==="bot")?2000:quickCountdownMs);countdownShown=0;const bgVideoSound=$("arenaVideo");if(bgVideoSound&&!bgVideoSound.classList.contains("hidden")&&bgVideoSound.src){bgVideoSound.muted=false;bgVideoSound.volume=1;bgVideoSound.play().catch(()=>{const st=$("arenaVideoStatus");if(st)st.textContent="Tap the game screen to enable video sound."})}practiceRunMoves=[];bestGhostIndex=0;if($("bestGhost"))$("bestGhost").classList.add("hidden");if(songLevelMode&&songMedia){songMedia.pause();songMedia.currentTime=0;songAudioContext?.resume().catch(()=>{});songMedia.play().catch(e=>{ $("songStatus").textContent="Could not play this file: "+e.message; songLevelMode=false })}if(mode==="quick"){resetQuickLevel()}if(mode==="community"){communitySpawnIndex=0;communityNextSpawnAt=0}score=0;botScore=0;submitted=-1;const scoreWatermark=$("arenaScoreWatermark");if(scoreWatermark)scoreWatermark.textContent="0";running=true;paused=false;const bgVideo=$("arenaVideo");if(bgVideo&&!bgVideo.classList.contains("hidden")&&bgVideo.src){bgVideo.loop=true;bgVideo.playsInline=true;bgVideo.preload="auto";bgVideo.muted=false;bgVideo.volume=1;bgVideo.loop=true;bgVideo.playsInline=true;bgVideo.preload="auto";try{const playPromise=bgVideo.play();if(playPromise)playPromise.catch(()=>{const status=$("arenaVideoStatus");if(status)status.textContent="Video is saved, but playback was blocked. Try a direct MP4/WebM URL or tap Start again."})}catch(e){const status=$("arenaVideoStatus");if(status)status.textContent="Video could not start: "+(e.message||String(e))}}lastTime=performance.now();runStarted=countdownUntil;lastSpawn=countdownUntil;survivalScoreTick=countdownUntil;centerSince=0;lastPlayerMove=lastTime;const initialLane=mode==="quick"?0:(Math.random()<.5?0:1);
+async function startGame(){if(mode==="quick"&&matchRoomId&&(quickSubmitted||quickSubmitFailed||quickFinished))return;if(recordingPracticeRequested)leaderboardEntryChoice=false;if(!paused&&(mode==="practice"||mode==="bot")&&!recordingPracticeRequested){leaderboardEntryChoice=false;if(user?.id&&!isSwiperGuestSession()){leaderboardEntryChoice=await showSwiperConfirm({title:"Leaderboard entry",message:"Enter this game on the global leaderboard?\n\nEntry fee: 350 coins. The fee is charged now and is not refunded if you lose.",yesText:"Enter leaderboard",noText:"Play without entry"});}else if(await showSwiperConfirm({title:"Sign in required",message:"Leaderboard entry costs 350 coins and requires a registered account. Would you like to sign in first?",yesText:"Sign in",noText:"Play without entry"})){msg("boardMessage","Sign in with a registered account before entering a leaderboard game.","error");}}if(mode==="quick"&&matchRoomId&&(quickSubmitted||quickSubmitFailed||quickFinished))return;if(paused){if(activeScoreRunId){const resumed=await db.rpc("swiper_resume_score_run",{p_run_id:activeScoreRunId});if(resumed.error)console.warn("Could not resume server-owned score timer:",resumed.error.message)}const resumedAt=performance.now();if(scoreRunPauseStartedAt){const pauseDuration=resumedAt-scoreRunPauseStartedAt;runStarted+=pauseDuration;survivalScoreTick+=pauseDuration;lastSpawn+=pauseDuration;if(countdownUntil>resumedAt)countdownUntil+=pauseDuration;scoreRunTotalPausedMs+=Math.floor(pauseDuration/1000)*1000;scoreRunPauseStartedAt=0}paused=false;running=true;const bgVideo=$("arenaVideo");if(bgVideo&&!bgVideo.classList.contains("hidden")&&bgVideo.src){bgVideo.muted=false;bgVideo.volume=1;bgVideo.play().catch(()=>{const st=$("arenaVideoStatus");if(st)st.textContent="Tap the game screen to enable video sound."})}lastTime=performance.now();if(songLevelMode&&songMedia){songAudioContext?.resume().catch(()=>{});songMedia.play().catch(()=>{})}overlay.hidden=true;if($("pause"))$("pause").textContent="Pause";raf=requestAnimationFrame(runGameplayFrame);return}if(mode==="practice"||mode==="bot"){activeScoreRunId=null;scoreRunMoveQueue=[];scoreRunStateTail=Promise.resolve();scoreRunPauseStartedAt=0;lastScoreRunMoveAt=0;if(user?.id&&!isSwiperGuestSession()){try{const startRequestPerf=performance.now();const started=await db.rpc("swiper_start_score_run",{p_mode:mode,p_difficulty:mode==="bot"?difficulty:null,p_leaderboard_enabled:recordingPracticeRequested?false:leaderboardEntryChoice});const startResponsePerf=performance.now();if(started.error)throw started.error;scoreRunServerStartPerf=startRequestPerf+(startResponsePerf-startRequestPerf)/2;scoreRunTotalPausedMs=0;recordingPracticePendingWrites=[];recordingPracticePendingPasses=[];recordingPracticeFrameBuffer=[];lastPracticeFrameAt=0;activeScoreRunId=started.data;if(recordingPracticeRequested&&mode==="practice"){recordingPracticeRunId=activeScoreRunId;recordingPracticeRequested=false;let recTag=$("swiperPracticeRecordingIndicator");if(!recTag){recTag=document.createElement("span");recTag.id="swiperPracticeRecordingIndicator";recTag.style.cssText="display:inline-flex;align-items:center;gap:6px;margin-top:4px;padding:4px 9px;border:1px solid #52647d;border-radius:999px;background:#182333;color:#dbe7f8;font:700 10px Fredoka,sans-serif;letter-spacing:.7px";$("modeTitle")?.insertAdjacentElement("afterend",recTag)}recTag.textContent="● RECORDING SPIKES + MOVES";}if(leaderboardEntryChoice&&!recordingPracticeRunId)void refreshSwiperWalletBalance()}catch(error){console.warn("Could not start server-owned score run:",error?.message||error);if(leaderboardEntryChoice||recordingPracticeRequested){const wasRecording=recordingPracticeRequested;recordingPracticeRequested=false;recordingPracticeRunId=null;alert(wasRecording?"Practice recording could not start, so no recording was started. "+(error?.message||"Please try again."):"Leaderboard entry could not start. No game was started and no coins were charged. "+(error?.message||"Please try again."));return}}}}clearObjects();const quickCountdownMs=mode==="quick"&&matchRoomId?Math.max(0,quickMatchStartMs-Date.now()):4000;countdownUntil=performance.now()+((mode==="practice"||mode==="bot")?2000:quickCountdownMs);countdownShown=0;const bgVideoSound=$("arenaVideo");if(bgVideoSound&&!bgVideoSound.classList.contains("hidden")&&bgVideoSound.src){bgVideoSound.muted=false;bgVideoSound.volume=1;bgVideoSound.play().catch(()=>{const st=$("arenaVideoStatus");if(st)st.textContent="Tap the game screen to enable video sound."})}practiceRunMoves=[];bestGhostIndex=0;if($("bestGhost"))$("bestGhost").classList.add("hidden");if(songLevelMode&&songMedia){songMedia.pause();songMedia.currentTime=0;songAudioContext?.resume().catch(()=>{});songMedia.play().catch(e=>{ $("songStatus").textContent="Could not play this file: "+e.message; songLevelMode=false })}if(mode==="quick"){resetQuickLevel()}if(mode==="community"){communitySpawnIndex=0;communityNextSpawnAt=0}score=0;botScore=0;submitted=-1;const scoreWatermark=$("arenaScoreWatermark");if(scoreWatermark)scoreWatermark.textContent="0";running=true;paused=false;const bgVideo=$("arenaVideo");if(bgVideo&&!bgVideo.classList.contains("hidden")&&bgVideo.src){bgVideo.loop=true;bgVideo.playsInline=true;bgVideo.preload="auto";bgVideo.muted=false;bgVideo.volume=1;bgVideo.loop=true;bgVideo.playsInline=true;bgVideo.preload="auto";try{const playPromise=bgVideo.play();if(playPromise)playPromise.catch(()=>{const status=$("arenaVideoStatus");if(status)status.textContent="Video is saved, but playback was blocked. Try a direct MP4/WebM URL or tap Start again."})}catch(e){const status=$("arenaVideoStatus");if(status)status.textContent="Video could not start: "+(e.message||String(e))}}lastTime=performance.now();runStarted=countdownUntil;lastSpawn=countdownUntil;survivalScoreTick=countdownUntil;centerSince=0;lastPlayerMove=lastTime;const initialLane=mode==="quick"?0:(Math.random()<.5?0:1);
 const replayStartingPlayerY=Number.isFinite(Number(playerY))?Math.max(0,Math.min(100,Number(playerY))):50;
 if(recordingPracticeRunId&&mode==="practice"){
   const arenaBackgroundVideo=$("arenaVideo");
@@ -1654,8 +1685,8 @@ if(activeScoreRunId&&(mode==="practice"||mode==="bot")){
   );
   scoreRunMoveQueue.push(obstacle.scoreEventPromise);
 }}
-function loop(now){if(!running||paused)return;const dt=Math.min(45,now-lastTime);betaUpdateHud(now);lastTime=now;const targetPlayerY=lane?92:8;const moveStyle=localStorage.getItem(movementStyleKey)||"smooth";const slideMs=moveStyle==="dash"?58:moveStyle==="snap"?0:115;if(slideMs===0)playerY=targetPlayerY;else{const slideBlend=1-Math.exp(-dt/slideMs);playerY+=(targetPlayerY-playerY)*slideBlend;if(Math.abs(targetPlayerY-playerY)<0.08)playerY=targetPlayerY}player.style.top=playerY+"%";if(now<countdownUntil){const left=Math.max(1,Math.ceil((countdownUntil-now)/1000));if(left!==countdownShown){countdownShown=left;$("score").textContent=""+left;const wm=$("arenaScoreWatermark");if(wm)wm.textContent=""+left}raf=requestAnimationFrame(runGameplayFrame);return}else if(countdownUntil){countdownUntil=0;runStarted=now;lastSpawn=now;survivalScoreTick=now;$("score").textContent="0";if($("arenaScoreWatermark"))$("arenaScoreWatermark").textContent="0"}if($("bestGhost"))$("bestGhost").classList.add("hidden");const w=arena.clientWidth;const elapsed=(mode==="quick"&&quickMatchStartMs?(Date.now()-quickMatchStartMs)/1000:(now-runStarted)/1000);const base=mode==="bot"?({easy:180,normal:220,hard:255,expert:290,impossible:325}[difficulty]):210;let speed=base+Math.min(700,elapsed*18)+(mode==="quick"?0:score*2.7);if(mode==="community")speed=communitySpeed;window.__swiperReplaySpeedPct=Math.max(1,Math.min(200,speed/Math.max(1,w)*100));const gap=Math.max(300,1030-elapsed*16+(mode==="quick"?0:score*-5.1)+(mode==="bot"?({easy:100,normal:0,hard:-80,expert:-150,impossible:-220}[difficulty]):0));if(now-survivalScoreTick>=1000){if(survivalScoreTick!==0){if(mode!=="quick")score++;if(mode==="bot")botScore++;$("score").textContent=score;if($("arenaScoreWatermark"))$("arenaScoreWatermark").textContent=String(score)}survivalScoreTick=now}if(now-runStarted>=1000){if(mode==="quick"&&quickMatchStartMs){let safety=0;while(elapsed>=quickNextSpawnAt&&safety++<80){const laneSeed=quickRandom()<0.5?0:1;spawnSpike(laneSeed,w+32*(w/1000),quickNextSpawnAt);quickSpawnIndex++;const spawnElapsed=quickNextSpawnAt;const baseGap=Math.max(320,1030-spawnElapsed*16);const randomGap=quickRandom()*420-210;quickNextSpawnAt+=(Math.max(320,baseGap+randomGap))/1000;lastSpawn=now}}else if(mode==="community"){let safety=0;while(elapsed>=communityNextSpawnAt&&safety++<80){const pattern=normalizeCommunityPattern(communityPattern);const segment=pattern.length?pattern[communitySpawnIndex%pattern.length]:"top";if(segment)spawnSpike(segment==="bottom"||segment?.lane==="bottom"?1:0,w+32);const spacing=Number(communityGaps[communitySpawnIndex])||communityGapMs;communitySpawnIndex++;communityNextSpawnAt+=Math.max(250,spacing)/1000;lastSpawn=now}}else if(songLevelMode){if(detectSongBeat(now)){const beatLane=songBeatIndex%2?1:0;spawnSpike(beatLane,w+32);if(songBeatIndex%4===0&&songFrequencyData&&songFrequencyData[2]>songFrequencyData[1]*1.25)spawnSpike(1-beatLane,w+72);lastSpawn=now}}if(!songLevelMode&&mode!=="quick"&&mode!=="community"&&now-lastSpawn>gap){spawnSpike(Math.random()<.5?0:1,w+32);lastSpawn=now}
-}for(const o of objects){if(mode==="quick"&&o.spawnAt!==null&&o.spawnAt!==undefined&&quickMatchStartMs){const age=Math.max(0,elapsed-o.spawnAt);const ramp=Math.min(age,700/18);const distance=(210*ramp+9*ramp*ramp+Math.max(0,age-ramp)*910)*(w/1000);o.x=w+32*(w/1000)-distance}else{o.x-=speed*dt/1000}o.el.style.left=o.x+"px";if(!o.passed&&o.x<(mode==="quick"?w*.18-14*(w/1000):w*.18-14)){o.passed=true;const spikeY=o.lane?92:8;if(mode==="quick"?lane===o.lane:Math.abs(playerY-spikeY)<25){endRun(false);return}if(mode!=="quick"){if(activeScoreRunId&&o.scoreEventPromise){
+function loop(now){if(!running||paused)return;const dt=Math.min(45,now-lastTime);betaUpdateHud(now);lastTime=now;const targetPlayerY=lane?92:8;const moveStyle=localStorage.getItem(movementStyleKey)||"smooth";const slideMs=moveStyle==="dash"?58:moveStyle==="snap"?0:115;if(slideMs===0)playerY=targetPlayerY;else{const slideBlend=1-Math.exp(-dt/slideMs);playerY+=(targetPlayerY-playerY)*slideBlend;if(Math.abs(targetPlayerY-playerY)<0.08)playerY=targetPlayerY}player.style.top=playerY+"%";if(now<countdownUntil){const left=Math.max(1,Math.ceil((countdownUntil-now)/1000));if(left!==countdownShown){countdownShown=left;$("score").textContent=""+left;const wm=$("arenaScoreWatermark");if(wm)wm.textContent=""+left}raf=requestAnimationFrame(runGameplayFrame);return}else if(countdownUntil){countdownUntil=0;runStarted=now;lastSpawn=now;survivalScoreTick=now;$("score").textContent="0";if($("arenaScoreWatermark"))$("arenaScoreWatermark").textContent="0"}if($("bestGhost"))$("bestGhost").classList.add("hidden");const w=arena.clientWidth;const elapsed=(mode==="quick"&&quickMatchStartMs?(Date.now()-quickMatchStartMs)/1000:(now-runStarted)/1000);const base=mode==="bot"?({easy:180,normal:220,hard:255,expert:290,impossible:325}[difficulty]):210;let speed=base+Math.min(700,elapsed*18)+(mode==="quick"?0:score*2.7);if(mode==="community")speed=communitySpeed;window.__swiperReplaySpeedPct=Math.max(1,Math.min(200,speed/Math.max(1,w)*100));queuePracticeReplayFrame(now);const gap=Math.max(300,1030-elapsed*16+(mode==="quick"?0:score*-5.1)+(mode==="bot"?({easy:100,normal:0,hard:-80,expert:-150,impossible:-220}[difficulty]):0));if(now-survivalScoreTick>=1000){if(survivalScoreTick!==0){if(mode!=="quick")score++;if(mode==="bot")botScore++;$("score").textContent=score;if($("arenaScoreWatermark"))$("arenaScoreWatermark").textContent=String(score)}survivalScoreTick=now}if(now-runStarted>=1000){if(mode==="quick"&&quickMatchStartMs){let safety=0;while(elapsed>=quickNextSpawnAt&&safety++<80){const laneSeed=quickRandom()<0.5?0:1;spawnSpike(laneSeed,w+32*(w/1000),quickNextSpawnAt);quickSpawnIndex++;const spawnElapsed=quickNextSpawnAt;const baseGap=Math.max(320,1030-spawnElapsed*16);const randomGap=quickRandom()*420-210;quickNextSpawnAt+=(Math.max(320,baseGap+randomGap))/1000;lastSpawn=now}}else if(mode==="community"){let safety=0;while(elapsed>=communityNextSpawnAt&&safety++<80){const pattern=normalizeCommunityPattern(communityPattern);const segment=pattern.length?pattern[communitySpawnIndex%pattern.length]:"top";if(segment)spawnSpike(segment==="bottom"||segment?.lane==="bottom"?1:0,w+32);const spacing=Number(communityGaps[communitySpawnIndex])||communityGapMs;communitySpawnIndex++;communityNextSpawnAt+=Math.max(250,spacing)/1000;lastSpawn=now}}else if(songLevelMode){if(detectSongBeat(now)){const beatLane=songBeatIndex%2?1:0;spawnSpike(beatLane,w+32);if(songBeatIndex%4===0&&songFrequencyData&&songFrequencyData[2]>songFrequencyData[1]*1.25)spawnSpike(1-beatLane,w+72);lastSpawn=now}}if(!songLevelMode&&mode!=="quick"&&mode!=="community"&&now-lastSpawn>gap){spawnSpike(Math.random()<.5?0:1,w+32);lastSpawn=now}
+}for(const o of objects){if(mode==="quick"&&o.spawnAt!==null&&o.spawnAt!==undefined&&quickMatchStartMs){const age=Math.max(0,elapsed-o.spawnAt);const ramp=Math.min(age,700/18);const distance=(210*ramp+9*ramp*ramp+Math.max(0,age-ramp)*910)*(w/1000);o.x=w+32*(w/1000)-distance}else{o.x-=speed*dt/1000}o.el.style.left=o.x+"px";if(!o.passed&&o.x<(mode==="quick"?w*.18-14*(w/1000):w*.18-14)){o.passed=true;const spikeY=o.lane?92:8;if(mode==="quick"?lane===o.lane:Math.abs(playerY-spikeY)<25){endRun(false,"Spike collision");return}if(mode!=="quick"){if(activeScoreRunId&&o.scoreEventPromise){
   const runId=activeScoreRunId;
   const passElapsedMs=Math.max(0,Math.round(performance.now()-runStarted));
   queueScoreRunStateEvent(async()=>{
@@ -1711,7 +1742,7 @@ $("horrorSeek").addEventListener("input",e=>{if(!horrorMovieStarted||horrorMovie
 $("horrorVolume").addEventListener("input",e=>{horrorVolume=Number(e.target.value)/100;if(horrorMasterGain&&!horrorMuted)horrorMasterGain.gain.setTargetAtTime(horrorVolume,horrorAudioContext.currentTime,.04)});
 $("horrorMute").addEventListener("click",()=>{horrorMuted=!horrorMuted;if(horrorMasterGain)horrorMasterGain.gain.setTargetAtTime(horrorMuted?0:horrorVolume,horrorAudioContext.currentTime,.04);$("horrorMute").textContent=horrorMuted?"🔇":"🔊";$("horrorMute").setAttribute("aria-label",horrorMuted?"Unmute sound":"Mute sound")});
 $("horrorFullscreen").addEventListener("click",()=>{const el=$("horrorCinema");if(!document.fullscreenElement)el.requestFullscreen?.().catch(()=>{});else document.exitFullscreen?.()});
-function endRun(botLost=false,reason=""){if(!running)return;const previousBest=best;if(mode==="bot"&&botLost)explodeCharacter(bot,"#ff405b");else explodeCharacter(player,profile?.avatar_explosion_color||"#ff405b");running=false;paused=false;cancelAnimationFrame(raf);if(songLevelMode&&songMedia)songMedia.pause();if(mode!=="bot"&&mode!=="quick"&&score>best){best=score;localStorage.setItem(bestKey,String(best))}$("best").textContent=best;$("start").textContent="Play again";if(mode==="bot"){const result=botLost?"You won! The bot died.":"You lost! You died.";ready(result,"Your score: "+score+" Bot score: "+botScore+". "+(score>previousBest?"New personal best!":"Play another round?"))}else if(reason)ready(reason,"Your score: "+score+". Move to the upper or lower edge to avoid the boulder.");else ready("Run over","You scored "+score+". "+(score>previousBest?"New personal best!":"Try again to beat your record."));if(document.body.classList.contains("swiper-practice-only")){const reconnectButton=$("swiperReconnectUnlock");if(reconnectButton)reconnectButton.hidden=false}if(mode==="quick"&&matchRoomId)handleQuickRunEnd();if(mode!=="community"&&mode!=="quick")sendScore()}
+function endRun(botLost=false,reason=""){if(!running)return;if(recordingPracticeRunId&&mode==="practice"){recordingPracticeFrameBuffer.push(makePracticeReplayFrame("death",reason||"Spike collision"));void flushPracticeReplayFrames().catch(error=>console.warn("Death frame is waiting to sync:",error?.message||error))}const previousBest=best;if(mode==="bot"&&botLost)explodeCharacter(bot,"#ff405b");else explodeCharacter(player,profile?.avatar_explosion_color||"#ff405b");running=false;paused=false;cancelAnimationFrame(raf);if(songLevelMode&&songMedia)songMedia.pause();if(mode!=="bot"&&mode!=="quick"&&score>best){best=score;localStorage.setItem(bestKey,String(best))}$("best").textContent=best;$("start").textContent="Play again";if(mode==="bot"){const result=botLost?"You won! The bot died.":"You lost! You died.";ready(result,"Your score: "+score+" Bot score: "+botScore+". "+(score>previousBest?"New personal best!":"Play another round?"))}else if(reason)ready(reason,"Your score: "+score+". Move to the upper or lower edge to avoid the boulder.");else ready("Run over","You scored "+score+". "+(score>previousBest?"New personal best!":"Try again to beat your record."));if(document.body.classList.contains("swiper-practice-only")){const reconnectButton=$("swiperReconnectUnlock");if(reconnectButton)reconnectButton.hidden=false}if(mode==="quick"&&matchRoomId)handleQuickRunEnd();if(mode!=="community"&&mode!=="quick")sendScore()}
 arena.addEventListener("pointerdown",()=>{const video=$("arenaVideo");if(!video.classList.contains("hidden")&&video.paused){video.muted=false;video.volume=1;video.play().catch(()=>{})}},{passive:true});async function pauseGame(){if(mode==="quick"&&matchRoomId)return;if(running){scoreRunPauseStartedAt=performance.now();if(activeScoreRunId){const pausedRun=await db.rpc("swiper_pause_score_run",{p_run_id:activeScoreRunId});if(pausedRun.error)console.warn("Could not pause server-owned score timer:",pausedRun.error.message)}running=false;paused=true;cancelAnimationFrame(raf);if(songLevelMode&&songMedia)songMedia.pause();$("overlayTitle").textContent="Paused";$("overlayText").textContent="Your run is waiting."; $("overlayStart").textContent="Resume";overlay.hidden=false;if($("pause"))$("pause").textContent="Resume"}else if(paused)startGame()}
 function move(direction){
   if(running&&!paused){
@@ -2762,8 +2793,9 @@ async function finishAndPublishPracticeReplay(runId){
   pendingPracticeReplayRunId=runId;
   try{
     if(!pendingPracticeReplayFinished){
+      await flushPracticeReplayFrames();
       await flushPracticeReplayPendingEvents();
-      if(recordingPracticePendingWrites.length||recordingPracticePendingPasses.length)throw new Error("Some Practice events are still waiting for the database. Retry saving the replay while connected.");
+      if(recordingPracticeFrameBuffer.length||recordingPracticePendingWrites.length||recordingPracticePendingPasses.length)throw new Error("Some Practice events are still waiting for the database. Retry saving the replay while connected.");
       const {data:finished,error:finishError}=await db.rpc("swiper_finish_practice_replay",{p_run_id:runId});
       if(finishError)throw finishError;
       pendingPracticeReplayFinished=true;
@@ -2875,9 +2907,11 @@ panel.addEventListener("pointercancel",()=>{start=null},{passive:true});
 
 async function renderSwiperEventReplay(data,entry={}){
   const events=Array.isArray(data?.events)?data.events.slice().sort((a,b)=>Number(a.t||0)-Number(b.t||0)):[];
+  const frames=Array.isArray(data?.frames)?data.frames.slice().sort((a,b)=>Number(a.t||0)-Number(b.t||0)):[];
   if(!events.length){msg("boardMessage","No gameplay events were saved for this replay.","error");return}
   const scene=data?.scene&&typeof data.scene==="object"?data.scene:{};
-  const duration=Math.max(1,Number(data?.duration_ms)||Number(events[events.length-1]?.t)||1);
+  const deathMs=data?.death_ms!==null&&data?.death_ms!==undefined&&Number.isFinite(Number(data.death_ms))?Number(data.death_ms):null;
+  const duration=Math.max(1,Number(data?.duration_ms)||Number(events[events.length-1]?.t)||1,deathMs===null?0:deathMs+1800);
   const spikeEvents=events.filter(e=>e.type==="spike");
   const laneEvents=events.filter(e=>e.type==="lane");
   const playerName=String(entry.player_name||data.player_name||"Swiper player");
@@ -2893,7 +2927,7 @@ async function renderSwiperEventReplay(data,entry={}){
 
   // The live game continuously accelerates. Integrate the saved speed samples
   // instead of moving every obstacle at one constant spawn-time velocity.
-  const speedSamples=spikeEvents.map(ev=>({t:Math.max(0,Number(ev.t)||0),v:Math.max(1,Number(ev.speed)||35)}))
+  const speedSamples=(frames.length?frames:spikeEvents).map(ev=>({t:Math.max(0,Number(ev.t)||0),v:Math.max(0,Number(ev.speed)||35)}))
     .sort((a,b)=>a.t-b.t);
   const normalizedSpeedSamples=[];
   for(const sample of speedSamples){
@@ -2924,6 +2958,15 @@ async function renderSwiperEventReplay(data,entry={}){
     return from+(to-from)*(1-Math.exp(-dt/transition));
   }
   function playerYAt(time){
+    if(frames.length){
+      let lo=0,hi=frames.length-1;
+      if(time<=Number(frames[0].t||0))return Number(frames[0].y)||startingY;
+      if(time>=Number(frames[hi].t||0))return Number(frames[hi].y)||startingY;
+      while(lo+1<hi){const mid=(lo+hi)>>1;if(Number(frames[mid].t||0)<=time)lo=mid;else hi=mid}
+      const a=frames[lo],b=frames[hi],span=Math.max(1,Number(b.t)-Number(a.t));
+      const blend=Math.max(0,Math.min(1,(time-Number(a.t))/span));
+      return (Number(a.y)||0)+((Number(b.y)||0)-(Number(a.y)||0))*blend;
+    }
     let y=startingY,target=initialLane?92:8,lastTime=0,transition=defaultTransition;
     for(const ev of laneTimeline){
       const at=Math.max(0,Number(ev.t)||0);
@@ -3031,11 +3074,15 @@ async function renderSwiperEventReplay(data,entry={}){
   seek.setAttribute("aria-label","Replay position");
   const rate=document.createElement("select");
   rate.setAttribute("aria-label","Replay speed");
-  for(const value of [0.5,1,1.5,2]){
+  for(const value of [0.25,0.5,1,1.5,2]){
     const option=document.createElement("option");option.value=String(value);option.textContent=value+"×";
     if(value===1)option.selected=true;rate.append(option);
   }
   let playbackRate=1;
+  const slowBadge=document.createElement("span");
+  slowBadge.textContent="SLOW MOTION · COLLISION";
+  slowBadge.style.cssText="position:absolute;z-index:8;top:10px;left:50%;transform:translateX(-50%);padding:6px 10px;border:1px solid #a84b5e;border-radius:999px;background:#32131dcc;color:#ffd8df;font:700 10px Fredoka,sans-serif;letter-spacing:.7px;white-space:nowrap;display:none;pointer-events:none";
+  track.append(slowBadge);
   const clock=document.createElement("span");
   clock.style.cssText="font-size:12px;color:#aab5c4;min-width:68px;text-align:right;font-variant-numeric:tabular-nums";
   clock.textContent="0.0s";
@@ -3051,6 +3098,10 @@ async function renderSwiperEventReplay(data,entry={}){
   function draw(t){
     elapsed=Math.max(0,Math.min(duration,t));
     runner.style.top=playerYAt(elapsed)+"%";
+    const slowWindow=deathMs!==null&&elapsed>=deathMs-2300&&elapsed<=deathMs+1700;
+    slowBadge.style.display=slowWindow?"block":"none";
+    if(deathMs!==null&&elapsed>=deathMs){runner.style.opacity=".28";runner.style.filter="grayscale(1) brightness(1.5)";runner.style.transform="translate(-50%,-50%) scale(.55) rotate(18deg)";track.style.boxShadow="inset 0 0 0 2px #ff526b99,0 0 28px #ff526b33"}
+    else{runner.style.opacity="1";runner.style.filter="none";runner.style.transform="translate(-50%,-50%)";track.style.boxShadow="none"}
     for(const [ev,node] of obstacleNodes){
       const spawnAt=Math.max(0,Number(ev.t)||0);
       if(elapsed<spawnAt){node.style.display="none";continue}
@@ -3071,10 +3122,18 @@ async function renderSwiperEventReplay(data,entry={}){
     backdrop.remove();document.removeEventListener("keydown",onKey);
   }
   function onKey(event){if(event.key==="Escape"){event.preventDefault();stop()}}
+  function deathSlowRate(t){
+    if(deathMs===null)return 1;
+    const start=deathMs-1800,end=deathMs+1200;
+    if(t<start-450)return 1;
+    if(t<start)return 1-.76*((t-(start-450))/450);
+    if(t<=end)return .24;
+    return .24+.76*Math.min(1,(t-end)/450);
+  }
   function tick(now){
     if(!playing)return;
     if(!last)last=now;
-    elapsed+=Math.min(80,now-last)*playbackRate;
+    elapsed+=Math.min(80,now-last)*playbackRate*deathSlowRate(elapsed);
     last=now;draw(elapsed);
     if(elapsed>=duration){playing=false;toggle.textContent="▶ Replay";if(backgroundVideo)backgroundVideo.pause();return}
     frame=requestAnimationFrame(tick);
@@ -3104,11 +3163,15 @@ async function renderSwiperEventReplay(data,entry={}){
 async function playScoreReplay(entry){
   const {data,error}=await db.rpc("swiper_get_score_replay",{p_score_id:entry.id});
   if(error){msg("boardMessage","Replay unavailable: "+error.message,"error");return}
+  const frames=await db.rpc("swiper_get_score_replay_frames",{p_score_id:entry.id});
+  if(!frames.error&&frames.data){data.frames=frames.data.frames||[];data.death_ms=frames.data.death_ms}
   await renderSwiperEventReplay(data,{player_name:entry.player_name,score:entry.score,title:"Practice arena · Replay",mode:entry.mode});
 }
 async function playPublicPracticeReplay(replay){
   const {data,error}=await db.rpc("swiper_get_public_practice_replay",{p_replay_id:replay.replay_id});
   if(error){msg("boardMessage","Replay unavailable: "+error.message,"error");return}
+  const frames=await db.rpc("swiper_get_public_practice_replay_frames",{p_replay_id:replay.replay_id});
+  if(!frames.error&&frames.data){data.frames=frames.data.frames||[];data.death_ms=frames.data.death_ms}
   await renderSwiperEventReplay(data,{player_name:replay.player_name,score:replay.score,title:replay.title});
 }
 async function openSwiperPublicReplays(){
