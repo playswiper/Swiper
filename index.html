@@ -2996,6 +2996,11 @@ async function renderSwiperEventReplay(data,entry={}){
   track.className="arena swiper-replay-track";
   track.style.cssText="position:relative;flex:0 0 auto;width:100%;height:min(325px,calc(100dvh - 250px));min-height:180px;overflow:hidden;border:1px solid #35445b;border-radius:14px;background:"+backgroundColor+";touch-action:none";
   track.style.setProperty("background",backgroundColor,"important");
+  track.style.setProperty("height","min(325px,calc(100dvh - 250px))","important");
+  track.style.setProperty("min-height","180px","important");
+  track.style.setProperty("flex","0 0 auto","important");
+  track.style.setProperty("border-radius","10px","important");
+  track.style.setProperty("border-color","#2b3547","important");
   let backgroundVideo=null;
   if(backgroundVideoUrl){
     backgroundVideo=document.createElement("video");
