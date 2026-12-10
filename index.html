@@ -1559,10 +1559,10 @@ function makePracticeReplayFrame(type="frame",reason=""){
 }
 function queuePracticeReplayFrame(now){
   if(!recordingPracticeRunId||mode!=="practice"||!running||now<countdownUntil)return;
-  if(now-lastPracticeFrameAt<100)return;
+  if(now-lastPracticeFrameAt<50)return;
   lastPracticeFrameAt=now;
   recordingPracticeFrameBuffer.push(makePracticeReplayFrame());
-  if(recordingPracticeFrameBuffer.length>=10)void flushPracticeReplayFrames().catch(error=>console.warn("Practice motion frames are waiting to sync:",error?.message||error));
+  if(recordingPracticeFrameBuffer.length>=20)void flushPracticeReplayFrames().catch(error=>console.warn("Practice motion frames are waiting to sync:",error?.message||error));
 }
 async function flushPracticeReplayFrames(){
   if(recordingPracticeFrameFlushPromise)return recordingPracticeFrameFlushPromise;
@@ -2994,7 +2994,8 @@ async function renderSwiperEventReplay(data,entry={}){
 
   const track=document.createElement("div");
   track.className="arena swiper-replay-track";
-  track.style.cssText="position:relative;flex:1 1 auto;width:100%;height:auto;min-height:220px;overflow:hidden;border:1px solid #35445b;border-radius:14px;background:"+backgroundColor+";touch-action:none";
+  track.style.cssText="position:relative;flex:0 0 auto;width:100%;height:min(325px,calc(100dvh - 250px));min-height:180px;overflow:hidden;border:1px solid #35445b;border-radius:14px;background:"+backgroundColor+";touch-action:none";
+  track.style.setProperty("background",backgroundColor,"important");
   let backgroundVideo=null;
   if(backgroundVideoUrl){
     backgroundVideo=document.createElement("video");
@@ -3004,14 +3005,9 @@ async function renderSwiperEventReplay(data,entry={}){
     backgroundVideo.playsInline=true;backgroundVideo.preload="auto";
     backgroundVideo.style.cssText="position:absolute;z-index:0;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;pointer-events:none";
   }
-  const laneLine=document.createElement("div");
-  laneLine.style.cssText="position:absolute;z-index:1;left:0;right:0;top:50%;border-top:1px dashed #8292aa55;pointer-events:none";
-  const topLabel=document.createElement("span");
-  topLabel.className="swiper-replay-lane-label top";
-  topLabel.textContent="TOP LANE";
-  const bottomLabel=document.createElement("span");
-  bottomLabel.className="swiper-replay-lane-label bottom";
-  bottomLabel.textContent="BOTTOM LANE";
+  const deathStyle=document.createElement("style");
+  deathStyle.textContent=".swiper-replay-runner.swiper-replay-dead{animation:swiperReplayImpact .7s cubic-bezier(.15,.75,.25,1) forwards!important}@keyframes swiperReplayImpact{0%{opacity:1;transform:translate(-50%,-50%) scale(1);filter:none}32%{opacity:1;transform:translate(-50%,-50%) scale(1.3) rotate(14deg);filter:brightness(2) drop-shadow(0 0 16px #ff526b)}100%{opacity:0;transform:translate(-50%,-50%) scale(.12) rotate(95deg);filter:brightness(1.8) blur(2px)}}";
+  document.head.append(deathStyle);
 
   const firstAppearance=events.find(e=>e.type==="spike"&&(e.runner_image_url||e.runner_preset||e.runner_color||e.runner_shape||e.runner_emoji))||events[0];
   const runner=document.createElement("div");
@@ -3039,7 +3035,7 @@ async function renderSwiperEventReplay(data,entry={}){
   }
 
   if(backgroundVideo)track.append(backgroundVideo);
-  track.append(laneLine,topLabel,bottomLabel,runner);
+  track.append(runner);
   const obstacleNodes=new Map();
   for(const ev of spikeEvents){
     const spike=document.createElement("i");
@@ -3089,7 +3085,7 @@ async function renderSwiperEventReplay(data,entry={}){
   controls.append(toggle,seek,rate,clock);
   const close=document.createElement("button");close.type="button";close.className="swiper-replay-close";close.textContent="Exit replay";
   const note=document.createElement("div");note.className="swiper-replay-meta";
-  note.textContent="Rebuilt in the real Practice arena from saved lane inputs, spike appearance, spawn positions, and accelerating speed samples. This is event playback, not a screen-capture video.";
+  note.textContent=frames.length?"Recreated in the Practice arena from 20 motion samples per second, recorded spike positions and the original movement timing. The replay automatically slows down before the recorded collision.":"Rebuilt from saved lane inputs and spike events. Older recordings do not contain detailed motion frames.";
   card.append(heading,meta,track,progress,controls,close,note);
   backdrop.append(card);document.body.append(backdrop);
   if(backgroundVideo)backgroundVideo.play().catch(()=>{});
@@ -3100,8 +3096,8 @@ async function renderSwiperEventReplay(data,entry={}){
     runner.style.top=playerYAt(elapsed)+"%";
     const slowWindow=deathMs!==null&&elapsed>=deathMs-2300&&elapsed<=deathMs+1700;
     slowBadge.style.display=slowWindow?"block":"none";
-    if(deathMs!==null&&elapsed>=deathMs){runner.style.opacity=".28";runner.style.filter="grayscale(1) brightness(1.5)";runner.style.transform="translate(-50%,-50%) scale(.55) rotate(18deg)";track.style.boxShadow="inset 0 0 0 2px #ff526b99,0 0 28px #ff526b33"}
-    else{runner.style.opacity="1";runner.style.filter="none";runner.style.transform="translate(-50%,-50%)";track.style.boxShadow="none"}
+    runner.classList.toggle("swiper-replay-dead",deathMs!==null&&elapsed>=deathMs);
+    track.style.boxShadow=deathMs!==null&&elapsed>=deathMs?"inset 0 0 0 2px #ff526b99,0 0 28px #ff526b33":"none";
     for(const [ev,node] of obstacleNodes){
       const spawnAt=Math.max(0,Number(ev.t)||0);
       if(elapsed<spawnAt){node.style.display="none";continue}
