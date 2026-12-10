@@ -3085,7 +3085,7 @@ async function renderSwiperEventReplay(data,entry={}){
   controls.append(toggle,seek,rate,clock);
   const close=document.createElement("button");close.type="button";close.className="swiper-replay-close";close.textContent="Exit replay";
   const note=document.createElement("div");note.className="swiper-replay-meta";
-  note.textContent=frames.length?"Recreated in the Practice arena from 20 motion samples per second, recorded spike positions and the original movement timing. The replay automatically slows down before the recorded collision.":"Rebuilt from saved lane inputs and spike events. Older recordings do not contain detailed motion frames.";
+  note.textContent=frames.length?("Recreated in the Practice arena from 20 motion samples per second, recorded spike positions and original movement timing. "+(data?.death_reason?"Collision: "+data.death_reason+". ":"")+"The replay automatically slows down before the recorded collision."):"Rebuilt from saved lane inputs and spike events. Older recordings do not contain detailed motion frames.";
   card.append(heading,meta,track,progress,controls,close,note);
   backdrop.append(card);document.body.append(backdrop);
   if(backgroundVideo)backgroundVideo.play().catch(()=>{});
@@ -3115,7 +3115,7 @@ async function renderSwiperEventReplay(data,entry={}){
   function stop(){
     playing=false;cancelAnimationFrame(frame);
     if(backgroundVideo){backgroundVideo.pause();backgroundVideo.removeAttribute("src");backgroundVideo.load()}
-    backdrop.remove();document.removeEventListener("keydown",onKey);
+    backdrop.remove();deathStyle.remove();document.removeEventListener("keydown",onKey);
   }
   function onKey(event){if(event.key==="Escape"){event.preventDefault();stop()}}
   function deathSlowRate(t){
@@ -3160,14 +3160,14 @@ async function playScoreReplay(entry){
   const {data,error}=await db.rpc("swiper_get_score_replay",{p_score_id:entry.id});
   if(error){msg("boardMessage","Replay unavailable: "+error.message,"error");return}
   const frames=await db.rpc("swiper_get_score_replay_frames",{p_score_id:entry.id});
-  if(!frames.error&&frames.data){data.frames=frames.data.frames||[];data.death_ms=frames.data.death_ms}
+  if(!frames.error&&frames.data){data.frames=frames.data.frames||[];data.death_ms=frames.data.death_ms;data.death_reason=frames.data.death_reason}
   await renderSwiperEventReplay(data,{player_name:entry.player_name,score:entry.score,title:"Practice arena · Replay",mode:entry.mode});
 }
 async function playPublicPracticeReplay(replay){
   const {data,error}=await db.rpc("swiper_get_public_practice_replay",{p_replay_id:replay.replay_id});
   if(error){msg("boardMessage","Replay unavailable: "+error.message,"error");return}
   const frames=await db.rpc("swiper_get_public_practice_replay_frames",{p_replay_id:replay.replay_id});
-  if(!frames.error&&frames.data){data.frames=frames.data.frames||[];data.death_ms=frames.data.death_ms}
+  if(!frames.error&&frames.data){data.frames=frames.data.frames||[];data.death_ms=frames.data.death_ms;data.death_reason=frames.data.death_reason}
   await renderSwiperEventReplay(data,{player_name:replay.player_name,score:replay.score,title:replay.title});
 }
 async function openSwiperPublicReplays(){
