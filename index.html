@@ -1683,7 +1683,8 @@ if((recordingPracticeRunId&&mode==="practice")||(recordingLeaderboardRunId&&reco
     arena_video_url:/^https:\/\//i.test(arenaBackgroundUrl)?arenaBackgroundUrl:null,
     arena_background_color:arenaBackgroundColor
   };
-  const {error:sceneError}=await db.rpc("swiper_set_practice_replay_scene",{p_run_id:recordingPracticeRunId,p_scene:replayScene});
+  const replayRunId=recordingLeaderboardRunId||recordingPracticeRunId;
+  const {error:sceneError}=await db.rpc("swiper_set_practice_replay_scene",{p_run_id:replayRunId,p_scene:replayScene});
   if(sceneError)msg("boardMessage","The replay will use the standard arena background because its scene settings could not be saved: "+sceneError.message,"error");
 }
 if(mode==="quick"){lane=0;playerY=8;player.style.top="8%"}else setLane(initialLane);
@@ -1770,7 +1771,7 @@ $("horrorSeek").addEventListener("input",e=>{if(!horrorMovieStarted||horrorMovie
 $("horrorVolume").addEventListener("input",e=>{horrorVolume=Number(e.target.value)/100;if(horrorMasterGain&&!horrorMuted)horrorMasterGain.gain.setTargetAtTime(horrorVolume,horrorAudioContext.currentTime,.04)});
 $("horrorMute").addEventListener("click",()=>{horrorMuted=!horrorMuted;if(horrorMasterGain)horrorMasterGain.gain.setTargetAtTime(horrorMuted?0:horrorVolume,horrorAudioContext.currentTime,.04);$("horrorMute").textContent=horrorMuted?"🔇":"🔊";$("horrorMute").setAttribute("aria-label",horrorMuted?"Unmute sound":"Mute sound")});
 $("horrorFullscreen").addEventListener("click",()=>{const el=$("horrorCinema");if(!document.fullscreenElement)el.requestFullscreen?.().catch(()=>{});else document.exitFullscreen?.()});
-function endRun(botLost=false,reason=""){if(!running)return;if(recordingPracticeRunId&&mode==="practice"){recordingPracticeFrameBuffer.push(makePracticeReplayFrame("death",reason||"Spike collision"));void flushPracticeReplayFrames().catch(error=>console.warn("Death frame is waiting to sync:",error?.message||error))}if(recordingLeaderboardRunId&&recordingLeaderboardRunId===activeScoreRunId){leaderboardReplayFrameBuffer.push(makeLeaderboardReplayFrame("death",reason||(botLost?"Bot collision":"Spike collision")));void flushLeaderboardReplayFrames().catch(error=>console.warn("Leaderboard death frame is waiting to sync:",error?.message||error))}const previousBest=best;if(mode==="bot"&&botLost)explodeCharacter(bot,"#ff405b");else explodeCharacter(player,profile?.avatar_explosion_color||"#ff405b");running=false;paused=false;cancelAnimationFrame(raf);if(songLevelMode&&songMedia)songMedia.pause();if(mode!=="bot"&&mode!=="quick"&&score>best){best=score;localStorage.setItem(bestKey,String(best))}$("best").textContent=best;$("start").textContent="Play again";if(mode==="bot"){const result=botLost?"You won! The bot died.":"You lost! You died.";ready(result,"Your score: "+score+" Bot score: "+botScore+". "+(score>previousBest?"New personal best!":"Play another round?"))}else if(reason)ready(reason,"Your score: "+score+". Move to the upper or lower edge to avoid the boulder.");else ready("Run over","You scored "+score+". "+(score>previousBest?"New personal best!":"Try again to beat your record."));if(document.body.classList.contains("swiper-practice-only")){const reconnectButton=$("swiperReconnectUnlock");if(reconnectButton)reconnectButton.hidden=false}if(mode==="quick"&&matchRoomId)handleQuickRunEnd();if(mode!=="community"&&mode!=="quick")sendScore()}
+function endRun(botLost=false,reason=""){if(!running)return;if(recordingPracticeRunId&&mode==="practice"){recordingPracticeFrameBuffer.push(makePracticeReplayFrame("death",reason||"Spike collision"));void flushPracticeReplayFrames().catch(error=>console.warn("Death frame is waiting to sync:",error?.message||error))}if(recordingLeaderboardRunId&&recordingLeaderboardRunId===activeScoreRunId){leaderboardReplayFrameBuffer.push(makeLeaderboardReplayFrame(botLost?"frame":"death",reason||(botLost?"Bot collision":"Spike collision")));void flushLeaderboardReplayFrames().catch(error=>console.warn("Leaderboard death frame is waiting to sync:",error?.message||error))}const previousBest=best;if(mode==="bot"&&botLost)explodeCharacter(bot,"#ff405b");else explodeCharacter(player,profile?.avatar_explosion_color||"#ff405b");running=false;paused=false;cancelAnimationFrame(raf);if(songLevelMode&&songMedia)songMedia.pause();if(mode!=="bot"&&mode!=="quick"&&score>best){best=score;localStorage.setItem(bestKey,String(best))}$("best").textContent=best;$("start").textContent="Play again";if(mode==="bot"){const result=botLost?"You won! The bot died.":"You lost! You died.";ready(result,"Your score: "+score+" Bot score: "+botScore+". "+(score>previousBest?"New personal best!":"Play another round?"))}else if(reason)ready(reason,"Your score: "+score+". Move to the upper or lower edge to avoid the boulder.");else ready("Run over","You scored "+score+". "+(score>previousBest?"New personal best!":"Try again to beat your record."));if(document.body.classList.contains("swiper-practice-only")){const reconnectButton=$("swiperReconnectUnlock");if(reconnectButton)reconnectButton.hidden=false}if(mode==="quick"&&matchRoomId)handleQuickRunEnd();if(mode!=="community"&&mode!=="quick")sendScore()}
 arena.addEventListener("pointerdown",()=>{const video=$("arenaVideo");if(!video.classList.contains("hidden")&&video.paused){video.muted=false;video.volume=1;video.play().catch(()=>{})}},{passive:true});async function pauseGame(){if(mode==="quick"&&matchRoomId)return;if(running){scoreRunPauseStartedAt=performance.now();if(activeScoreRunId){const pausedRun=await db.rpc("swiper_pause_score_run",{p_run_id:activeScoreRunId});if(pausedRun.error)console.warn("Could not pause server-owned score timer:",pausedRun.error.message)}running=false;paused=true;cancelAnimationFrame(raf);if(songLevelMode&&songMedia)songMedia.pause();$("overlayTitle").textContent="Paused";$("overlayText").textContent="Your run is waiting."; $("overlayStart").textContent="Resume";overlay.hidden=false;if($("pause"))$("pause").textContent="Resume"}else if(paused)startGame()}
 function move(direction){
   if(running&&!paused){
@@ -3021,14 +3022,18 @@ async function renderSwiperEventReplay(data,entry={}){
   meta.textContent=playerName+" · Score "+scoreValue+" · "+spikeEvents.length+" recorded spikes · "+laneEvents.length+" lane changes";
 
   const track=document.createElement("div");
-  track.className="arena swiper-replay-track";
-  track.style.cssText="position:relative;flex:0 0 auto;width:100%;height:min(325px,calc(100dvh - 250px));min-height:180px;overflow:hidden;border:1px solid #35445b;border-radius:14px;background:"+backgroundColor+";touch-action:none";
+  track.className=(arena.className||"arena")+" swiper-replay-track";
+  track.removeAttribute("id");
+  const liveArenaRect=arena.getBoundingClientRect();
+  const liveArenaStyle=getComputedStyle(arena);
+  const replayArenaHeight=Math.max(105,Math.round(liveArenaRect.height||150));
+  track.style.cssText="position:relative;flex:0 0 auto;width:100%;height:"+replayArenaHeight+"px;min-height:105px;overflow:hidden;border:1px solid #2b3547;border-radius:9px;background:"+backgroundColor+";touch-action:none";
   track.style.setProperty("background",backgroundColor,"important");
-  track.style.setProperty("height","min(325px,calc(100dvh - 250px))","important");
-  track.style.setProperty("min-height","180px","important");
+  track.style.setProperty("height",replayArenaHeight+"px","important");
+  track.style.setProperty("min-height","105px","important");
   track.style.setProperty("flex","0 0 auto","important");
-  track.style.setProperty("border-radius","10px","important");
-  track.style.setProperty("border-color","#2b3547","important");
+  track.style.setProperty("border-radius",liveArenaStyle.borderRadius||"9px","important");
+  track.style.setProperty("border-color",liveArenaStyle.borderColor||"#2b3547","important");
   let backgroundVideo=null;
   if(backgroundVideoUrl){
     backgroundVideo=document.createElement("video");
@@ -3036,7 +3041,7 @@ async function renderSwiperEventReplay(data,entry={}){
     backgroundVideo.src=backgroundVideoUrl;
     backgroundVideo.autoplay=true;backgroundVideo.loop=true;backgroundVideo.muted=true;
     backgroundVideo.playsInline=true;backgroundVideo.preload="auto";
-    backgroundVideo.style.cssText="position:absolute;z-index:0;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;pointer-events:none";
+    backgroundVideo.style.cssText="position:absolute;z-index:0;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;pointer-events:none";
   }
   const deathStyle=document.createElement("style");
   deathStyle.textContent=".swiper-replay-runner.swiper-replay-dead{animation:swiperReplayImpact .7s cubic-bezier(.15,.75,.25,1) forwards!important}@keyframes swiperReplayImpact{0%{opacity:1;transform:translate(-50%,-50%) scale(1);filter:none}32%{opacity:1;transform:translate(-50%,-50%) scale(1.3) rotate(14deg);filter:brightness(2) drop-shadow(0 0 16px #ff526b)}100%{opacity:0;transform:translate(-50%,-50%) scale(.12) rotate(95deg);filter:brightness(1.8) blur(2px)}}";
@@ -3045,7 +3050,8 @@ async function renderSwiperEventReplay(data,entry={}){
   const firstAppearance=events.find(e=>e.type==="spike"&&(e.runner_image_url||e.runner_preset||e.runner_color||e.runner_shape||e.runner_emoji))||events[0];
   const runner=document.createElement("div");
   runner.className="runner swiper-replay-runner";
-  runner.style.cssText="display:block;position:absolute;z-index:5;left:18%;top:"+startingY+"%;width:24px;height:24px;transform:translate(-50%,-50%);transition:none;pointer-events:none";
+  const livePlayerStyle=getComputedStyle(player);
+  runner.style.cssText="display:block;position:absolute;z-index:5;left:18%;top:"+startingY+"%;width:"+(livePlayerStyle.width||"24px")+";height:"+(livePlayerStyle.height||"24px")+";transform:translate(-50%,-50%);transition:none;pointer-events:none";
   runner.dataset.tag=playerName;
   runner.dataset.shape=firstAppearance.runner_shape||"square";
   const preset=firstAppearance.runner_preset||"default";
