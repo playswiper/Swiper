@@ -19,8 +19,10 @@ on conflict (user_id) do nothing;
 do $$
 begin
   if not exists (
-    select 1 from private.swiper_admin_allowlist
-    where user_id = '7d4bc46e-9e8d-42cd-b454-c83770dda897'::uuid
+    select 1
+    from private.swiper_admin_allowlist a
+    join auth.users u on u.id = a.user_id
+    where lower(u.email) = lower('mystarsnight@gmail.com')
   ) then
     raise exception 'Swiper administrator account was not found; refusing to replace admin authorization.';
   end if;
