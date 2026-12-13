@@ -229,3 +229,12 @@ The database ACLs, RLS state, Edge Function deployment states, and GitHub wiring
 - Verified the live policies include both the `auth.uid()` ownership predicate and the JWT `is_anonymous = false` check.
 - Applied live as migration `deny_anonymous_swipe_reports`; repository migration: [20261213162617_deny_anonymous_swipe_reports.sql](../migrations/20261213162617_deny_anonymous_swipe_reports.sql).
 - Public admin announcements and update logs remain publicly readable by design; the Advisor's anonymous-access notices for those public read features are not treated as private-data leaks.
+
+
+## Follow-up hardening — 2026-12-13 (inventory equipment concurrency)
+
+- Added a per-user transaction-scoped advisory lock to `swiper_orb_equip` and `swiper_shop_equip_item`.
+- This serializes equipment mutations for one account, preventing overlapping requests from racing slot selection or category replacement. Locks are released automatically at transaction end.
+- Preserved the existing account ownership checks, anonymous-session rejection, orb trade-reservation check, six-slot limit, and item-category behavior.
+- Verified both functions contain the lock, retain fixed empty `search_path`, remain executable by authenticated users, and are not executable by anon.
+- Live migration: [20261213173000_serialize_inventory_equipment_updates.sql](../migrations/20261213173000_serialize_inventory_equipment_updates.sql).
