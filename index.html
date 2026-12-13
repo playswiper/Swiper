@@ -1808,7 +1808,36 @@ let pointerStart=null;
 arena.addEventListener("pointerdown",e=>{if(!running||paused)return;pointerStart={x:e.clientX,y:e.clientY,id:e.pointerId};try{arena.setPointerCapture(e.pointerId)}catch(err){}});
 arena.addEventListener("pointerup",e=>{if(!running||paused||!pointerStart)return;const dy=e.clientY-pointerStart.y,dx=e.clientX-pointerStart.x,start=pointerStart;pointerStart=null;if(Math.abs(dy)>=18&&Math.abs(dy)>Math.abs(dx)*0.8){const distance=Math.abs(dy);betaLastSwipeDistance=distance;betaLastSwipeAt=performance.now();betaShowSwipe(distance,dy<0?"UP":"DOWN");move(dy<0?-1:1)}});
 arena.addEventListener("pointercancel",()=>{pointerStart=null});
-window.addEventListener("keydown",e=>{const target=e.target;const typing=target instanceof HTMLElement&&(target.isContentEditable||["INPUT","TEXTAREA","SELECT"].includes(target.tagName));if(typing)return;if(["ArrowUp","ArrowDown","w","W","s","S"].includes(e.key)){e.preventDefault();move(e.key==="ArrowUp"||e.key==="w"||e.key==="W"?-1:1)}if(e.key===" "){e.preventDefault();if(!running&&!paused)startGame();else pauseGame()}});
+window.addEventListener("keydown",e=>{
+ const target=e.target;
+ const typing=target instanceof HTMLElement&&(target.isContentEditable||["INPUT","TEXTAREA","SELECT"].includes(target.tagName));
+ if(typing)return;
+ const laneKey=["ArrowUp","ArrowDown","w","W","s","S"].includes(e.key);
+ const smallScreen=window.innerWidth<=760;
+ if(screen!=="game"){
+  if(smallScreen&&(e.key==="ArrowUp"||e.key==="ArrowDown")){
+   let node=target instanceof HTMLElement?target:null;
+   let scroller=null;
+   while(node&&node!==document.body){
+    const style=getComputedStyle(node);
+    if((style.overflowY==="auto"||style.overflowY==="scroll")&&node.scrollHeight>node.clientHeight+2){scroller=node;break}
+    node=node.parentElement;
+   }
+   if(scroller){
+    const before=scroller.scrollTop;
+    scroller.scrollTop+=e.key==="ArrowDown"?Math.max(36,Math.round(scroller.clientHeight*.65)):-Math.max(36,Math.round(scroller.clientHeight*.65));
+    if(scroller.scrollTop!==before)e.preventDefault();
+   }else if(document.documentElement.scrollHeight>window.innerHeight+2){
+    const before=window.scrollY;
+    window.scrollBy({top:e.key==="ArrowDown"?Math.max(40,Math.round(window.innerHeight*.65)):-Math.max(40,Math.round(window.innerHeight*.65)),behavior:"auto"});
+    if(window.scrollY!==before)e.preventDefault();
+   }
+  }
+  return;
+ }
+ if(laneKey){e.preventDefault();move(e.key==="ArrowUp"||e.key==="w"||e.key==="W"?-1:1)}
+ if(e.key===" "){e.preventDefault();if(!running&&!paused)startGame();else pauseGame()}
+});
 
 let smokeCover=null,matchStartedAt=0,matchTimer=null,matchPoll=null,matchRoomId=null,quickGameStarted=false,quickSubmitted=false,quickSubmitFailed=false,quickFinished=false,quickLeaderboardSubmitted=false,challengeAutoJoining=false,lastAutoChallengeRoom=null,lastChallengeCheck=0,quickMatchStartMs=0,quickSpawnIndex=0,quickNextSpawnAt=0,quickRngState=1,matchWatchdog=null,quickPlayMicStream=null,quickPlayMicBusy=false,quickServerScore=0;
 function stopMatch(){if(matchTimer){clearInterval(matchTimer);matchTimer=null}if(matchWatchdog){clearTimeout(matchWatchdog);matchWatchdog=null}}
@@ -4713,7 +4742,30 @@ async function get(path){const r=await fetch(U+'/rest/v1/'+path,{headers:H});if(
 async function post(path,data){const r=await fetch(U+'/rest/v1/'+path,{method:'POST',headers:H,body:JSON.stringify(data)});if(!r.ok)throw new Error((await r.text()).slice(0,160)||'Request failed')}
 async function api(path){const r=await fetch(A+path+(path.includes('?')?'&':'?')+'app_name='+APP);if(!r.ok)throw new Error('Audius unavailable ('+r.status+')');const j=await r.json();return j.data||[]}
 function norm(t){return {provider_track_id:String(t.id),title:t.title||'Untitled',artist:t.user?.name||'Unknown artist',artwork_url:typeof t.artwork==='string'?t.artwork:(t.artwork?.['480x480']||t.artwork?.['150x150']||''),duration_seconds:Math.max(1,Math.round(Number(t.duration)||180))}}
-async function register(t,activate=false){const x=norm(t),{data:{session}}=await db.auth.getSession();if(!session?.access_token)throw new Error("Sign in to initialize the radio station.");const r=await fetch(U+'/functions/v1/swiper-radio-register-track',{method:'POST',headers:{apikey:K,Authorization:"Bearer "+session.access_token,'Content-Type':'application/json'},body:JSON.stringify({provider_track_id:x.provider_track_id,activate})}),result=await r.json().catch(()=>null);if(!r.ok||!result?.id)throw new Error(result?.error||'Could not add track to station');return {...x,id:result.id}}
+async function register(t,activate=false,knownSession=null){
+ const x=norm(t),auth=window.__swiperSupabaseClient||db;
+ let session=knownSession;
+ if(!session){
+  const current=await auth.auth.getSession();
+  if(current.error)throw current.error;
+  session=current.data?.session;
+ }
+ if(!session?.access_token)throw new Error("Sign in to initialize the radio station.");
+ const send=token=>fetch(U+'/functions/v1/swiper-radio-register-track',{
+  method:'POST',
+  headers:{apikey:K,Authorization:"Bearer "+token,'Content-Type':'application/json'},
+  body:JSON.stringify({provider_track_id:x.provider_track_id,activate})
+ });
+ let response=await send(session.access_token);
+ if(response.status===401){
+  const refreshed=await auth.auth.refreshSession();
+  if(refreshed.error||!refreshed.data?.session?.access_token)throw new Error("Your sign-in session expired. Sign in again and retry.");
+  response=await send(refreshed.data.session.access_token);
+ }
+ const result=await response.json().catch(()=>null);
+ if(!response.ok||!result?.id)throw new Error(result?.error||'Could not add track to station ('+response.status+').');
+ return {...x,id:result.id};
+}
 async function bootstrap(){if(booting)return;booting=true;try{const st=await get('radio_station?select=current_track_id&id=eq.1');if(st[0]?.current_track_id)return;const {data:{session}}=await db.auth.getSession();if(!session?.access_token||session.user?.is_anonymous===true)return;let list=await api('/tracks/trending?time=week&limit=30');if(!list.length)list=await api('/tracks/trending?limit=30');let first=null;for(const t of list){try{const saved=await register(t,!first);if(!first)first=saved}catch(e){console.warn(e)}}}finally{booting=false}}
 let radioStage=0;
 function syncMiniControls(){const play=$('swiperRadioMiniPlay'),skip=$('swiperRadioMiniSkip');if(play){play.textContent=playing?'Ⅱ':'▶';play.setAttribute('aria-label',playing?'Pause radio':'Play radio');play.title=playing?'Pause radio':'Play radio'}if(skip){skip.disabled=$('swiperRadioSkip').disabled;skip.setAttribute('aria-label',$('swiperRadioSkip').textContent||'Skip current song')}const dock=$('swiperRadioMiniControls');if(dock)dock.classList.toggle('playing',playing)}
@@ -4752,14 +4804,33 @@ function renderResults(append=false){
  const loadMore=$('swiperRadioLoadMore');if(loadMore)loadMore.hidden=lastBatch.length<PAGE;
 }
 async function searchSongs(q,more=false,requestToken=null){q=q.trim();if(!q){searchResults=[];$('swiperRadioSearchResults').replaceChildren();$('swiperRadioLoadMore').hidden=true;return}if(!more){searchQuery=q;searchOffset=0;searchResults=[];const host=$('swiperRadioSearchResults');if(host){const searching=document.createElement('small');searching.textContent='Searching…';host.replaceChildren(searching)}}const token=requestToken??++searchToken;status('Searching songs…');try{const batch=await api('/tracks/search?query='+encodeURIComponent(searchQuery)+'&limit='+PAGE+'&offset='+searchOffset);if(token!==searchToken)return;lastBatch=batch;searchResults=more?searchResults.concat(batch):batch;searchOffset+=batch.length;renderResults(more);status(searchResults.length?'':'No matching songs')}catch(e){if(token===searchToken)status(e.message)}}
-async function addSearchTrack(id){const raw=searchResults.find(t=>String(t.id)===String(id));if(!raw)return;const auth=window.__swiperSupabaseClient;if(!auth){status('Sign in to request a song.');return}const button=$('swiperRadioSearchResults')?.querySelector('[data-radio-add="'+CSS.escape(String(id))+'"]');if(button?.disabled)return;if(button){button.disabled=true;button.textContent='Adding to queue…'}try{let {data:{session},error:sessionError}=await auth.auth.getSession();if(sessionError)throw sessionError;if(!session?.user||session.user.is_anonymous||session.user.app_metadata?.provider==='anonymous'||session.user.app_metadata?.providers?.includes('anonymous'))throw new Error('Sign in with a registered account to request songs.');if(!session.access_token)throw new Error('Your sign-in session expired. Sign in again and retry.');status('Checking song and adding it to the queue…');const saved=await register(raw);let response=await auth.rpc('radio_request_track',{p_track_id:saved.id});if(response.error&&/jwt|token|expired/i.test(response.error.message||'')){const refreshed=await auth.auth.refreshSession();if(refreshed.error||!refreshed.data?.session)throw new Error('Your sign-in session expired. Sign in again and retry.');response=await auth.rpc('radio_request_track',{p_track_id:saved.id})}if(response.error)throw response.error;const result=typeof response.data==='string'?JSON.parse(response.data):response.data;const remainingPoints=parseSwiperWalletPoints(result?.points_remaining??0);applySwiperWalletBalance(remainingPoints,user?.id||null);status('Added to radio queue: '+(result?.track_title||raw.title||'Song')+' · 750 coins · '+remainingPoints.toLocaleString()+' coins left');if(button){button.textContent='Queued ✓';button.disabled=true}}catch(e){status(e.message||'Could not request this song.');if(button){button.disabled=false;button.textContent='Request - 750 coins'}}}
+async function addSearchTrack(id){const raw=searchResults.find(t=>String(t.id)===String(id));if(!raw)return;const auth=window.__swiperSupabaseClient;if(!auth){status('Sign in to request a song.');return}const button=$('swiperRadioSearchResults')?.querySelector('[data-radio-add="'+CSS.escape(String(id))+'"]');if(button?.disabled)return;if(button){button.disabled=true;button.textContent='Adding to queue…'}try{let {data:{session},error:sessionError}=await auth.auth.getSession();if(sessionError)throw sessionError;if(!session?.user||session.user.is_anonymous||session.user.app_metadata?.provider==='anonymous'||session.user.app_metadata?.providers?.includes('anonymous'))throw new Error('Sign in with a registered account to request songs.');if(!session.access_token)throw new Error('Your sign-in session expired. Sign in again and retry.');status('Checking song and adding it to the queue…');const saved=await register(raw,false,session);let response=await auth.rpc('radio_request_track',{p_track_id:saved.id});if(response.error&&/jwt|token|expired/i.test(response.error.message||'')){const refreshed=await auth.auth.refreshSession();if(refreshed.error||!refreshed.data?.session)throw new Error('Your sign-in session expired. Sign in again and retry.');response=await auth.rpc('radio_request_track',{p_track_id:saved.id})}if(response.error)throw response.error;const result=typeof response.data==='string'?JSON.parse(response.data):response.data;const remainingPoints=parseSwiperWalletPoints(result?.points_remaining??0);applySwiperWalletBalance(remainingPoints,user?.id||null);status('Added to radio queue: '+(result?.track_title||raw.title||'Song')+' · 750 coins · '+remainingPoints.toLocaleString()+' coins left');if(button){button.textContent='Queued ✓';button.disabled=true}}catch(e){status(e.message||'Could not request this song.');if(button){button.disabled=false;button.textContent='Request - 750 coins'}}}
 $('swiperRadioLauncher').addEventListener('click',()=>{const mini=$('swiperRadioMiniControls');if(mini.classList.contains('image-only')){mini.classList.remove('image-only');setMiniExpanded(true)}else setMiniExpanded(!mini.classList.contains('expanded'))});
 $('swiperRadioMiniPlay').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();$('swiperRadioPlay').click()});
 $('swiperRadioMiniSkip').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();$('swiperRadioSkip').click()});
 $('swiperRadioMiniExpand').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();openPanel()});
-const requestScreen=$('swiperRadioRequestScreen'),requestSearch=$('swiperRadioSearch'),requestSearchHost=$('swiperRadioRequestSearchHost'),requestSearchParent=requestSearch?.parentNode,requestSearchNext=requestSearch?.nextSibling;
-function openSongRequest(){if(!requestScreen||!requestSearch||!requestSearchHost)return;closePanel();requestScreen.hidden=false;requestSearchHost.appendChild(requestSearch);document.body.style.overflow='hidden';setTimeout(()=>$('swiperRadioSearchInput')?.focus(),100)}
-function closeSongRequest(){if(!requestScreen)return;requestScreen.hidden=true;if(requestSearchParent)requestSearchParent.insertBefore(requestSearch,requestSearchNext&&requestSearchNext.parentNode===requestSearchParent?requestSearchNext:null);document.body.style.overflow=''}
+const requestScreen=$('swiperRadioRequestScreen'),requestSearch=$('swiperRadioSearch'),requestSearchHost=$('swiperRadioRequestSearchHost'),requestStatus=$('swiperRadioStatus'),requestSearchParent=requestSearch?.parentNode,requestStatusParent=requestStatus?.parentNode,requestSearchNext=requestSearch?.nextSibling,requestStatusNext=requestStatus?.nextSibling;
+let requestPreviousBodyOverflow='',requestPreviousHtmlOverflow='';
+function openSongRequest(){
+ if(!requestScreen||!requestSearch||!requestSearchHost||!requestStatus)return;
+ closePanel();
+ requestPreviousBodyOverflow=document.body.style.overflow;
+ requestPreviousHtmlOverflow=document.documentElement.style.overflow;
+ requestScreen.hidden=false;
+ requestSearchHost.append(requestSearch,requestStatus);
+ requestStatus.style.display='block';
+ document.body.style.overflow='hidden';
+ document.documentElement.style.overflow='hidden';
+ setTimeout(()=>$('swiperRadioSearchInput')?.focus(),100);
+}
+function closeSongRequest(){
+ if(!requestScreen)return;
+ requestScreen.hidden=true;
+ if(requestStatusParent)requestStatusParent.insertBefore(requestStatus,requestStatusNext&&requestStatusNext.parentNode===requestStatusParent?requestStatusNext:null);
+ if(requestSearchParent)requestSearchParent.insertBefore(requestSearch,requestStatus&&requestStatus.parentNode===requestSearchParent?requestStatus:(requestSearchNext&&requestSearchNext.parentNode===requestSearchParent?requestSearchNext:null));
+ document.body.style.overflow=requestPreviousBodyOverflow;
+ document.documentElement.style.overflow=requestPreviousHtmlOverflow;
+}
 $('swiperRadioMiniQueue').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();openSongRequest()});
 $('swiperRadioRequestClose').addEventListener('click',closeSongRequest);
 requestScreen.addEventListener('click',e=>{if(e.target===requestScreen)closeSongRequest()});
@@ -5757,6 +5828,25 @@ body.swiper-offline-mode .layout.view-game>main>.arena {
     gap:6px!important;
   }
   .layout.view-game #arena { border-radius:0!important; }
+}
+</style>
+
+<style id="swiper-radio-request-and-small-keyboard-scroll">
+#swiperRadioRequestScreen #swiperRadioStatus{
+ display:block!important;position:relative!important;min-height:30px!important;
+ margin:14px auto 0!important;padding:10px 12px!important;
+ max-width:760px!important;border:1px solid #344154!important;
+ border-radius:11px!important;background:#0c131d!important;
+ color:#c6d2e1!important;text-align:left!important;font:600 12px/1.45 "Fredoka",sans-serif!important;
+}
+#swiperRadioRequestScreen #swiperRadioSearchResults{
+ display:grid!important;gap:8px!important;max-height:none!important;
+ overflow:visible!important;overscroll-behavior:contain!important;
+}
+#swiperRadioRequestScreen #swiperRadioLoadMore{min-height:46px!important}
+@media(max-width:760px){
+ #swiperRadioRequestScreen{overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch}
+ #swiperRadioRequestScreen #swiperRadioSearchInput{position:sticky;top:0;z-index:2}
 }
 </style>
 </body>
