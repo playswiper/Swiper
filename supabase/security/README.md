@@ -68,7 +68,7 @@ This prevents direct REST inserts and arbitrary client-supplied score values. It
 ### Security
 
 - 0 public SECURITY DEFINER functions executable by `anon`.
-- 71 SECURITY DEFINER RPCs remain executable by `authenticated` in the latest scan. These are application RPCs; their access checks must continue to be reviewed individually. Do not mass-revoke them because matchmaking, chat, calls, profiles, moderation, shop, and trades depend on them.
+- 70 SECURITY DEFINER RPCs remain executable by `authenticated` in the latest scan. These are application RPCs; their access checks must continue to be reviewed individually. Do not mass-revoke them because matchmaking, chat, calls, profiles, moderation, shop, and trades depend on them.
 - Anonymous-access policy notices remain for intentionally public-read features and any guest-enabled tables. The cron extension tables no longer grant browser-role privileges.
 - Leaked Password Protection remains disabled because Supabase lists it as Pro Plan and above. A browser-side Have I Been Pwned check is now present, but it is not equivalent to Supabase Auth's server-enforced leaked-password protection.
 
@@ -213,7 +213,7 @@ The database ACLs, RLS state, Edge Function deployment states, and GitHub wiring
 
 ## Follow-up hardening — 2026-12-13 (SECURITY DEFINER authorization review)
 
-- Re-reviewed the live public-schema SECURITY DEFINER RPC surface: 71 functions are executable by `authenticated`; six replay-read RPCs are also intentionally executable by `anon`. All 71 have an explicitly pinned `search_path`.
+- Re-reviewed the live public-schema SECURITY DEFINER RPC surface: 70 functions are executable by `authenticated`; six replay-read RPCs are also intentionally executable by `anon`. All 71 have an explicitly pinned `search_path`.
 - The six anonymous replay endpoints remain read-only and are scoped to published Practice replays, public leaderboard score replays, or match replays that have a public Quick Play score / participant relationship. They are not score-write or moderation endpoints.
 - Fixed a gap where Online Lobby RPCs bypassed the direct-table RLS restrictions: `swipe_lobby_create()`, `swipe_lobby_join()`, and `swipe_lobby_list()` now reject anonymous Auth sessions. Guest Quick Play remains separate and available through its dedicated matchmaking flow.
 - Fixed `swipe_update_match_lane()` so it verifies that the caller is a player in the target room before invoking server-side collision processing. Previously, a signed-in user who was not in a room could trigger that processing by supplying a room ID.
@@ -258,7 +258,7 @@ The database ACLs, RLS state, Edge Function deployment states, and GitHub wiring
 - The remaining anonymous-access advisor findings are intentional or require separate review: cron schema policies are not exposed to browser roles; public announcement and update-log reads are public content; the swipe-user-title policies already include ownership/admin checks and reject anonymous JWTs.
 - The six anonymous replay-read SECURITY DEFINER RPCs are intentionally used for public replay viewing. Do not revoke them without changing that feature's access model.
 - Seven RLS-enabled/no-policy tables remain default-deny, with browser table privileges absent. These include replay event/frame storage and private administrative/operational tables; no blanket policies were added.
-- Supabase still reports 71 authenticated-callable SECURITY DEFINER functions. They require per-function caller/ownership validation; revoking them in bulk would break active gameplay, chat, shop, calls, and replay workflows.
+- Supabase still reports 70 authenticated-callable SECURITY DEFINER functions. They require per-function caller/ownership validation; revoking them in bulk would break active gameplay, chat, shop, calls, and replay workflows.
 - The unused-index advisor currently reports many indexes as unused. They were not dropped: this is a live feature-heavy application, and advisor usage counters can reset or fail to reflect infrequent but important paths. Remove only after workload/retention review.
 - Leaked Password Protection remains plan-limited. The client-side Have I Been Pwned check is only a defense-in-depth deterrent, not a server-side replacement.
 
@@ -267,3 +267,11 @@ The database ACLs, RLS state, Edge Function deployment states, and GitHub wiring
 
 - Revoked browser execution on `public.swiper_trade_cleanup_expired()`. It was a SECURITY DEFINER maintenance wrapper callable by any registered account, but no client call is needed: the active postgres-owned `swiper-expire-trades` cron job runs `swiper_private.expire_trades()` every minute directly.
 - Kept the cron job unchanged and active. The live migration verifies both that browser execution is revoked and that the scheduled database job still exists and is active.
+
+
+## Additional RPC hardening — 2026-12-13 (anonymous account checks)
+
+- Added explicit anonymous-Auth rejection to `swipe_ack_login_message()` and `swipe_cleanup_challenges()`. Both functions already scoped changes to the caller's own profile/challenge rows, but anonymous Auth sessions inherit the Postgres `authenticated` role; the explicit JWT check now makes the account requirement unambiguous.
+- Verified live: both functions still allow registered authenticated users, deny `anon` role execution, and contain the anonymous-session guard.
+- Applied live as migration `restrict_anonymous_login_ack_and_challenge_cleanup`; repository migration: [20261213190000_restrict_anonymous_login_ack_and_challenge_cleanup.sql](../migrations/20261213190000_restrict_anonymous_login_ack_and_challenge_cleanup.sql).
+- Continued review of the remaining authenticated SECURITY DEFINER functions found that guest Quick Play and guest match-room status/heartbeat are intentional; those were not disabled. The six anonymous replay-read functions also remain intentionally public. The remaining Advisor count is not a count of confirmed vulnerabilities.
