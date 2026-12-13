@@ -3654,6 +3654,8 @@ showScreen("menu");
     try{window.crypto.getRandomValues(bytes)}catch(e){for(let i=0;i<7;i++)bytes[i]=Math.floor(Math.random()*256)}
     return Array.from(bytes,b=>alphabet[b%alphabet.length]).join("");
   }
+  const loadingStartedAt=Date.now();
+  const minimumLoadingMs=1800;
   let finished=false,attempt=0,activeScript=null,recoveryShown=false,practiceSelected=false,retryTimer=null;
   // Use the explicit browser UMD bundle first. Do not load esm.sh here:
   // this loader creates classic script tags and needs window.supabase, not ESM exports.
@@ -3789,8 +3791,12 @@ showScreen("menu");
       recoveryShown=false;
       const loading=document.getElementById("swiperLoading");
       if(loading){
-        loading.classList.add("fade-out");
-        setTimeout(()=>loading.remove(),700);
+        const remaining=Math.max(0,minimumLoadingMs-(Date.now()-loadingStartedAt));
+        setTimeout(()=>{
+          if(!loading.isConnected)return;
+          loading.classList.add("fade-out");
+          setTimeout(()=>loading.remove(),700);
+        },remaining);
       }
       if(retryTimer){clearTimeout(retryTimer);retryTimer=null}
       document.getElementById("swiperPracticeOnlyRecovery")?.remove();
