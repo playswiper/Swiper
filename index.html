@@ -1443,7 +1443,7 @@ body.playing-fullscreen .layout.view-game #laneControlButtons .lane-control{
  <p>I live in the USA and love coding, and Swiper is a project I have put a lot of time, creativity, and effort into. I build and maintain the game myself, work on new features, improve the experience, and spend time tracking down bugs and fixing issues so players can keep enjoying it.</p>
  <p>Keeping a browser game running and improving takes ongoing time and work. If you enjoy playing Swiper and would like to help me continue developing it, please consider making a donation. Your support helps encourage future updates, improvements, and new ideas for the game.</p>
  <p>Donations are completely optional. Whether you donate or simply play and share Swiper, I genuinely appreciate you being here. Thank you for supporting my independent project!</p>
- <a class="swiper-donation-button" href="https://ko-fi.com/s/2f893de61f" target="_blank" rel="noopener noreferrer">Donate to Swiper</a>
+ <a class="swiper-donation-button" href="#membership" data-swiper-open-membership>Donate to Swiper</a>
  <p class="swiper-donation-note">Thank you for helping keep Swiper growing.</p>
 </section>
 <div id="swiperLegacyShopHidden" hidden><section id="shopDollarPanel" class="shop-tab-panel" hidden>
@@ -5307,6 +5307,82 @@ body.swiper-blake-credit-open> :not(#swiperBlakeCredit){filter:blur(5px);pointer
 </script>
 
 <div id="swiperConfirmModal" class="swiper-confirm-modal" hidden role="dialog" aria-modal="true" aria-labelledby="swiperConfirmTitle"><div class="swiper-confirm-card"><div class="swiper-confirm-kicker">SWIPER</div><h2 id="swiperConfirmTitle">Confirm</h2><p id="swiperConfirmMessage"></p><div class="swiper-confirm-actions"><button id="swiperConfirmNo" class="secondary" type="button">No</button><button id="swiperConfirmYes" class="primary" type="button">Yes</button></div></div></div>
+
+<style id="swiper-donation-popup-and-small-home-scroll">
+/* The homepage stays fixed on larger screens; compact screens can scroll naturally. */
+@media (max-width: 760px) {
+  html:has(body.screen-menu) { height:auto; min-height:100%; overflow-x:hidden; overflow-y:auto; }
+  body.screen-menu { height:auto!important; min-height:100svh; overflow-x:hidden!important; overflow-y:auto!important; }
+  body.screen-menu .wrap { height:auto!important; min-height:100svh!important; overflow:visible!important; justify-content:flex-start!important; }
+  body.screen-menu #mainMenu { flex:0 0 auto!important; min-height:100svh!important; height:auto!important; justify-content:center!important; padding-block:24px!important; }
+}
+#swiperDonationPopup {
+  position:fixed; inset:0; z-index:100900; display:grid; place-items:center;
+  padding:18px; background:#05070be8; backdrop-filter:blur(9px);
+}
+#swiperDonationPopup[hidden] { display:none!important; }
+.swiper-donation-popup-card {
+  width:min(440px,100%); padding:clamp(22px,5vw,32px);
+  border:1px solid #35445b; border-radius:21px; background:#111722;
+  color:#f4f7ff; text-align:center; box-shadow:0 28px 90px #000b;
+}
+.swiper-donation-popup-card h2 { margin:0 0 10px; font:700 clamp(25px,6vw,32px) Fredoka,sans-serif; }
+.swiper-donation-popup-card p { margin:0 auto 18px; max-width:350px; color:#aab5c5; font:400 15px/1.55 Fredoka,sans-serif; }
+.swiper-donation-popup-actions { display:grid; gap:9px; }
+.swiper-donation-popup-actions button { width:100%; min-height:47px; border:1px solid #465367; border-radius:12px; background:#263142; color:#fff; font:700 15px Fredoka,sans-serif; }
+.swiper-donation-popup-actions .primary { background:#343f51!important; border-color:#68788d; }
+@media(prefers-reduced-motion:no-preference) {
+  .swiper-donation-popup-card { animation:swiperDonationPopupIn .28s ease-out both; }
+  @keyframes swiperDonationPopupIn { from{opacity:0;transform:translateY(10px) scale(.98)} to{opacity:1;transform:none} }
+}
+</style>
+<div id="swiperDonationPopup" hidden role="dialog" aria-modal="true" aria-labelledby="swiperDonationPopupTitle">
+  <div class="swiper-donation-popup-card">
+    <h2 id="swiperDonationPopupTitle">Support Swiper</h2>
+    <p>I'm 10, and I love coding. I created Swiper and work hard to build new features, improve the game, and fix bugs. If you enjoy playing, you can support the project through its membership page. Donations are completely optional.</p>
+    <div class="swiper-donation-popup-actions">
+      <button class="primary" type="button" data-swiper-open-membership>View Membership</button>
+      <button type="button" id="swiperDonationPopupClose">Maybe later</button>
+    </div>
+  </div>
+</div>
+<script id="swiper-donation-popup-controller">
+(function(){
+  const popup=document.getElementById("swiperDonationPopup");
+  const close=document.getElementById("swiperDonationPopupClose");
+  if(!popup||popup.dataset.ready==="1") return;
+  popup.dataset.ready="1";
+  const storageKey="swiper_donation_popup_last_seen_v1";
+  const interval=15*60*1000;
+  let firstEligibleAt=Date.now()+30000;
+  function hide(){ popup.hidden=true; }
+  function openMembership(){
+    hide();
+    if(typeof showScreen==="function") showScreen("membership");
+    else if(document.getElementById("menuMembership")) document.getElementById("menuMembership").click();
+  }
+  document.addEventListener("click",function(event){
+    const link=event.target.closest("[data-swiper-open-membership]");
+    if(!link) return;
+    event.preventDefault();
+    openMembership();
+  });
+  close?.addEventListener("click",hide);
+  popup.addEventListener("click",event=>{if(event.target===popup) hide();});
+  document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!popup.hidden) hide();});
+  function check(){
+    if(document.hidden||!document.body.classList.contains("screen-menu")||!popup.hidden) return;
+    const now=Date.now();
+    let last=0;
+    try{last=Number(localStorage.getItem(storageKey))||0;}catch(_){}
+    if(now<firstEligibleAt||now-last<interval) return;
+    try{localStorage.setItem(storageKey,String(now));}catch(_){}
+    popup.hidden=false;
+  }
+  window.setInterval(check,15000);
+  window.addEventListener("pageshow",check);
+})();
+</script>
 </body></html>
 
 <style id="swiper-radio-mini-final-layout">
