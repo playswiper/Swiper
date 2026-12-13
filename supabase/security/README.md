@@ -12,7 +12,7 @@ Repository: `playswiper/Swiper`
 - No public-schema `SECURITY DEFINER` function is executable by the `anon` role.
 - Sensitive profile columns (moderation details, block lists, login-message state, and reward-unlock flags) are no longer selectable directly by signed-in clients. Public profile fields remain selectable. Profile writes are column-scoped: clients can create their own basic profile and edit safe display/avatar fields, but cannot directly set verification, moderation, score, reward, avatar effects, or avatar presets. Tomato/crown presets remain behind the database RPC that checks the unlock flag and current #1 leaderboard position.
 - Private profile state, including chat-rules acceptance, is returned through the caller-scoped `swipe_my_profile_private_state()` RPC.
-- Admin moderation, admin search, and verification RPCs require the non-anonymous admin identity `mystarsnight@gmail.com`.
+- Admin moderation, admin search, and verification RPCs require the non-anonymous account in the private UUID allowlist; authorization no longer depends on an email claim.
 - Client roles cannot add, edit, or delete moderator badges or shop-catalog rows.
 - Multiplayer room-player table writes are not granted to client roles; stale direct insert/update policies were removed so match state changes stay behind scoped RPCs.
 - The public outage-status endpoint is now a SECURITY INVOKER wrapper around an aggregate-only implementation in the non-exposed `private` schema.
@@ -57,7 +57,7 @@ This prevents direct REST inserts and arbitrary client-supplied score values. It
 
 ### GitHub changes
 
-- Signup UI minimum raised from 6 to 8 characters. This is client-side validation only; the project's server-side Auth password-length setting was not changed through the available project controls.
+- Signup UI minimum is 12 characters with upper/lowercase, digit, and symbol requirements; breached-password screening is also performed in the browser before signup. This is client-side validation only; the project's server-side Auth password-length setting was not changed through the available project controls.
 - Chat-rules acceptance reads through the private-state RPC.
 - Radio registration requires a registered account for the one-time station bootstrap; paid song requests and skip votes remain separately enforced.
 - Direct voice signaling uses private Realtime channels with database policies that check active conversation membership or match-room membership.
@@ -68,9 +68,9 @@ This prevents direct REST inserts and arbitrary client-supplied score values. It
 ### Security
 
 - 0 public SECURITY DEFINER functions executable by `anon`.
-- 57 SECURITY DEFINER RPCs remain executable by `authenticated`. These are application RPCs; their access checks must continue to be reviewed individually. Do not mass-revoke them because matchmaking, chat, calls, profiles, moderation, shop, and trades depend on them.
-- Anonymous-access policy notices remain for guest-play and intentionally public-read features, plus the two `cron` extension tables. These need feature-by-feature review rather than blanket removal.
-- Leaked Password Protection remains disabled because Supabase lists it as Pro Plan and above. The 8-character signup check is not a substitute for Have I Been Pwned password screening.
+- 71 SECURITY DEFINER RPCs remain executable by `authenticated` in the latest scan. These are application RPCs; their access checks must continue to be reviewed individually. Do not mass-revoke them because matchmaking, chat, calls, profiles, moderation, shop, and trades depend on them.
+- Anonymous-access policy notices remain for intentionally public-read features and any guest-enabled tables. The cron extension tables no longer grant browser-role privileges.
+- Leaked Password Protection remains disabled because Supabase lists it as Pro Plan and above. A browser-side Have I Been Pwned check is now present, but it is not equivalent to Supabase Auth's server-enforced leaked-password protection.
 
 ### Performance
 
@@ -118,7 +118,7 @@ The database ACLs, RLS state, Edge Function deployment states, and GitHub wiring
 
 ### Password policy limitation
 
-- New password signups now receive a stronger client-side minimum (12 characters with upper/lowercase, digit, and symbol). This is not server-side enforcement and can be bypassed by calling Auth directly.
+- New password signups and password changes require 12 characters with upper/lowercase, digit, and symbol. This is client-side validation and can be bypassed by calling Auth directly.
 - Supabase leaked-password protection uses Have I Been Pwned screening and is plan-gated to Pro and above. It remains disabled on this project; enable it in Auth settings after upgrading. A true server-side password strength policy must also be configured in Auth settings or an Auth hook; do not treat the client validation as a security boundary.
 
 ### Performance
@@ -135,7 +135,7 @@ The database ACLs, RLS state, Edge Function deployment states, and GitHub wiring
 
 - Reviewed the live trade lifecycle RPCs: request/response/cancel are participant-scoped; offer updates lock the trade and inventory rows, reserve only available quantities, and confirmation requires both participants, both offers, deterministic inventory locks, and revalidation before atomic transfer.
 - Reviewed shop purchase flows: registered-account checks, server-owned prices/catalog, wallet row locks, ownership checks, and transaction ledger writes are performed inside the database transaction.
-- Reviewed moderation: privileged moderation RPCs check the non-anonymous admin email claim; moderator table policies check moderator-badge membership.
+- Reviewed moderation: privileged moderation RPCs check the non-anonymous account in the private UUID allowlist; moderator table policies check moderator-badge membership.
 - Reviewed matchmaking/room status: player membership is checked for status, heartbeat, lane updates, and score submission; matchmaking uses transaction-scoped advisory locks to prevent duplicate simultaneous seats.
 - Revoked browser execution of the unused match-attack RPC after finding that it allowed unlimited effects without perk/cooldown validation.
 
@@ -161,3 +161,36 @@ The database ACLs, RLS state, Edge Function deployment states, and GitHub wiring
 - Leaked Password Protection remains disabled because the required Supabase plan upgrade has an ongoing cost that the project is not taking on.
 - This is a documented, accepted limitation—not an enabled control. Users should use unique passwords and avoid reusing passwords exposed in other breaches.
 - Client-side password-strength checks are not a substitute for server-side Auth enforcement or Have I Been Pwned screening.
+
+
+## Follow-up hardening — 2026-12-13 (continued)
+
+### Free breached-password screening
+
+- The GitHub-hosted Swiper client now checks new password signups, generated passwords used for passkey-account creation, and password changes against Have I Been Pwned's free Pwned Passwords range API.
+- The password is SHA-1 hashed locally; only the first five hexadecimal hash characters are sent. The full hash suffix is compared locally against the returned range. The raw password and full hash are never sent to HIBP.
+- Requests use the API's Add-Padding header, no credentials, no referrer, and no-store caching. The check runs only after the user finishes entering the password, not on every keystroke.
+- A password found in the corpus is rejected. If the service is unavailable or times out, signup/password change is stopped with a retry message rather than silently skipping the check.
+- Password sign-in is not blocked for existing users. The check is a client-side deterrent only: a modified client or direct Auth API request can bypass it. Supabase's built-in server-side Leaked Password Protection remains disabled because its Pro-plan cost is not being accepted.
+
+### Admin identity
+
+- Replaced email-claim authorization with a private `private.swiper_admin_allowlist` table keyed by the administrator's Auth user UUID.
+- Added `private.is_swiper_admin()`, a fixed-search-path SECURITY DEFINER helper that returns only a boolean and checks the non-anonymous Auth user against the private allowlist.
+- Updated admin moderation, admin search, username-based moderation, verification protection, and verification RPCs to use the helper.
+- Updated title-award, user-title, and admin-announcement RLS policies to use the same helper. The private allowlist table has RLS enabled and no browser table privileges; anonymous users cannot execute the helper.
+- Verified: one allowlisted administrator; zero remaining email-based checks in the five privileged functions; all five use the UUID helper; `anon` cannot execute the helper and `authenticated` can.
+
+### Anonymous account isolation
+
+- Lobby room reads/creation, tournament reads, and personal shop-inventory reads now reject Supabase anonymous Auth users even though those users inherit the `authenticated` Postgres role.
+- Revoked `PUBLIC`, `anon`, and `authenticated` table privileges on `cron.job` and `cron.job_run_details`; these are internal scheduler metadata, not browser APIs.
+- Public update-log reads and other intentionally public features remain available. Anonymous report submission has not been changed because its intended guest-reporting behavior needs a separate product decision.
+
+### GitHub implementation
+
+- `index.html`: free HIBP check added to password signup, passkey-account creation, and password changes; signup guidance now consistently says 12 characters.
+- `supabase/migrations/20261213100000_restrict_anonymous_lobby_and_internal_access.sql`
+- `supabase/migrations/20261213110000_use_private_admin_uuid_allowlist.sql`
+- The migrations were applied to the live Supabase project and separately committed to GitHub. The GitHub admin migration seeds the allowlist from the current admin email at migration time and does not hardcode the administrator UUID.
+
