@@ -261,3 +261,9 @@ The database ACLs, RLS state, Edge Function deployment states, and GitHub wiring
 - Supabase still reports 71 authenticated-callable SECURITY DEFINER functions. They require per-function caller/ownership validation; revoking them in bulk would break active gameplay, chat, shop, calls, and replay workflows.
 - The unused-index advisor currently reports many indexes as unused. They were not dropped: this is a live feature-heavy application, and advisor usage counters can reset or fail to reflect infrequent but important paths. Remove only after workload/retention review.
 - Leaked Password Protection remains plan-limited. The client-side Have I Been Pwned check is only a defense-in-depth deterrent, not a server-side replacement.
+
+
+## Additional RPC hardening — 2026-12-13 (trade expiry)
+
+- Revoked browser execution on `public.swiper_trade_cleanup_expired()`. It was a SECURITY DEFINER maintenance wrapper callable by any registered account, but no client call is needed: the active postgres-owned `swiper-expire-trades` cron job runs `swiper_private.expire_trades()` every minute directly.
+- Kept the cron job unchanged and active. The live migration verifies both that browser execution is revoked and that the scheduled database job still exists and is active.
