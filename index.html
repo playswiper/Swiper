@@ -5348,39 +5348,74 @@ body.swiper-blake-credit-open> :not(#swiperBlakeCredit){filter:blur(5px);pointer
 </div>
 <script id="swiper-donation-popup-controller">
 (function(){
+  "use strict";
   const popup=document.getElementById("swiperDonationPopup");
   const close=document.getElementById("swiperDonationPopupClose");
   if(!popup||popup.dataset.ready==="1") return;
   popup.dataset.ready="1";
-  const storageKey="swiper_donation_popup_last_seen_v1";
-  const interval=15*60*1000;
-  let firstEligibleAt=Date.now()+30000;
-  function hide(){ popup.hidden=true; }
+
+  const storageKey="swiper_donation_popup_last_seen_v2";
+  const cooldown=15*60*1000;
+  const params=new URLSearchParams(window.location.search);
+  const forcePreview=params.get("donationpopup")==="1";
+  let firstCheckAt=Date.now()+10000;
+
+  function hide(){
+    popup.hidden=true;
+    document.body.classList.remove("swiper-donation-popup-open");
+  }
+
   function openMembership(){
     hide();
-    if(typeof showScreen==="function") showScreen("membership");
-    else if(document.getElementById("menuMembership")) document.getElementById("menuMembership").click();
+    if(typeof window.showScreen==="function"){
+      window.showScreen("membership");
+      return;
+    }
+    const membershipButton=document.getElementById("menuMembership");
+    if(membershipButton) membershipButton.click();
+    else window.location.hash="membership";
   }
+
   document.addEventListener("click",function(event){
-    const link=event.target.closest("[data-swiper-open-membership]");
-    if(!link) return;
+    const trigger=event.target instanceof Element
+      ? event.target.closest("[data-swiper-open-membership]")
+      : null;
+    if(!trigger) return;
     event.preventDefault();
     openMembership();
   });
+
   close?.addEventListener("click",hide);
-  popup.addEventListener("click",event=>{if(event.target===popup) hide();});
-  document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!popup.hidden) hide();});
+  popup.addEventListener("click",event=>{
+    if(event.target===popup) hide();
+  });
+  document.addEventListener("keydown",event=>{
+    if(event.key==="Escape"&&!popup.hidden) hide();
+  });
+
   function check(){
     if(document.hidden||!document.body.classList.contains("screen-menu")||!popup.hidden) return;
     const now=Date.now();
     let last=0;
     try{last=Number(localStorage.getItem(storageKey))||0;}catch(_){}
-    if(now<firstEligibleAt||now-last<interval) return;
+    if(!forcePreview&&(now<firstCheckAt||now-last<cooldown)) return;
     try{localStorage.setItem(storageKey,String(now));}catch(_){}
     popup.hidden=false;
+    document.body.classList.add("swiper-donation-popup-open");
   }
-  window.setInterval(check,15000);
-  window.addEventListener("pageshow",check);
+
+  // Preview link works immediately; normal visitors see it after 10 seconds,
+  // then no more than once every 15 minutes while on the homepage.
+  if(forcePreview){
+    window.setTimeout(check,0);
+  }else{
+    window.setTimeout(check,10000);
+    window.setInterval(check,5000);
+  }
+  window.addEventListener("pageshow",()=>window.setTimeout(check,0));
+  document.addEventListener("visibilitychange",()=>{
+    if(!document.hidden) window.setTimeout(check,250);
+  });
 })();
 </script>
 </body></html>
@@ -5715,3 +5750,45 @@ html:has(body.screen-menu) {
   overflow-x: hidden;
 }
 body.screen-menu {
+<style id="swiper-home-mobile-scroll-final">
+@media (max-width:760px){
+  html:has(body.screen-menu){
+    height:auto!important;
+    min-height:100%!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+  }
+  body.screen-menu{
+    height:auto!important;
+    min-height:100svh!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    position:relative!important;
+  }
+  body.screen-menu .wrap{
+    height:auto!important;
+    min-height:100svh!important;
+    max-height:none!important;
+    overflow:visible!important;
+    position:relative!important;
+    display:block!important;
+    padding-bottom:calc(24px + env(safe-area-inset-bottom))!important;
+  }
+  body.screen-menu #mainMenu{
+    height:auto!important;
+    min-height:100svh!important;
+    max-height:none!important;
+    overflow:visible!important;
+    flex:0 0 auto!important;
+    justify-content:center!important;
+    padding-top:24px!important;
+    padding-bottom:24px!important;
+  }
+  body.screen-menu .site-footer,
+  body.screen-menu .foot{
+    position:relative!important;
+  }
+}
+</style>
+</body>
+</html>
