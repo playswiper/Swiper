@@ -238,3 +238,12 @@ The database ACLs, RLS state, Edge Function deployment states, and GitHub wiring
 - Preserved the existing account ownership checks, anonymous-session rejection, orb trade-reservation check, six-slot limit, and item-category behavior.
 - Verified both functions contain the lock, retain fixed empty `search_path`, remain executable by authenticated users, and are not executable by anon.
 - Live migration: [20261213173000_serialize_inventory_equipment_updates.sql](../migrations/20261213173000_serialize_inventory_equipment_updates.sql).
+
+
+## Follow-up hardening — 2026-12-13 (private trigger RPC privileges)
+
+- Revoked direct execution by `PUBLIC`, `anon`, and `authenticated` on six private SECURITY DEFINER trigger functions: forum safety enforcement, global-chat enforcement, shop-wallet initialization, community-issue detection/report preparation, and public-directory synchronization.
+- These routines remain attached to their existing database triggers; PostgreSQL continues invoking them through those triggers, while browser roles cannot call the routines directly.
+- Kept `private.is_swiper_admin()` executable by authenticated users because existing RLS policies and privileged RPCs depend on it. Kept the internal outage-status helper executable by anon/authenticated because the public status wrapper calls it.
+- Live verification confirmed all six functions remain attached to triggers and now report `anon_execute=false` and `authenticated_execute=false`. Admin policy helper and status wrapper dependencies remain executable.
+- Supabase Security Advisor still reports RLS disabled on `private.swipe_admin_search_limits`, `private.swiper_quick_words`, and `private.redeem_rate_limits`. I did not blindly enable RLS: the advisor warns that doing so without appropriate policies will block legitimate access. Current live grants show browser roles have no SELECT/INSERT/UPDATE/DELETE privileges on these tables; the remaining work is to define and test least-privilege policies or isolate them behind backend-only routines.
