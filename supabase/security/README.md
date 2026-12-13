@@ -227,5 +227,5 @@ The database ACLs, RLS state, Edge Function deployment states, and GitHub wiring
 - Updated `swipe_reports_insert_self` and `swipe_reports_read_own` so Supabase anonymous Auth sessions cannot submit or read reports. Anonymous Auth users inherit the Postgres `authenticated` role, so the role clause alone was insufficient.
 - Registered users can still submit reports for their own account and read only their own reports. Client-side UPDATE and DELETE remain revoked; report review/moderation stays privileged.
 - Verified the live policies include both the `auth.uid()` ownership predicate and the JWT `is_anonymous = false` check.
-- Applied live as migration `deny_anonymous_swipe_reports`; repository migration: [20261213170000_restrict_anonymous_report_access.sql](../migrations/20261213170000_restrict_anonymous_report_access.sql).
+- Applied live as migration `deny_anonymous_swipe_reports`; repository migration: [20261213162617_deny_anonymous_swipe_reports.sql](../migrations/20261213162617_deny_anonymous_swipe_reports.sql).
 - Public admin announcements and update logs remain publicly readable by design; the Advisor's anonymous-access notices for those public read features are not treated as private-data leaks.
