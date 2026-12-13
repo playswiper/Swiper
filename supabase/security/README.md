@@ -209,3 +209,14 @@ The database ACLs, RLS state, Edge Function deployment states, and GitHub wiring
 - Live privilege verification confirmed: `swipe_reports` retains authenticated SELECT/INSERT only; `swiper_known_outages` retains public SELECT only; `swiper_global_chat_messages` retains authenticated SELECT/INSERT/DELETE but no UPDATE; `swiper_admin_announcements` retains SELECT/INSERT/DELETE but no UPDATE.
 - Added `20261213121000_revoke_postgres_default_browser_privileges.sql` for the successful default-privilege change. The corresponding migration was applied successfully.
 - Re-audited all 103 `SECURITY DEFINER` functions in `public`: all 103 have a fixed `search_path` setting. The remaining function-advisor warnings are not automatically treated as vulnerabilities; each RPC needs its own caller/ownership and client-usage review.
+
+
+## Follow-up hardening — 2026-12-13 (SECURITY DEFINER authorization review)
+
+- Re-reviewed the live public-schema SECURITY DEFINER RPC surface: 71 functions are executable by `authenticated`; six replay-read RPCs are also intentionally executable by `anon`. All 71 have an explicitly pinned `search_path`.
+- The six anonymous replay endpoints remain read-only and are scoped to published Practice replays, public leaderboard score replays, or match replays that have a public Quick Play score / participant relationship. They are not score-write or moderation endpoints.
+- Fixed a gap where Online Lobby RPCs bypassed the direct-table RLS restrictions: `swipe_lobby_create()`, `swipe_lobby_join()`, and `swipe_lobby_list()` now reject anonymous Auth sessions. Guest Quick Play remains separate and available through its dedicated matchmaking flow.
+- Fixed `swipe_update_match_lane()` so it verifies that the caller is a player in the target room before invoking server-side collision processing. Previously, a signed-in user who was not in a room could trigger that processing by supplying a room ID.
+- Live verification confirmed all three lobby RPCs contain the anonymous-session guard, the lane-update RPC contains the membership guard, and simulated anonymous JWT calls to lobby list/create/join are rejected before any lobby mutation.
+- No broad function revokes were applied: the remaining authenticated RPCs implement the game's account-scoped profile, lobby, chat, replay, shop, trade, and score workflows. Continue to keep their per-user ownership and membership checks in place.
+- Applied live as Supabase migration `harden_online_lobby_and_match_rpc_authorization`; repository migration: [20261213130000_harden_online_lobby_and_match_rpc_authorization.sql](../migrations/20261213130000_harden_online_lobby_and_match_rpc_authorization.sql).
