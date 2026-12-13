@@ -3786,6 +3786,11 @@ function showShopReveal(){
       window.__bootSwiper();
       finished=true;
       recoveryShown=false;
+      const loading=document.getElementById("swiperLoading");
+      if(loading){
+        loading.classList.add("fade-out");
+        setTimeout(()=>loading.remove(),700);
+      }
       if(retryTimer){clearTimeout(retryTimer);retryTimer=null}
       document.getElementById("swiperPracticeOnlyRecovery")?.remove();
       return true;
