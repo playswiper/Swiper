@@ -138,3 +138,25 @@ The database ACLs, RLS state, Edge Function deployment states, and GitHub wiring
 - Reviewed moderation: privileged moderation RPCs check the non-anonymous admin email claim; moderator table policies check moderator-badge membership.
 - Reviewed matchmaking/room status: player membership is checked for status, heartbeat, lane updates, and score submission; matchmaking uses transaction-scoped advisory locks to prevent duplicate simultaneous seats.
 - Revoked browser execution of the unused match-attack RPC after finding that it allowed unlimited effects without perk/cooldown validation.
+
+## Follow-up hardening — 2026-12-13
+
+### Score RPC access
+
+- Revoked anon and authenticated execution on the superseded swiper_record_score_run_obstacle() and swiper_record_score_run_obstacle_v2() SECURITY DEFINER RPCs. The current website calls swiper_record_score_run_obstacle_v3(); a repository search of the live index.html found no callers of the two legacy endpoints.
+- Applied as migration 20261213090000_revoke_legacy_score_obstacle_rpcs.sql.
+- Verified against live Postgres privileges after applying: both legacy functions now return anon_exec=false and authenticated_exec=false; service_role access remains. The active v3 obstacle recorder and pass verifier remain executable by authenticated users.
+
+### Targeted RPC authorization review
+
+- swipe_submit_score(uuid): requires a non-anonymous authenticated user, locks a run belonging to that user, requires an active/unpaused run and recorded input activity, checks the user's eligible profile, derives the score server-side, and consumes the run before leaderboard insertion.
+- swipe_submit_match_score(uuid,integer): requires the caller to be a participant, ignores the client-supplied score, and returns the server-maintained match status. Multiplayer results are still not competitive leaderboard scores.
+- swipe_admin_moderate_uuid(...) and swipe_admin_search_uuid(uuid): reject anonymous sessions and require the configured admin email claim. These remain callable by the authenticated role, but their internal authorization checks are mandatory. A future improvement is to replace email-only admin identification with a stable allowlisted Auth user UUID and enforce MFA for privileged admin accounts.
+- swipe_submit_tournament_score(uuid,integer) is not executable by either anon or authenticated; it is not a browser-callable scoring route.
+- The active obstacle-recording and pass-verification RPCs remain authenticated because the live game uses them. They are scoped to the caller's active run and validate event timing/state, but obstacle creation is still client-reported. A truly authoritative anti-cheat design needs server-simulated obstacle spawning/physics; do not claim current solo or multiplayer physics are cheat-proof.
+
+### Leaked-password protection — intentionally deferred
+
+- Leaked Password Protection remains disabled because the required Supabase plan upgrade has an ongoing cost that the project is not taking on.
+- This is a documented, accepted limitation—not an enabled control. Users should use unique passwords and avoid reusing passwords exposed in other breaches.
+- Client-side password-strength checks are not a substitute for server-side Auth enforcement or Have I Been Pwned screening.
