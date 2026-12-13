@@ -247,3 +247,17 @@ The database ACLs, RLS state, Edge Function deployment states, and GitHub wiring
 - Kept `private.is_swiper_admin()` executable by authenticated users because existing RLS policies and privileged RPCs depend on it. Kept the internal outage-status helper executable by anon/authenticated because the public status wrapper calls it.
 - Live verification confirmed all six functions remain attached to triggers and now report `anon_execute=false` and `authenticated_execute=false`. Admin policy helper and status wrapper dependencies remain executable.
 - Supabase Security Advisor still reports RLS disabled on `private.swipe_admin_search_limits`, `private.swiper_quick_words`, and `private.redeem_rate_limits`. I did not blindly enable RLS: the advisor warns that doing so without appropriate policies will block legitimate access. Current live grants show browser roles have no SELECT/INSERT/UPDATE/DELETE privileges on these tables; the remaining work is to define and test least-privilege policies or isolate them behind backend-only routines.
+
+
+## Supabase full review — 2026-12-13 (replay indexes and anonymous title access)
+
+- Removed the duplicate `(run_id, elapsed_ms, id)` index from `public.swiper_score_run_events`.
+- Added indexes for `user_id` foreign keys on `swiper_match_replay_events`, `swiper_score_run_events`, and `swiper_score_run_frames` to improve user-delete cascades and joins.
+- Changed `swipe_titles_read_all` so anonymous Auth sessions cannot read the title catalog; registered authenticated users retain read access.
+- Live migration: `20261213182829_remove_duplicate_replay_index_and_harden_fk_indexes`. Its verification block checks duplicate-index removal and the three FK indexes.
+- The remaining anonymous-access advisor findings are intentional or require separate review: cron schema policies are not exposed to browser roles; public announcement and update-log reads are public content; the swipe-user-title policies already include ownership/admin checks and reject anonymous JWTs.
+- The six anonymous replay-read SECURITY DEFINER RPCs are intentionally used for public replay viewing. Do not revoke them without changing that feature's access model.
+- Seven RLS-enabled/no-policy tables remain default-deny, with browser table privileges absent. These include replay event/frame storage and private administrative/operational tables; no blanket policies were added.
+- Supabase still reports 71 authenticated-callable SECURITY DEFINER functions. They require per-function caller/ownership validation; revoking them in bulk would break active gameplay, chat, shop, calls, and replay workflows.
+- The unused-index advisor currently reports many indexes as unused. They were not dropped: this is a live feature-heavy application, and advisor usage counters can reset or fail to reflect infrequent but important paths. Remove only after workload/retention review.
+- Leaked Password Protection remains plan-limited. The client-side Have I Been Pwned check is only a defense-in-depth deterrent, not a server-side replacement.
