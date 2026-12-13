@@ -5738,52 +5738,87 @@ button:not(:disabled):active {
 }
 .leader-row.your-best-row{border-color:#435a78;background:#151d2a}.leader-row.your-best-row .rank{color:#ffd078}</style>
 
-<style id="swiper-home-screen-isolation-v1">
-/* Homepage contains only its own menu, a collapsed read-more section and the footer.
-   Every app page is removed from the homepage layout, not merely pushed below it. */
-html:has(body.screen-menu) {
-  min-height: 100%;
-  overflow-x: hidden;
-}
-body.screen-menu {
+
 <style id="swiper-home-mobile-scroll-final">
-@media (max-width:760px){
-  html:has(body.screen-menu){
-    height:auto!important;
-    min-height:100%!important;
-    overflow-x:hidden!important;
-    overflow-y:auto!important;
+/* Keep desktop homepage fixed; allow the full homepage to scroll on compact screens. */
+@media (max-width:760px) {
+  html:has(body.screen-menu) {
+    height:auto!important; min-height:100%!important;
+    overflow-x:hidden!important; overflow-y:auto!important;
   }
-  body.screen-menu{
-    height:auto!important;
-    min-height:100svh!important;
-    overflow-x:hidden!important;
-    overflow-y:auto!important;
-    position:relative!important;
+  body.screen-menu {
+    height:auto!important; min-height:100svh!important;
+    overflow-x:hidden!important; overflow-y:auto!important;
   }
-  body.screen-menu .wrap{
-    height:auto!important;
-    min-height:100svh!important;
-    max-height:none!important;
-    overflow:visible!important;
-    position:relative!important;
-    display:block!important;
+  body.screen-menu .wrap {
+    height:auto!important; min-height:100svh!important; max-height:none!important;
+    overflow:visible!important; display:block!important;
     padding-bottom:calc(24px + env(safe-area-inset-bottom))!important;
   }
-  body.screen-menu #mainMenu{
-    height:auto!important;
-    min-height:100svh!important;
-    max-height:none!important;
-    overflow:visible!important;
-    flex:0 0 auto!important;
-    justify-content:center!important;
-    padding-top:24px!important;
-    padding-bottom:24px!important;
+  body.screen-menu #mainMenu {
+    height:auto!important; min-height:100svh!important; max-height:none!important;
+    overflow:visible!important; flex:0 0 auto!important;
+    padding-top:24px!important; padding-bottom:24px!important;
   }
-  body.screen-menu .site-footer,
-  body.screen-menu .foot{
-    position:relative!important;
-  }
+  body.screen-menu .site-footer, body.screen-menu .foot { position:relative!important; }
+}
+
+/* The practice arena must occupy all remaining viewport space below the HUD.
+   Explicit sizing prevents it collapsing to a thin strip on mobile/tablet browsers. */
+.layout.view-game {
+  position:fixed!important; inset:0!important;
+  width:100vw!important; height:100vh!important; height:100dvh!important;
+  min-height:0!important; max-height:none!important;
+  display:block!important; overflow:hidden!important;
+  box-sizing:border-box!important;
+}
+.layout.view-game>main {
+  display:flex!important; flex-direction:column!important;
+  width:100%!important; height:100%!important;
+  min-height:0!important; max-height:none!important;
+  box-sizing:border-box!important; overflow:hidden!important;
+}
+.layout.view-game>main>.gamehead {
+  flex:0 0 auto!important; min-height:48px;
+}
+.layout.view-game>main>.arena {
+  display:block!important; position:relative!important;
+  flex:1 1 0px!important; width:100%!important;
+  min-width:0!important; min-height:0!important;
+  height:auto!important; max-height:none!important;
+  box-sizing:border-box!important; overflow:hidden!important;
+}
+body.swiper-practice-only .layout.view-game,
+body.swiper-practice-fallback .layout.view-game,
+body.swiper-offline-mode .layout.view-game {
+  position:fixed!important; inset:0!important;
+  width:100vw!important; height:100dvh!important;
+}
+body.swiper-practice-only .layout.view-game>main,
+body.swiper-practice-fallback .layout.view-game>main,
+body.swiper-offline-mode .layout.view-game>main {
+  display:flex!important; flex-direction:column!important;
+  height:100%!important; min-height:0!important;
+}
+body.swiper-practice-only .layout.view-game>main>.arena,
+body.swiper-practice-fallback .layout.view-game>main>.arena,
+body.swiper-offline-mode .layout.view-game>main>.arena {
+  flex:1 1 0px!important; height:auto!important;
+  min-height:0!important; max-height:none!important;
+}
+
+/* Warm gold call-to-action, consistent with Swiper's restrained accent palette. */
+#swiperDonationPopup .swiper-donation-popup-actions .primary,
+#swiperDonationPopup .swiper-donation-popup-actions [data-swiper-open-membership] {
+  border:1px solid #b99454!important;
+  background:linear-gradient(135deg,#75582d,#49371f)!important;
+  color:#ffe7b7!important;
+  box-shadow:0 7px 20px #0005, inset 0 1px #ffffff18!important;
+}
+#swiperDonationPopup .swiper-donation-popup-actions .primary:hover,
+#swiperDonationPopup .swiper-donation-popup-actions [data-swiper-open-membership]:hover {
+  background:linear-gradient(135deg,#8b6935,#594323)!important;
+  border-color:#d0ad70!important;
 }
 </style>
 </body>
