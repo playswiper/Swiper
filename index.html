@@ -3435,9 +3435,9 @@ setInterval(()=>{if(user){pollSwiperCalls();pollSwiperMessageNotifications()}},2
 document.addEventListener("visibilitychange",()=>{const v=$("arenaVideo");if(document.visibilityState==="visible"&&running&&!paused&&v&&!v.classList.contains("hidden")&&v.src){v.muted=true;v.play().catch(()=>{if($("arenaVideoStatus"))$("arenaVideoStatus").textContent="Tap the game screen to resume background video playback."})}});
 /* Screen transitions are cosmetic. Never delay game-mode selection or arena navigation. */
 (function installTransitionLoader(){
-  let overlay=null,hideTimer=0,midpointTimer=0,tickTimer=0,startedAt=0,active=false;
+  let overlay=null,hideTimer=0,midpointTimer=0,tickTimer=0,active=false;
   const pendingNavigations=[];
-  const loadingLabels=["Loading.","Loading..","Loading…"];
+  const loadingLabels=["Loading.","Loading..","Loading..."];
   function ensureOverlay(){
     if(overlay&&overlay.isConnected)return overlay;
     overlay=document.createElement("div");
@@ -3445,7 +3445,56 @@ document.addEventListener("visibilitychange",()=>{const v=$("arenaVideo");if(doc
     overlay.setAttribute("role","status");
     overlay.setAttribute("aria-live","polite");
     overlay.innerHTML='<div class="swiper-transition-card"><img class="swiper-transition-logo" src="https://raw.githubusercontent.com/playswiper/Swiper/2bf599e6c43d38185e9ab65b22b96b8208a8db9a/Images/FalviconMainImage.jpeg?v=20261119-1" alt="Swiper"><div class="swiper-transition-line"><span class="swiper-transition-word">Loading.</span></div></div>';
-}
+    document.body.appendChild(overlay);
+    return overlay;
+  }
+  function runPendingNavigations(){
+    const queue=pendingNavigations.splice(0);
+    for(const navigate of queue){
+      try{navigate()}catch(error){console.error("Swiper navigation failed:",error)}
+    }
+  }
+  function showTransitionLoading(navigate){
+    if(typeof navigate==="function")pendingNavigations.push(navigate);
+    if(active)return;
+    active=true;
+    const el=ensureOverlay(),word=el.querySelector(".swiper-transition-word");
+    el.classList.remove("swiper-transition-exit","swiper-transition-visible");
+    void el.offsetWidth;
+    el.classList.add("swiper-transition-visible");
+    const startedAt=performance.now();
+    const update=()=>{
+      const elapsed=Math.max(0,(performance.now()-startedAt)/1000);
+      if(word)word.textContent=loadingLabels[Math.floor(elapsed*2.5)%loadingLabels.length];
+    };
+    update();
+    clearInterval(tickTimer);
+    tickTimer=setInterval(update,100);
+    clearTimeout(midpointTimer);
+    clearTimeout(hideTimer);
+    midpointTimer=setTimeout(runPendingNavigations,420);
+    hideTimer=setTimeout(()=>{
+      runPendingNavigations();
+      el.classList.remove("swiper-transition-visible");
+      el.classList.add("swiper-transition-exit");
+      clearInterval(tickTimer);
+      setTimeout(()=>{
+        el.classList.remove("swiper-transition-exit");
+        active=false;
+        if(pendingNavigations.length)showTransitionLoading();
+      },430);
+    },1250);
+  }
+  const originalShowScreen=showScreen;
+  showScreen=function(name){
+    if(name!=="game"&&name!==screen&&["menu","match","online","account","leaderboard","avatar","friends","messages","community","settings","shop","song","trade","membership"].includes(name)){
+      const receiver=this,args=arguments;
+      showTransitionLoading(()=>originalShowScreen.apply(receiver,args));
+      return;
+    }
+    return originalShowScreen.apply(this,arguments);
+  };
+})();
 function updateEquippedEmojiOrbit(){if(!player)return;player.querySelectorAll(".swiper-equipped-emoji-orbit").forEach(node=>node.remove())}
 function swiperApplyAvatarExtended(){
  swiperShopOriginalApplyAvatar();const runner=document.getElementById("player");if(!runner)return;
@@ -3535,7 +3584,6 @@ function showShopReveal(){
 }
 
 
-})();
 })();
 };
 </script>
