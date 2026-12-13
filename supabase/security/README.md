@@ -184,7 +184,7 @@ The database ACLs, RLS state, Edge Function deployment states, and GitHub wiring
 ### Anonymous account isolation
 
 - Lobby room reads/creation, tournament reads, and personal shop-inventory reads now reject Supabase anonymous Auth users even though those users inherit the `authenticated` Postgres role.
-- Revoked `PUBLIC`, `anon`, and `authenticated` table privileges on `cron.job` and `cron.job_run_details`; these are internal scheduler metadata, not browser APIs.
+- The `cron` schema has no `USAGE` privilege for `PUBLIC`, `anon`, or `authenticated`, so its job tables are not reachable through the Data API. These are internal scheduler metadata, not browser APIs.
 - Public update-log reads and other intentionally public features remain available. Anonymous report submission has not been changed because its intended guest-reporting behavior needs a separate product decision.
 
 ### GitHub implementation
