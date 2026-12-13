@@ -220,3 +220,12 @@ The database ACLs, RLS state, Edge Function deployment states, and GitHub wiring
 - Live verification confirmed all three lobby RPCs contain the anonymous-session guard, the lane-update RPC contains the membership guard, and simulated anonymous JWT calls to lobby list/create/join are rejected before any lobby mutation.
 - No broad function revokes were applied: the remaining authenticated RPCs implement the game's account-scoped profile, lobby, chat, replay, shop, trade, and score workflows. Continue to keep their per-user ownership and membership checks in place.
 - Applied live as Supabase migration `harden_online_lobby_and_match_rpc_authorization`; repository migration: [20261213162155_harden_online_lobby_and_match_rpc_authorization.sql](../migrations/20261213162155_harden_online_lobby_and_match_rpc_authorization.sql).
+
+
+## Follow-up hardening — 2026-12-13 (report abuse controls)
+
+- Updated `swipe_reports_insert_self` and `swipe_reports_read_own` so Supabase anonymous Auth sessions cannot submit or read reports. Anonymous Auth users inherit the Postgres `authenticated` role, so the role clause alone was insufficient.
+- Registered users can still submit reports for their own account and read only their own reports. Client-side UPDATE and DELETE remain revoked; report review/moderation stays privileged.
+- Verified the live policies include both the `auth.uid()` ownership predicate and the JWT `is_anonymous = false` check.
+- Applied live as migration `deny_anonymous_swipe_reports`; repository migration: [20261213170000_restrict_anonymous_report_access.sql](../migrations/20261213170000_restrict_anonymous_report_access.sql).
+- Public admin announcements and update logs remain publicly readable by design; the Advisor's anonymous-access notices for those public read features are not treated as private-data leaks.
