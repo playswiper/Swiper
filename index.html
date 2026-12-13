@@ -3670,26 +3670,21 @@ function showShopReveal(){
   function showStartupError(title,detail){
     if(finished||practiceSelected)return;
     const code=makeErrorCode();
-    const loading=document.getElementById("swiperLoading");
-    // The loader can be requested before the loading element is attached.
-    // Do not mark recovery as shown until the recovery UI can actually render.
-    if(!loading){
-      setTimeout(()=>showStartupError(title,detail),250);
-      return;
-    }
     if(recoveryShown){
       const caption=document.getElementById("swiperLoadingCaption");
-      if(caption)caption.textContent=document.body.classList.contains("swiper-watch-mode")?"WATCH MODE — ONLINE MODE UNAVAILABLE":"ONLINE MODE UNAVAILABLE";
+      if(caption)caption.textContent="RETRYING ONLINE CONNECTION…";
       return;
     }
     recoveryShown=true;
     console.error("[Swiper "+code+"] "+title,detail||"");
+    const loading=document.getElementById("swiperLoading");
+    if(!loading)return;
 
     // Keep the original loading screen in place. Never replace it with a
     // separate connection/error page; Practice Only is available as a manual fallback after online startup attempts fail.
     const card=loading.querySelector(".swiper-loading-card")||loading;
     const caption=loading.querySelector("#swiperLoadingCaption");
-    if(caption)caption.textContent=document.body.classList.contains("swiper-watch-mode")?"WATCH MODE — ONLINE MODE UNAVAILABLE":"ONLINE MODE UNAVAILABLE";
+    if(caption)caption.textContent=document.body.classList.contains("swiper-watch-mode")?"WATCH MODE — RETRYING ONLINE CONNECTION…":"ONLINE MODE UNAVAILABLE";
 
     const practiceWrap=document.createElement("div");
     practiceWrap.id="swiperPracticeOnlyRecovery";
@@ -3793,12 +3788,6 @@ function showShopReveal(){
       recoveryShown=false;
       if(retryTimer){clearTimeout(retryTimer);retryTimer=null}
       document.getElementById("swiperPracticeOnlyRecovery")?.remove();
-      // A successful app boot must always dismiss the blocking startup overlay.
-      const loading=document.getElementById("swiperLoading");
-      if(loading){
-        loading.classList.add("fade-out");
-        setTimeout(()=>loading.remove(),750);
-      }
       return true;
     }catch(e){
       window.__swiperBooted=false;
