@@ -5920,5 +5920,70 @@ body.swiper-offline-mode .layout.view-game>main>.arena {
  #swiperRadioRequestScreen #swiperRadioSearchInput{position:sticky;top:0;z-index:2}
 }
 </style>
+
+<style id="swiper-small-screen-popup-scroll">
+/* Small-screen popup scrolling: keep every popup reachable without clipping actions. */
+@media (max-width: 760px), (max-height: 620px) {
+  html:has(.swiper-popup-open), body:has(.swiper-popup-open) {
+    overflow: hidden;
+  }
+
+  /* Full-screen popup backdrops become scroll containers on compact displays. */
+  #swiperCallOverlay, #swiperCallStage, .duel-request-overlay,
+  #loginMessageOverlay, .swiper-confirm-modal, #swiperDailyRewardPopup,
+  #shopRevealOverlay, .orb-reveal-overlay, .swiper-replay-backdrop,
+  #tutorialModal, [role="dialog"] {
+    box-sizing: border-box !important;
+    max-height: 100dvh !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior-y: contain !important;
+    -webkit-overflow-scrolling: touch !important;
+    scroll-padding-block: 18px !important;
+  }
+
+  #swiperCallOverlay, #swiperCallStage, .duel-request-overlay,
+  #loginMessageOverlay, .swiper-confirm-modal, #swiperDailyRewardPopup,
+  #shopRevealOverlay, .orb-reveal-overlay, .swiper-replay-backdrop,
+  #tutorialModal {
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    padding: max(12px, env(safe-area-inset-top)) 12px
+      max(16px, env(safe-area-inset-bottom)) !important;
+  }
+
+  /* Cards/content scroll internally when taller than the available viewport. */
+  .modal-card, .duel-request-card, .login-message-card,
+  .swiper-confirm-card, .swiper-daily-popup-card,
+  .shop-reveal-card, .orb-reveal-card, .call-card,
+  .call-stage-inner, .swiper-replay-card, .tutorial-card,
+  [role="dialog"] > :first-child {
+    box-sizing: border-box !important;
+    max-height: calc(100dvh - max(28px, env(safe-area-inset-top)) - max(28px, env(safe-area-inset-bottom))) !important;
+    min-height: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior-y: contain !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: thin;
+  }
+
+  /* The in-game ready/game-over overlay also remains usable on short screens. */
+  .layout.view-game #overlay {
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+    -webkit-overflow-scrolling: touch !important;
+    align-items: flex-start !important;
+    padding: 14px 12px max(18px, env(safe-area-inset-bottom)) !important;
+  }
+  .layout.view-game #overlay .overlay-inner {
+    max-height: calc(100dvh - 36px) !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+}
+</style>
+
 </body>
 </html>
