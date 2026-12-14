@@ -3635,6 +3635,7 @@ document.addEventListener("visibilitychange",()=>{const v=$("arenaVideo");if(doc
   };
 })();
 function updateEquippedEmojiOrbit(){if(!player)return;player.querySelectorAll(".swiper-equipped-emoji-orbit").forEach(node=>node.remove())}
+let swiperShopEquippedItems=[];
 const swiperShopOriginalApplyAvatar=applyAvatar;
 function swiperApplyAvatarExtended(){
  swiperShopOriginalApplyAvatar();const runner=document.getElementById("player");if(!runner)return;
