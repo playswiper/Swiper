@@ -5983,6 +5983,63 @@ body.swiper-offline-mode .layout.view-game>main>.arena {
     -webkit-overflow-scrolling: touch !important;
   }
 }
+
+/* Reliable touch scrolling for the two login-time popups on phones and short screens. */
+@media (max-width: 760px), (max-height: 620px) {
+  #swiperDailyRewardPopup,
+  #swiperDonationPopup {
+    position: fixed !important;
+    inset: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    height: 100% !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    padding: max(12px, env(safe-area-inset-top)) 12px
+      max(14px, env(safe-area-inset-bottom)) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior-y: contain !important;
+    -webkit-overflow-scrolling: touch !important;
+    touch-action: pan-y !important;
+  }
+
+  #swiperDailyRewardPopup[hidden],
+  #swiperDonationPopup[hidden] {
+    display: none !important;
+  }
+
+  #swiperDailyRewardPopup > .swiper-daily-popup-card,
+  #swiperDonationPopup > .swiper-donation-popup-card {
+    flex: 0 0 auto !important;
+    box-sizing: border-box !important;
+    width: min(100%, 460px) !important;
+    max-height: calc(100dvh - max(26px, env(safe-area-inset-top)) - max(28px, env(safe-area-inset-bottom))) !important;
+    min-height: 0 !important;
+    margin-block: auto !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior-y: contain !important;
+    -webkit-overflow-scrolling: touch !important;
+    touch-action: pan-y !important;
+    scrollbar-width: thin;
+  }
+
+  #swiperDailyRewardPopup .swiper-daily-popup-actions,
+  #swiperDonationPopup .swiper-donation-popup-actions {
+    padding-bottom: 2px;
+  }
+
+  #swiperDailyRewardPopup .swiper-daily-popup-actions button,
+  #swiperDonationPopup .swiper-donation-popup-actions button {
+    min-height: 48px !important;
+    touch-action: manipulation;
+  }
+}
 </style>
 
 </body>
