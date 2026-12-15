@@ -3894,7 +3894,7 @@ showScreen("menu");
     const code=makeErrorCode();
     if(recoveryShown){
       const caption=document.getElementById("swiperLoadingCaption");
-      if(caption)caption.textContent="ONLINE MODE UNAVAILABLE — CHOOSE AN OPTION";
+      if(caption)caption.textContent="ONLINE MODE UNAVAILABLE — AUTOMATIC RETRY ENABLED";
       return;
     }
     recoveryShown=true;
@@ -4047,11 +4047,19 @@ showScreen("menu");
     if(window.supabase&&boot())return;
     if(activeScript){activeScript.remove();activeScript=null}
     if(attempt>=sources.length){
-      showStartupError("Swiper could not load its required app library","The Supabase browser library could not be loaded. Attempts: "+(sourceFailures.join(" | ")||"No CDN response was received.")+". The database itself is online; check whether this browser or network blocks these script hosts.");
-      // Stop here instead of silently cycling through every CDN forever.
-      // The recovery UI offers an explicit online retry and Practice Only fallback.
+      showStartupError("Swiper could not connect to Online Mode","The online startup dependencies did not finish loading. Attempts: "+(sourceFailures.join(" | ")||"No CDN response was received.")+". Swiper will automatically retry. Check your network or browser content blockers if this continues.");
+      // Keep trying in the background, but pause between complete CDN rounds.
+      // The user can still choose Practice Only or request an immediate retry.
       attempt=0;
-      if(retryTimer){clearTimeout(retryTimer);retryTimer=null}
+      if(retryTimer)clearTimeout(retryTimer);
+      retryTimer=setTimeout(()=>{
+        retryTimer=null;
+        if(finished||practiceSelected||window.__swiperBooted)return;
+        const caption=document.getElementById("swiperLoadingCaption");
+        if(caption)caption.textContent="AUTOMATICALLY RETRYING ONLINE…";
+        sourceFailures.length=0;
+        loadNextSource();
+      },12000);
       return;
     }
     const url=sources[attempt++];
