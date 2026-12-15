@@ -3806,7 +3806,7 @@ function showShopReveal(){
 showScreen("menu");
 // Signal that the real game UI has been constructed. The startup loader listens
 // for this explicit milestone so it can dismiss even if a later boot callback stalls.
-try{if(typeof window.__swiperMarkReady==="function")window.__swiperMarkReady();window.dispatchEvent(new CustomEvent("swiper:app-ready"))}catch(e){console.warn("Swiper ready signal could not be dispatched",e)}
+
 })();
 };
 </script>
@@ -3879,39 +3879,6 @@ try{if(typeof window.__swiperMarkReady==="function")window.__swiperMarkReady();w
   const loadingStartedAt=Date.now();
   const minimumLoadingMs=1800;
   let finished=false,attempt=0,activeScript=null,recoveryShown=false,practiceSelected=false,retryTimer=null,bootFailure=null;
-  // Live startup diagnostics: show each dependency, phase, warning, and failure below the status line.
-  const startupLog=[];
-  let startupPanel=null;
-  function startupStatus(message,kind="info",detail=""){
-    const entry={message:String(message||"").slice(0,180),kind,detail:String(detail||"").slice(0,320),time:new Date().toLocaleTimeString()};
-    startupLog.push(entry);if(startupLog.length>10)startupLog.shift();
-    if(!startupPanel){
-      const card=document.querySelector("#swiperLoading .swiper-loading-card");
-      if(!card)return;
-      startupPanel=document.createElement("section");
-      startupPanel.id="swiperStartupDiagnostics";
-      startupPanel.setAttribute("aria-live","polite");
-      startupPanel.style.cssText="width:min(92vw,420px);max-height:30vh;overflow:auto;margin:14px auto 0;padding:10px 12px;border:1px solid #ffffff35;border-radius:12px;background:#13070dcc;color:#fff;text-align:left;box-sizing:border-box";
-      const title=document.createElement("div");title.textContent="STARTUP STATUS";title.style.cssText="font:800 11px Fredoka,sans-serif;letter-spacing:.12em;color:#ffe2e7;margin-bottom:7px";
-      const rows=document.createElement("div");rows.id="swiperStartupDiagnosticsRows";rows.style.cssText="display:grid;gap:6px";
-      startupPanel.append(title,rows);
-      const caption=document.getElementById("swiperLoadingCaption");
-      if(caption?.parentNode)caption.parentNode.insertBefore(startupPanel,caption.nextSibling);else card.append(startupPanel);
-    }
-    const rows=startupPanel.querySelector("#swiperStartupDiagnosticsRows");if(!rows)return;
-    rows.replaceChildren();
-    for(const item of startupLog){
-      const row=document.createElement("div");row.style.cssText="display:grid;grid-template-columns:54px 1fr;gap:7px;font:500 11px/1.35 Fredoka,sans-serif;overflow-wrap:anywhere";
-      const tag=document.createElement("span");tag.textContent=item.kind==="error"?"ERROR":item.kind==="warning"?"WARN":"INFO";tag.style.cssText="font-weight:800;color:"+(item.kind==="error"?"#ff8d8d":item.kind==="warning"?"#ffd27a":"#9fc9ff");
-      const copy=document.createElement("div");const main=document.createElement("div");main.textContent=item.message;copy.append(main);
-      if(item.detail){const sub=document.createElement("div");sub.textContent=item.detail;sub.style.cssText="color:#c5cbd5;white-space:pre-wrap;margin-top:2px";copy.append(sub)}
-      const time=document.createElement("div");time.textContent=item.time;time.style.cssText="color:#929aaa;font-size:10px;margin-top:2px";copy.append(time);
-      row.append(tag,copy);rows.append(row);
-    }
-  }
-  window.addEventListener("error",event=>{if(!finished)startupStatus("Browser script error", "error",event.message||event.filename||"Unknown script error")});
-  window.addEventListener("unhandledrejection",event=>{if(!finished)startupStatus("Uncaught startup task failure","error",event.reason?.message||String(event.reason||"Unknown rejection"))});
-  startupStatus("Preparing Swiper startup…");
   // Use the explicit browser UMD bundle first. Do not load esm.sh here:
   // this loader creates classic script tags and needs window.supabase, not ESM exports.
   const sources=[
@@ -3922,7 +3889,6 @@ try{if(typeof window.__swiperMarkReady==="function")window.__swiperMarkReady();w
   ];
   const sourceFailures=[];
   function noteSourceFailure(url,reason){
-    startupStatus("Could not load "+url.replace(/^https?:\\/\\//,""),"warning",reason);
     sourceFailures.push(url.replace("https://","").replace("http://","")+" — "+String(reason||"failed").slice(0,100));
     if(sourceFailures.length>8)sourceFailures.shift();
   }
@@ -4070,57 +4036,43 @@ try{if(typeof window.__swiperMarkReady==="function")window.__swiperMarkReady();w
 
   }
   function dismissStartupLoading(){
+    if(finished)return;
     finished=true;
     recoveryShown=false;
     if(retryTimer){clearTimeout(retryTimer);retryTimer=null}
+    document.getElementById("swiperPracticeOnlyRecovery")?.remove();
     const loading=document.getElementById("swiperLoading");
     if(!loading)return;
     const remaining=Math.max(0,minimumLoadingMs-(Date.now()-loadingStartedAt));
     setTimeout(()=>{
       if(!loading.isConnected)return;
       loading.classList.add("fade-out");
-      setTimeout(()=>loading.remove(),700);
+      const remove=()=>{if(loading.isConnected)loading.remove()};
+      loading.addEventListener("transitionend",remove,{once:true});
+      setTimeout(remove,900);
     },remaining);
-    document.getElementById("swiperPracticeOnlyRecovery")?.remove();
   }
-  window.__swiperMarkReady=dismissStartupLoading;
-  window.addEventListener("swiper:app-ready",dismissStartupLoading,{once:true});
   function boot(){
     if(finished||practiceSelected||window.__swiperBooted||!window.supabase||typeof window.__bootSwiper!=="function")return false;
-    startupStatus("Initializing game and connecting account services…");
     window.__swiperBooted=true;
     try{
       window.__bootSwiper();
-      finished=true;
+      if(!document.getElementById("mainMenu")||!document.getElementById("menuPractice"))throw new Error("Swiper startup returned before the main menu was ready.");
+      dismissStartupLoading();
       recoveryShown=false;
-      startupStatus("Swiper is ready. Opening the main menu…","info");
-      const loading=document.getElementById("swiperLoading");
-      if(loading){
-        const remaining=Math.max(0,minimumLoadingMs-(Date.now()-loadingStartedAt));
-        setTimeout(()=>{
-          if(!loading.isConnected)return;
-          loading.classList.add("fade-out");
-          setTimeout(()=>loading.remove(),700);
-        },remaining);
-      }
-      if(retryTimer){clearTimeout(retryTimer);retryTimer=null}
-      document.getElementById("swiperPracticeOnlyRecovery")?.remove();
       return true;
     }catch(e){
       window.__swiperBooted=false;
       bootFailure=e;
-      startupStatus("Game initialization failed","error",e?.stack||e?.message||String(e));
       showStartupError("Swiper could not start",(e&&e.name?e.name+": ":"")+(e&&e.message?e.message:String(e))+"\nThe Supabase browser library loaded; the failure occurred inside Swiper startup.");
       return false;
     }
   }
   function loadNextSource(){
     if(finished||practiceSelected||window.__swiperBooted)return;
-    startupStatus("Loading online services ("+(attempt+1)+" of "+sources.length+")…");
     if(window.supabase&&boot())return;
     if(activeScript){activeScript.remove();activeScript=null}
     if(attempt>=sources.length){
-      startupStatus("All online service sources failed","error",sourceFailures.join(" | "));
       showStartupError("Swiper could not connect to Online Mode","The online startup dependencies did not finish loading. Attempts: "+(sourceFailures.join(" | ")||"No CDN response was received.")+". Swiper will automatically retry. Check your network or browser content blockers if this continues.");
       // Keep trying in the background, but pause between complete CDN rounds.
       // The user can still choose Practice Only or request an immediate retry.
