@@ -3924,6 +3924,16 @@ showScreen("menu");
     practiceTimer.setAttribute("aria-live","polite");
     practiceTimer.textContent=document.body.classList.contains("swiper-watch-mode")?"Watch Mode keeps trying the normal online app. Practice Only is optional if the watch browser cannot connect.":"Online startup was attempted first. You can continue offline in Practice Only.";
     practiceTimer.style.cssText="margin:0;color:#fff;font:600 13px Fredoka,sans-serif;text-align:center";
+    const diagnostic=document.createElement("details");
+    diagnostic.id="swiperStartupDiagnostic";
+    diagnostic.style.cssText="width:min(100%,420px);margin:4px auto 0;padding:9px 12px;border:1px solid #39475c;border-radius:12px;background:#111824;color:#cbd5e1;text-align:left;font:500 12px/1.5 Fredoka,sans-serif";
+    const diagnosticSummary=document.createElement("summary");
+    diagnosticSummary.textContent="View connection details";
+    diagnosticSummary.style.cssText="cursor:pointer;color:#dbeafe;font-weight:700";
+    const diagnosticText=document.createElement("pre");
+    diagnosticText.style.cssText="white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0;color:#ffb4b4;font:500 11px/1.5 monospace";
+    diagnosticText.textContent=String(title||"Startup failed")+"\\n"+String(detail||"No additional error details were reported.").slice(0,1400);
+    diagnostic.append(diagnosticSummary,diagnosticText);
     let practiceStarted=false;
 
     const enterPracticeOnly=()=>{
@@ -4011,7 +4021,7 @@ showScreen("menu");
       loadNextSource();
     });
     practiceButton.addEventListener("click",()=>{practiceSelected=true;if(retryTimer){clearTimeout(retryTimer);retryTimer=null}if(activeScript){activeScript.remove();activeScript=null}enterPracticeOnly()});
-    practiceWrap.append(retryOnlineButton,practiceButton,practiceTimer);
+    practiceWrap.append(retryOnlineButton,practiceButton,practiceTimer,diagnostic);
     const progress=card.querySelector(".loading-progress");
     if(progress)card.insertBefore(practiceWrap,progress);
     else card.appendChild(practiceWrap);
