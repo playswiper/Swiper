@@ -2958,7 +2958,7 @@ async function refreshChatMessages(){
  q.data.forEach(m=>{
   const person=people.get(m.sender_id)||{},el=document.createElement("div");el.className="social-row";el.style.alignItems="flex-start";
   const safePersonAvatarUrl=swiperSafeImageUrl(person.avatar_image_url);
-  if(safePersonAvatarUrl)const img=document.createElement("img");img.src=safePersonAvatarUrl;img.alt="";img.loading="lazy";img.referrerPolicy="no-referrer";img.style.cssText="width:34px;height:34px;object-fit:cover;border-radius:50%;flex:0 0 34px";img.onerror=()=>img.remove();el.append(img)}
+  if(safePersonAvatarUrl){const img=document.createElement("img");img.src=safePersonAvatarUrl;img.alt="";img.loading="lazy";img.referrerPolicy="no-referrer";img.style.cssText="width:34px;height:34px;object-fit:cover;border-radius:50%;flex:0 0 34px";img.onerror=()=>img.remove();el.append(img)}
   else{const av=document.createElement("div");av.className="mini-avatar";av.textContent=(person.display_name||person.username||"?").slice(0,1).toUpperCase();av.style.setProperty("--avatar",person.avatar_color||"#FF402B");av.dataset.shape=person.avatar_shape||"square";el.append(av)}
   const body=document.createElement("div");body.style.cssText="min-width:0;overflow-wrap:anywhere;max-width:100%";
   const name=document.createElement("div");name.className="social-name";name.textContent=(person.display_name||person.username||"Player")+(Number(person.tournament_crowns||0)>0?" 👑":"")+(m.sender_id===user.id?" (you)":"");if(person.is_verified)name.append(verifiedMark(true));
@@ -2966,7 +2966,7 @@ async function refreshChatMessages(){
   if(m.message_type==="image"||m.message_type==="gif"){
    const media=String(m.media_path?(signedMedia.get(m.media_path)||""):(m.media_url||""));
     const safeMediaUrl=swiperSafeHttpUrl(media);
-   if(safeMediaUrl)
+   if(safeMediaUrl){
     const img=document.createElement("img");img.className="chat-message-media";img.src=safeMediaUrl;img.alt=String(m.media_alt|| (m.message_type==="gif"?"GIF":"Image")).slice(0,300);img.loading="lazy";img.referrerPolicy="no-referrer";img.onerror=()=>{img.remove();const fallback=document.createElement("a");fallback.href=safeMediaUrl;fallback.target="_blank";fallback.rel="noopener noreferrer";fallback.textContent="Open media";body.append(fallback)};body.append(img);
     if(m.message_type==="gif"){const attribution=document.createElement("div");attribution.className="chat-media-attribution";attribution.textContent="GIF via Wikimedia Commons";body.append(attribution)}
    }else{const unavailable=document.createElement("div");unavailable.className="small";unavailable.textContent="Media unavailable.";body.append(unavailable)}
