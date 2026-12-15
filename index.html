@@ -3894,7 +3894,7 @@ showScreen("menu");
     const code=makeErrorCode();
     if(recoveryShown){
       const caption=document.getElementById("swiperLoadingCaption");
-      if(caption)caption.textContent="RETRYING ONLINE CONNECTION…";
+      if(caption)caption.textContent="ONLINE MODE UNAVAILABLE — CHOOSE AN OPTION";
       return;
     }
     recoveryShown=true;
@@ -3915,6 +3915,10 @@ showScreen("menu");
     practiceButton.type="button";
     practiceButton.textContent="Continue to Practice Only";
     practiceButton.style.cssText="display:block;width:min(100%,320px);min-height:50px;padding:13px 22px;border:0;border-radius:999px;background:#fff;color:#10131b;font:800 16px Fredoka,sans-serif;cursor:pointer;box-shadow:0 5px 24px #0008";
+    const retryOnlineButton=document.createElement("button");
+    retryOnlineButton.type="button";
+    retryOnlineButton.textContent="Retry Online";
+    retryOnlineButton.style.cssText="display:block;width:min(100%,320px);min-height:46px;padding:11px 18px;border:1px solid #53647c;border-radius:999px;background:#202a39;color:#f4f7ff;font:700 15px Fredoka,sans-serif;cursor:pointer";
     const practiceTimer=document.createElement("p");
     practiceTimer.setAttribute("role","status");
     practiceTimer.setAttribute("aria-live","polite");
@@ -3994,8 +3998,20 @@ showScreen("menu");
       }
     };
 
+    retryOnlineButton.addEventListener("click",()=>{
+      if(finished||practiceSelected)return;
+      if(retryTimer){clearTimeout(retryTimer);retryTimer=null}
+      if(activeScript){activeScript.remove();activeScript=null}
+      attempt=0;
+      sourceFailures.length=0;
+      recoveryShown=false;
+      practiceWrap.remove();
+      const caption=document.getElementById("swiperLoadingCaption");
+      if(caption)caption.textContent="RETRYING ONLINE CONNECTION…";
+      loadNextSource();
+    });
     practiceButton.addEventListener("click",()=>{practiceSelected=true;if(retryTimer){clearTimeout(retryTimer);retryTimer=null}if(activeScript){activeScript.remove();activeScript=null}enterPracticeOnly()});
-    practiceWrap.append(practiceButton,practiceTimer);
+    practiceWrap.append(retryOnlineButton,practiceButton,practiceTimer);
     const progress=card.querySelector(".loading-progress");
     if(progress)card.insertBefore(practiceWrap,progress);
     else card.appendChild(practiceWrap);
@@ -4032,9 +4048,10 @@ showScreen("menu");
     if(activeScript){activeScript.remove();activeScript=null}
     if(attempt>=sources.length){
       showStartupError("Swiper could not load its required app library","The Supabase browser library could not be loaded. Attempts: "+(sourceFailures.join(" | ")||"No CDN response was received.")+". The database itself is online; check whether this browser or network blocks these script hosts.");
+      // Stop here instead of silently cycling through every CDN forever.
+      // The recovery UI offers an explicit online retry and Practice Only fallback.
       attempt=0;
-      if(retryTimer)clearTimeout(retryTimer);
-      retryTimer=setTimeout(()=>{retryTimer=null;if(!finished&&!practiceSelected&&!window.__swiperBooted)loadNextSource()},2000);
+      if(retryTimer){clearTimeout(retryTimer);retryTimer=null}
       return;
     }
     const url=sources[attempt++];
@@ -4074,7 +4091,7 @@ showScreen("menu");
     if(window.supabase&&typeof window.__bootSwiper==="function"&&boot())clearInterval(bootWatch);
   },250);
   setTimeout(()=>{
-    if(!finished&&!practiceSelected&&!window.__swiperBooted)showStartupError("Swiper could not finish starting","Online startup is still retrying automatically every 2 seconds. Choose Practice Only only if you want to play offline.");
+    if(!finished&&!practiceSelected&&!window.__swiperBooted)showStartupError("Swiper could not finish starting","Online startup could not complete. Tap Retry Online to try again, or choose Practice Only to play offline.");
   },23000);
 })();
 </script>
