@@ -3932,7 +3932,7 @@ showScreen("menu");
     diagnosticSummary.style.cssText="cursor:pointer;color:#dbeafe;font-weight:700";
     const diagnosticText=document.createElement("pre");
     diagnosticText.style.cssText="white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0;color:#ffb4b4;font:500 11px/1.5 monospace";
-    diagnosticText.textContent=String(title||"Startup failed")+"\\n"+String(detail||"No additional error details were reported.").slice(0,1400);
+    diagnosticText.textContent=String(title||"Startup failed")+"\n"+String(detail||"No additional error details were reported.").slice(0,1400);
     diagnostic.append(diagnosticSummary,diagnosticText);
     let practiceStarted=false;
 
