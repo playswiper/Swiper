@@ -3875,7 +3875,7 @@ showScreen("menu");
   }
   const loadingStartedAt=Date.now();
   const minimumLoadingMs=1800;
-  let finished=false,attempt=0,activeScript=null,recoveryShown=false,practiceSelected=false,retryTimer=null;
+  let finished=false,attempt=0,activeScript=null,recoveryShown=false,practiceSelected=false,retryTimer=null,bootFailure=null;
   // Use the explicit browser UMD bundle first. Do not load esm.sh here:
   // this loader creates classic script tags and needs window.supabase, not ESM exports.
   const sources=[
@@ -4018,6 +4018,11 @@ showScreen("menu");
       practiceWrap.remove();
       const caption=document.getElementById("swiperLoadingCaption");
       if(caption)caption.textContent="RETRYING ONLINE CONNECTION…";
+      if(window.supabase&&typeof window.supabase.createClient==="function"&&bootFailure){
+        bootFailure=null;
+        if(boot())return;
+        return;
+      }
       loadNextSource();
     });
     practiceButton.addEventListener("click",()=>{practiceSelected=true;if(retryTimer){clearTimeout(retryTimer);retryTimer=null}if(activeScript){activeScript.remove();activeScript=null}enterPracticeOnly()});
@@ -4048,7 +4053,8 @@ showScreen("menu");
       return true;
     }catch(e){
       window.__swiperBooted=false;
-      showStartupError("Swiper could not start",(e&&e.name?e.name+": ":"")+(e&&e.message?e.message:String(e)));
+      bootFailure=e;
+      showStartupError("Swiper could not start",(e&&e.name?e.name+": ":"")+(e&&e.message?e.message:String(e))+"\nThe Supabase browser library loaded; the failure occurred inside Swiper startup.");
       return false;
     }
   }
@@ -4087,7 +4093,12 @@ showScreen("menu");
         noteSourceFailure(url,"loaded without the expected browser client");
         script.remove();activeScript=null;loadNextSource();return;
       }
-      if(!boot()){noteSourceFailure(url,"client loaded, but Swiper initialization failed");loadNextSource()}
+      if(!boot()){
+        // The client library is already loaded. Trying alternate CDNs cannot
+        // repair an exception in Swiper itself and can repeat partial startup.
+        // Keep the real initialization exception visible for diagnosis.
+        return;
+      }
     };
     script.onerror=()=>{
       if(settled||finished)return;
