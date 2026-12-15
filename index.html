@@ -3806,7 +3806,7 @@ function showShopReveal(){
 showScreen("menu");
 // Signal that the real game UI has been constructed. The startup loader listens
 // for this explicit milestone so it can dismiss even if a later boot callback stalls.
-try{window.dispatchEvent(new CustomEvent("swiper:app-ready"))}catch(e){console.warn("Swiper ready signal could not be dispatched",e)}
+try{if(typeof window.__swiperMarkReady==="function")window.__swiperMarkReady();window.dispatchEvent(new CustomEvent("swiper:app-ready"))}catch(e){console.warn("Swiper ready signal could not be dispatched",e)}
 })();
 };
 </script>
@@ -4049,6 +4049,7 @@ try{window.dispatchEvent(new CustomEvent("swiper:app-ready"))}catch(e){console.w
     },remaining);
     document.getElementById("swiperPracticeOnlyRecovery")?.remove();
   }
+  window.__swiperMarkReady=dismissStartupLoading;
   window.addEventListener("swiper:app-ready",dismissStartupLoading,{once:true});
   function boot(){
     if(finished||practiceSelected||window.__swiperBooted||!window.supabase||typeof window.__bootSwiper!=="function")return false;
