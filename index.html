@@ -3804,6 +3804,9 @@ function showShopReveal(){
 
 
 showScreen("menu");
+// Signal that the real game UI has been constructed. The startup loader listens
+// for this explicit milestone so it can dismiss even if a later boot callback stalls.
+try{window.dispatchEvent(new CustomEvent("swiper:app-ready"))}catch(e){console.warn("Swiper ready signal could not be dispatched",e)}
 })();
 };
 </script>
@@ -4032,6 +4035,21 @@ showScreen("menu");
     else card.appendChild(practiceWrap);
 
   }
+  function dismissStartupLoading(){
+    finished=true;
+    recoveryShown=false;
+    if(retryTimer){clearTimeout(retryTimer);retryTimer=null}
+    const loading=document.getElementById("swiperLoading");
+    if(!loading)return;
+    const remaining=Math.max(0,minimumLoadingMs-(Date.now()-loadingStartedAt));
+    setTimeout(()=>{
+      if(!loading.isConnected)return;
+      loading.classList.add("fade-out");
+      setTimeout(()=>loading.remove(),700);
+    },remaining);
+    document.getElementById("swiperPracticeOnlyRecovery")?.remove();
+  }
+  window.addEventListener("swiper:app-ready",dismissStartupLoading,{once:true});
   function boot(){
     if(finished||practiceSelected||window.__swiperBooted||!window.supabase||typeof window.__bootSwiper!=="function")return false;
     window.__swiperBooted=true;
