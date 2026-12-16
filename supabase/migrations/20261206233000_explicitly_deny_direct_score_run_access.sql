@@ -1,0 +1,2 @@
+drop policy if exists swiper_score_runs_deny_client_access on public.swiper_score_runs;
+create policy swiper_score_runs_deny_client_access on public.swiper_score_runs for all to anon,authenticated using (false) with check (false);

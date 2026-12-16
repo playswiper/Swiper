@@ -1,0 +1,5 @@
+-- Retired historical migration.
+-- Swiper no longer contains ad monetization, ad-watch sessions, coin ad rewards,
+-- or ad-free rewards. This migration intentionally creates no objects.
+-- The later remove_swiper_ad_features migration is retained as an idempotent
+-- cleanup for databases that applied the original versions of these migrations.
