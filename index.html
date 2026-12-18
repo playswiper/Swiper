@@ -2467,7 +2467,8 @@ async function loadTradeCenter(){
  if(!user||isSwiperGuestSession()){tradeSetStatus("Sign in with an account to trade.",true);$("tradeList").innerHTML='<div class="empty">Trading is available to signed-in players.</div>';return}
  tradeSetStatus("Refreshing trades…");
  try{
-  const expiryResult=await db.rpc("swiper_trade_cleanup_expired");if(expiryResult.error)throw expiryResult.error;
+  // Expired trades are cleaned by the trusted database cron job. The browser
+  // role intentionally cannot execute the global cleanup RPC.
   await loadOrbCenter();
   const [tradesResult,inventoryResult,noticeResult]=await Promise.all([
    db.from("swiper_trades").select("id,requester_id,recipient_id,status,requester_confirmed,recipient_confirmed,expires_at,created_at").or("requester_id.eq."+user.id+",recipient_id.eq."+user.id).order("updated_at",{ascending:false}).limit(30),
