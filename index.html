@@ -2594,21 +2594,26 @@ async function checkSwiperDailyRewardOnLogin(){
  }catch(error){console.warn("Daily login reward check failed:",error)}
  finally{swiperDailyRewardCheckBusy=false}
 }
-$("swiperDailyRewardLater").addEventListener("click",()=>{$("swiperDailyRewardPopup").hidden=true;$("swiperDailyRewardLater").textContent="Later"});
-$("swiperDailyRewardClaim").addEventListener("click",async()=>{
- const button=$("swiperDailyRewardClaim"),status=$("swiperDailyRewardStatus");
- button.disabled=true;button.textContent="Claiming…";status.textContent="";
- try{
-  const {data,error}=await db.rpc("swiper_shop_claim_daily_reward");
-  if(error)throw error;
-  if(screen==="shop")await loadSwiperShop();
-  $("swiperDailyRewardTitle").textContent="Reward claimed!";
-  $("swiperDailyRewardDescription").textContent="You received "+data.points_awarded+" coins"+(data.item_packs_awarded?" and "+data.item_packs_awarded+" Rare Crates with 5× luck.":"! Come back tomorrow for your next daily reward.");
-  $("swiperDailyRewardStreak").textContent="🔥 "+Number(data.streak_days||0)+" day streak";
-  button.textContent="Claimed";button.disabled=true;
-  $("swiperDailyRewardPopup").hidden=true;
- }catch(error){status.textContent=error.message||"Could not claim your daily reward.";button.disabled=false;button.textContent="Try again"}
-});
+function bindSwiperDailyRewardControls(){
+ const later=$("swiperDailyRewardLater"),claim=$("swiperDailyRewardClaim");
+ if(later&&!later.dataset.bound){later.dataset.bound="true";later.addEventListener("click",()=>{const popup=$("swiperDailyRewardPopup");if(popup)popup.hidden=true;later.textContent="Later"})}
+ if(claim&&!claim.dataset.bound){claim.dataset.bound="true";claim.addEventListener("click",async()=>{
+  const button=$("swiperDailyRewardClaim"),status=$("swiperDailyRewardStatus"),popup=$("swiperDailyRewardPopup");
+  if(!button||!status||!popup)return;
+  button.disabled=true;button.textContent="Claiming…";status.textContent="";
+  try{
+   const {data,error}=await db.rpc("swiper_shop_claim_daily_reward");
+   if(error)throw error;
+   if(screen==="shop")await loadSwiperShop();
+   const title=$("swiperDailyRewardTitle"),description=$("swiperDailyRewardDescription"),streak=$("swiperDailyRewardStreak");
+   if(title)title.textContent="Reward claimed!";
+   if(description)description.textContent="You received "+Number(data?.points_awarded||0)+" coins"+(data?.item_packs_awarded?" and "+data.item_packs_awarded+" Rare Crates with 5× luck.":"! Come back tomorrow for your next daily reward.");
+   if(streak)streak.textContent="🔥 "+Number(data?.streak_days||0)+" day streak";
+   button.textContent="Claimed";button.disabled=true;popup.hidden=true;
+  }catch(error){status.textContent=error?.message||"Could not claim your daily reward.";button.disabled=false;button.textContent="Try again"}
+ })}
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bindSwiperDailyRewardControls,{once:true});else bindSwiperDailyRewardControls();
 async function syncAccountUnsafe(){let verifiedUser=null;let cachedSession=null;try{const cached=await db.auth.getSession();if(cached.error)throw cached.error;cachedSession=cached.data?.session||null;verifiedUser=cachedSession?.user||null}catch(error){console.warn("Could not read the saved Swiper session yet:",error?.message||error)}const verification=await db.auth.getUser();if(!verification.error&&verification.data?.user)verifiedUser=verification.data.user;else if(verification.error&&!verifiedUser){console.warn("Server-verified account lookup failed and no saved session was available:",verification.error.message);verifiedUser=null}else if(cachedSession?.user&&!verification.data?.user){verifiedUser=cachedSession.user;console.warn("Keeping the locally restored Swiper session because the user verification returned no user.")}else if(verification.error)console.warn("Server verification is temporarily unavailable; keeping the saved session active:",verification.error.message);user=verifiedUser;window.__swiperActiveUserId=user?.id||null;profile=null;document.body.classList.toggle("guest-mode",!user);if(user&&await enforceSwiperAuthBan()){return}if(user){const {data,error}=await queryOwnSwipeProfile(user.id);if(error){console.error("Swiper profile sync failed:",error);msg("authMessage","SIGNED IN, BUT PROFILE SYNC FAILED: "+error.message+" — your account is still signed in; online profile features may not work.","error")}else if(data){profile=data}else{const candidate=String($("username").value.trim()||user.user_metadata?.username||user.user_metadata?.swipe_username||"").trim();if(validName(candidate)){const {data:made,error:ie}=await db.from("swipe_profiles").insert({id:user.id,username:candidate,avatar_color:"#FF402B",avatar_shape:"square"}).select("username,display_name,avatar_image_url,games_played,rank_name,avatar_color,avatar_shape,avatar_accent_color,avatar_explosion_color,avatar_trail,tournament_crowns,is_verified,equipped_emoji,avatar_preset").single();if(!ie)profile=made;else{console.error("Swiper profile creation failed:",ie);msg("authMessage","SIGNED IN, BUT PROFILE SETUP FAILED: "+ie.message+" — account is not in guest mode; fix the profile/database issue.","error")}}else{console.error("Swiper profile missing and no valid username is available for repair.");msg("authMessage","SIGNED IN, BUT YOUR SWIPER PROFILE IS MISSING. Enter your username in Account and try again.","error")}}}
 if(user&&profile?.is_banned&&(!profile.banned_until||new Date(profile.banned_until)>new Date())){showSwiperBanScreen(profile.banned_until,profile.moderation_message);return}if(user&&profile){try{const {data:modRows}=await db.from("swiper_moderator_badges").select("user_id").eq("user_id",user.id).limit(1);profile.mod_badge=!!(modRows&&modRows.length)}catch(e){profile.mod_badge=false}if(onlinePresenceChannel)trackSwiperOnline()}$("signedOut").classList.toggle("hidden",!!user);$("signedIn").classList.toggle("hidden",!user);$("authBadge").textContent=user?(isSwiperGuestSession()?"Guest session":"Signed in"):"Guest";$("signedName").textContent=profile?.username||user?.user_metadata?.username||user?.user_metadata?.swipe_username||user?.email?.split("@")[0]||(user?"Player":"Guest");if(profile){renderMenuIdentity();try{applyAvatar()}catch(avatarError){console.warn("Swiper arena avatar could not be applied:",avatarError)}}else renderMenuIdentity();if($("avatarGuest"))$("avatarGuest").classList.toggle("hidden",!!user&&!!profile);if($("avatarEditorContent"))$("avatarEditorContent").classList.toggle("hidden",!user||!profile);$("accountStatus").textContent=user?(isSwiperGuestSession()?"Guest session":"Signed in")+(profile?.username||user.user_metadata?.username||user.user_metadata?.swipe_username||user.email?.split("@")[0]?" · "+(profile?.username||user.user_metadata?.username||user.user_metadata?.swipe_username||user.email?.split("@")[0]):""):"Guest mode Sign in to save progress!";if(user&&profile){msg("authMessage","Account connected. Scores can be submitted online.","good");$("menuStatus").textContent="Signed in as "+(profile.username||"player")+" Ready to play";}else if(user){$("menuStatus").textContent="SIGNED IN, BUT PROFILE NOT SYNCED. Check the Account message for the database error. Some online features are unavailable until fixed.";}else $("menuStatus").textContent="Guest mode: Practice and Bot Play are available. Sign in for online matches, friends, chat, and publishing levels.";renderMenuIdentity();await Promise.all([loadBoard(),refreshSocial()]);if(user&&profile&&Number(profile.login_message_setting)===2&&String(profile.moderation_message||"").trim()&&!loginMessageShowing){loginMessageShowing=true;try{await showLoginMessage(String(profile.moderation_message).slice(0,2000),async()=>{const {data:resetResult,error}=await db.rpc("swipe_ack_login_message");if(error)throw error;if(resetResult!==true)throw Error("Could not reset the message flag.");profile.login_message_setting=1;return true})}catch(e){console.error("Login message reset failed:",e)}finally{loginMessageShowing=false}}if(user&&profile&&typeof window.swiperCheckNewUpdateOnLogin==="function"){await window.swiperCheckNewUpdateOnLogin()}if(user&&profile)await checkSwiperDailyRewardOnLogin()}
 let accountSyncInFlight=null,accountSyncQueued=false;
