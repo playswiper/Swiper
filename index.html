@@ -1384,7 +1384,9 @@ body.playing-fullscreen .layout.view-game #laneControlButtons .lane-control{
     <div class="sle-item" data-item="score">SCORE&nbsp; 000</div>
     <div class="sle-item" data-item="best">BEST&nbsp; 120</div>
     <div class="sle-item" data-item="options">••• MENU</div>
+    <div class="sle-item" data-item="menu">OPTIONS PANEL</div>
     <div class="sle-item" data-item="fps">FPS&nbsp; 60</div>
+    <div class="sle-item" data-item="swipe">SWIPE FEEDBACK</div>
     <div class="sle-item" data-item="controls"><span class="sle-controls"><span>↑</span><span>↓</span></span> MOVE</div>
     <div class="sle-item" data-item="team">MATCH HUD</div>
   </div>
@@ -1396,14 +1398,16 @@ body.playing-fullscreen .layout.view-game #laneControlButtons .lane-control{
  const $=id=>document.getElementById(id);
  const KEY="swiper-gameplay-layout-v1";
  const modal=$("swiperLayoutEditor"),stage=$("swiperLayoutEditorStage");
- const defaults={title:[18,10],score:[72,10],best:[88,10],options:[94,22],fps:[88,88],controls:[90,68],team:[50,91]};
+ const defaults={title:[18,10],score:[72,10],best:[88,10],options:[94,22],menu:[84,35],fps:[88,88],swipe:[50,50],controls:[90,68],team:[50,91]};
  let positions={},draft={},drag=null;
  const targets={
   title:()=>document.querySelector(".layout.view-game .game-title"),
   score:()=>document.querySelector(".layout.view-game .scores .scorebox:nth-child(1)"),
   best:()=>document.querySelector(".layout.view-game .scores .scorebox:nth-child(2)"),
   options:()=>$("optionsButton"),
+  menu:()=>$("optionsMenu"),
   fps:()=>$("betaGameplayHud"),
+  swipe:()=>$("betaSwipeEffect"),
   controls:()=>$("laneControlButtons"),
   team:()=>$("teamHud")
  };
