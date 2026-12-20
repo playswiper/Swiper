@@ -1865,6 +1865,41 @@ $("horrorMute").addEventListener("click",()=>{horrorMuted=!horrorMuted;if(horror
 $("horrorFullscreen").addEventListener("click",()=>{const el=$("horrorCinema");if(!document.fullscreenElement)el.requestFullscreen?.().catch(()=>{});else document.exitFullscreen?.()});
 function endRun(botLost=false,reason=""){if(!running)return;if(recordingPracticeRunId&&mode==="practice"){recordingPracticeFrameBuffer.push(makePracticeReplayFrame("death",reason||"Spike collision"));void flushPracticeReplayFrames().catch(error=>console.warn("Death frame is waiting to sync:",error?.message||error))}if(recordingLeaderboardRunId&&recordingLeaderboardRunId===activeScoreRunId){leaderboardReplayFrameBuffer.push(makeLeaderboardReplayFrame(botLost?"frame":"death",reason||(botLost?"Bot collision":"Spike collision")));void flushLeaderboardReplayFrames().catch(error=>console.warn("Leaderboard death frame is waiting to sync:",error?.message||error))}const previousBest=best;if(mode==="bot"&&botLost)explodeCharacter(bot,"#ff405b");else explodeCharacter(player,profile?.avatar_explosion_color||"#ff405b");running=false;paused=false;cancelAnimationFrame(raf);if(songLevelMode&&songMedia)songMedia.pause();if(mode!=="bot"&&mode!=="quick"&&score>best){best=score;localStorage.setItem(bestKey,String(best))}$("best").textContent=best;$("start").textContent="Play again";if(mode==="bot"){const result=botLost?"You won! The bot died.":"You lost! You died.";ready(result,"Your score: "+score+" Bot score: "+botScore+". "+(score>previousBest?"New personal best!":"Play another round?"))}else if(reason)ready("Try again!","Your score: "+score+". You hit a spike. Switch to the other lane to avoid the spikes.");else ready("Run over","You scored "+score+". "+(score>previousBest?"New personal best!":"Try again to beat your record."));if(document.body.classList.contains("swiper-practice-only")){const reconnectButton=$("swiperReconnectUnlock");if(reconnectButton)reconnectButton.hidden=false}if(mode==="quick"&&matchRoomId)handleQuickRunEnd();if(mode!=="community"&&mode!=="quick")sendScore()}
 arena.addEventListener("pointerdown",()=>{const video=$("arenaVideo");if(!video.classList.contains("hidden")&&video.paused){video.muted=false;video.volume=1;video.play().catch(()=>{})}},{passive:true});async function pauseGame(){if(mode==="quick"&&matchRoomId)return;if(running){scoreRunPauseStartedAt=performance.now();if(activeScoreRunId){const pausedRun=await db.rpc("swiper_pause_score_run",{p_run_id:activeScoreRunId});if(pausedRun.error)console.warn("Could not pause server-owned score timer:",pausedRun.error.message)}running=false;paused=true;cancelAnimationFrame(raf);if(songLevelMode&&songMedia)songMedia.pause();$("overlayTitle").textContent="Paused";$("overlayText").textContent="Your run is waiting."; $("overlayStart").textContent="Resume";overlay.hidden=false;if($("pause"))$("pause").textContent="Resume"}else if(paused)startGame()}
+/* Swiper anti-automation guard.
+   The official Swiper AutoPilot content script injects these stable DOM markers.
+   Chrome debugger input can be isTrusted=true, so trust flags alone are not a defense. */
+let swiperAutopilotExtensionDetected=false;
+function swiperDetectAutopilotExtension(){
+  if(swiperAutopilotExtensionDetected)return;
+  const root=document.documentElement;
+  const found=!!(
+    document.getElementById("swiper-autopilot-hud")||
+    document.getElementById("swiper-autopilot-overlay")||
+    root?.dataset?.swiperAutopilot
+  );
+  if(!found)return;
+  swiperAutopilotExtensionDetected=true;
+  document.body?.classList.add("swiper-autopilot-detected");
+  const notice=document.createElement("div");
+  notice.id="swiperAutopilotBlockedNotice";
+  notice.setAttribute("role","status");
+  notice.setAttribute("aria-live","polite");
+  notice.textContent="AutoPilot extension detected and blocked. Keyboard automation is disabled; use normal swipes or touch controls.";
+  notice.style.cssText="position:fixed;z-index:2147483647;top:calc(env(safe-area-inset-top) + 12px);left:50%;transform:translateX(-50%);width:min(560px,calc(100vw - 24px));padding:12px 16px;border:1px solid #8b5360;border-radius:13px;background:#21151b;color:#ffe2e8;text-align:center;font:600 13px/1.4 Fredoka,sans-serif;box-shadow:0 12px 36px #000b;pointer-events:none";
+  document.body?.append(notice);
+  document.getElementById("swiper-autopilot-hud")?.remove();
+  document.getElementById("swiper-autopilot-overlay")?.remove();
+}
+swiperDetectAutopilotExtension();
+const swiperAutopilotObserver=new MutationObserver(swiperDetectAutopilotExtension);
+if(document.documentElement)swiperAutopilotObserver.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["data-swiper-autopilot"]});
+window.addEventListener("keydown",event=>{
+  if(!swiperAutopilotExtensionDetected)return;
+  if(["ArrowUp","ArrowDown","w","W","s","S"].includes(event.key)){
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }
+},true);
 function move(direction,sourceEvent=null){
   if(!sourceEvent||sourceEvent.isTrusted!==true)return;
   if(running&&!paused){
