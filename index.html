@@ -1353,135 +1353,7 @@ body.playing-fullscreen .layout.view-game #laneControlButtons .lane-control{
     if(blocked)return;blocked=true;
     clearInterval(heartbeat);try{channel?.postMessage({type:"duplicate",id})}catch{}
     document.documentElement.innerHTML='<head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Swiper already open</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#10131b;color:#f4f7ff;font:600 16px Fredoka,sans-serif;text-align:center;padding:24px;box-sizing:border-box}.card{max-width:420px;padding:28px;border:1px solid #2b3547;border-radius:20px;background:#151b27}h1{font-size:27px}p{color:#9aa8bd;line-height:1.5}button{padding:12px 18px;border:1px solid #39465b;border-radius:12px;background:#252f40;color:white;font:inherit;cursor:pointer}</style></head><body><main class="card"><h1>Swiper is already open</h1><p>To help prevent automated multi-tab play, only one Swiper tab can run at a time. Switch to your existing Swiper tab.</p><button onclick="location.reload()">Check again</button></main>
-<style id="swiper-layout-editor-styles">
-#swiperLayoutEditor[hidden]{display:none!important}
-#swiperLayoutEditor{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;gap:12px;padding:max(12px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom));background:#080d14f5;backdrop-filter:blur(12px);color:#f4f7ff;overflow:auto}
-#swiperLayoutEditor .sle-top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1100px;width:100%;margin:0 auto}
-#swiperLayoutEditor h2{font:700 22px Fredoka,sans-serif;margin:0}
-#swiperLayoutEditor .sle-sub{font:12px/1.45 Fredoka,sans-serif;color:#9aa8bd;margin:3px 0 0}
-#swiperLayoutEditor .sle-stage{position:relative;isolation:isolate;width:min(100%,1100px);height:min(68dvh,680px);min-height:340px;margin:0 auto;border:1px solid #35465d;border-radius:18px;overflow:hidden;background:radial-gradient(ellipse at 25% 20%,#202a36,#0b111b 65%);touch-action:pan-y}
-#swiperLayoutEditor .sle-stage:before{content:"";position:absolute;inset:50% 0 auto;border-top:1px dashed #71809755}
-#swiperLayoutEditor .sle-label{position:absolute;left:14px;top:12px;color:#71839b;font:700 9px Fredoka,sans-serif;letter-spacing:2px}
-#swiperLayoutEditor .sle-player{position:absolute;left:22%;top:50%;width:22px;height:22px;transform:translate(-50%,-50%);border-radius:7px;background:#ff402b;box-shadow:0 0 20px #ff402b66;pointer-events:none}
-#swiperLayoutEditor .sle-spike{position:absolute;right:15%;top:26%;width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-bottom:25px solid #ff6d91;filter:drop-shadow(0 0 8px #ff6d9155);pointer-events:none}
-#swiperLayoutEditor .sle-spike.s2{top:auto;bottom:22%;right:35%;transform:rotate(180deg)}
-#swiperLayoutEditor .sle-item{position:absolute;z-index:3;display:flex;align-items:center;justify-content:center;gap:6px;min-width:54px;min-height:34px;padding:7px 10px;border:1px dashed #8fa8c9;border-radius:10px;background:#151f2eeF;color:#f4f7ff;font:700 12px Fredoka,sans-serif;box-shadow:0 5px 16px #0008;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;white-space:nowrap}
-#swiperLayoutEditor .sle-item:active{cursor:grabbing;border-color:#ffd078;background:#273349}
-#swiperLayoutEditor .sle-item[data-item="title"]{font-size:13px}
-#swiperLayoutEditor .sle-item[data-item="fps"]{font-size:11px;color:#b9c9df}
-#swiperLayoutEditor .sle-controls{display:flex;gap:5px}
-#swiperLayoutEditor .sle-controls span{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:#263449}
-#swiperLayoutEditor .sle-actions{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;width:min(100%,1100px);margin:0 auto}
-#swiperLayoutEditor .sle-actions button{min-width:112px}
-#swiperLayoutEditor .sle-tip{text-align:center;color:#9aa8bd;font:11px Fredoka,sans-serif;margin:0}
-@media(max-width:600px){#swiperLayoutEditor .sle-stage{height:58dvh;min-height:330px}#swiperLayoutEditor .sle-top{align-items:flex-start}#swiperLayoutEditor h2{font-size:19px}#swiperLayoutEditor .sle-actions button{flex:1;min-width:0}}
-</style>
-<div id="swiperLayoutEditor" hidden role="dialog" aria-modal="true" aria-labelledby="swiperLayoutEditorTitle">
-  <div class="sle-top"><div><h2 id="swiperLayoutEditorTitle">Gameplay layout editor</h2><p class="sle-sub">Practice arena preview · Drag the outlined items to reposition them.</p></div><button type="button" class="secondary" id="swiperLayoutEditorClose" aria-label="Close layout editor">✕</button></div>
-  <div class="sle-stage" id="swiperLayoutEditorStage" aria-label="Draggable practice arena layout preview">
-    <span class="sle-label">PRACTICE AREA PREVIEW</span><span class="sle-player"></span><span class="sle-spike"></span><span class="sle-spike s2"></span>
-    <div class="sle-item" data-item="title">PRACTICE RUN</div>
-    <div class="sle-item" data-item="score">SCORE&nbsp; 000</div>
-    <div class="sle-item" data-item="best">BEST&nbsp; 120</div>
-    <div class="sle-item" data-item="options">••• MENU</div>
-    <div class="sle-item" data-item="menu">OPTIONS PANEL</div>
-    <div class="sle-item" data-item="fps">FPS&nbsp; 60</div>
-    <div class="sle-item" data-item="swipe">SWIPE FEEDBACK</div>
-    <div class="sle-item" data-item="controls"><span class="sle-controls"><span>↑</span><span>↓</span></span> MOVE</div>
-    <div class="sle-item" data-item="team">MATCH HUD</div>
-  </div>
-  <p class="sle-tip">Drag any item. Positions are saved on this device and used during gameplay.</p>
-  <div class="sle-actions"><button type="button" class="secondary" id="swiperLayoutReset">Reset positions</button><button type="button" class="secondary" id="swiperLayoutCancel">Cancel</button><button type="button" class="primary" id="swiperLayoutSave">Save layout</button></div>
-</div>
-<script id="swiper-gameplay-layout-editor">
-(()=> {
- const $=id=>document.getElementById(id);
- const KEY="swiper-gameplay-layout-v1";
- const modal=$("swiperLayoutEditor"),stage=$("swiperLayoutEditorStage");
- const defaults={title:[18,10],score:[72,10],best:[88,10],options:[94,22],menu:[84,35],fps:[88,88],swipe:[50,50],controls:[90,68],team:[50,91]};
- let positions={},draft={},drag=null;
- const targets={
-  title:()=>document.querySelector(".layout.view-game .game-title"),
-  score:()=>document.querySelector(".layout.view-game .scores .scorebox:nth-child(1)"),
-  best:()=>document.querySelector(".layout.view-game .scores .scorebox:nth-child(2)"),
-  options:()=>$("optionsButton"),
-  menu:()=>$("optionsMenu"),
-  fps:()=>$("betaGameplayHud"),
-  swipe:()=>$("betaSwipeEffect"),
-  controls:()=>$("laneControlButtons"),
-  team:()=>$("teamHud")
- };
- const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
- const read=()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||"{}");return v&&typeof v==="object"?v:{}}catch{return {}}};
- function placePreview(){
-  const rect=stage.getBoundingClientRect();
-  stage.querySelectorAll(".sle-item").forEach(el=>{
-   const [x,y]=draft[el.dataset.item]||defaults[el.dataset.item];
-   el.style.left=(clamp(x,3,97)/100*rect.width)+"px";
-   el.style.top=(clamp(y,5,95)/100*rect.height)+"px";
-   el.style.transform="translate(-50%,-50%)";
-  });
- }
- function apply(){
-  positions=read();
-  for(const [key,get] of Object.entries(targets)){
-   const el=get();if(!el)continue;
-   const point=positions[key]||defaults[key];
-   if(!point)continue;
-   el.style.setProperty("position","fixed","important");
-   el.style.setProperty("left",point[0]+"vw","important");
-   el.style.setProperty("top",point[1]+"vh","important");
-   el.style.setProperty("right","auto","important");
-   el.style.setProperty("bottom","auto","important");
-   el.style.setProperty("margin","0","important");
-   el.style.setProperty("transform","translate(-50%,-50%)","important");
-   el.style.setProperty("z-index","1105","important");
-   el.style.setProperty("max-width","min(92vw,520px)","important");
-  }
- }
- function clearApplied(){
-  for(const get of Object.values(targets)){
-   const el=get();if(!el)continue;
-   ["position","left","top","right","bottom","margin","transform","z-index","max-width"].forEach(k=>el.style.removeProperty(k));
-  }
- }
- function open(){
-  positions=read();draft={...defaults,...positions};modal.hidden=false;document.body.style.overflow="hidden";requestAnimationFrame(placePreview);
- }
- function close(){modal.hidden=true;document.body.style.overflow="";drag=null}
- $("swiperLayoutEditorButton")?.addEventListener("click",open);
- $("swiperLayoutEditorClose")?.addEventListener("click",close);
- $("swiperLayoutCancel")?.addEventListener("click",close);
- modal?.addEventListener("click",e=>{if(e.target===modal)close()});
- $("swiperLayoutReset")?.addEventListener("click",()=>{draft={...defaults};placePreview()});
- $("swiperLayoutSave")?.addEventListener("click",()=>{
-  const clean={};for(const [k,v] of Object.entries(draft))clean[k]=[clamp(Number(v[0])||50,3,97),clamp(Number(v[1])||50,5,95)];
-  try{localStorage.setItem(KEY,JSON.stringify(clean));positions=clean;apply();close();const b=$("swiperLayoutEditorButton");if(b){const old=b.textContent;b.textContent="Saved ✓";setTimeout(()=>b.textContent=old,1500)}}catch(e){alert("Could not save your layout on this device.")}
- });
- stage?.querySelectorAll(".sle-item").forEach(el=>{
-  el.addEventListener("pointerdown",e=>{
-   if(e.button!==undefined&&e.button!==0)return;
-   e.preventDefault();const r=stage.getBoundingClientRect();const item=el.dataset.item;
-   const p=draft[item]||defaults[item];
-   drag={item,pointerId:e.pointerId,dx:e.clientX-r.left-p[0]/100*r.width,dy:e.clientY-r.top-p[1]/100*r.height};
-   el.setPointerCapture?.(e.pointerId);
-  });
-  el.addEventListener("pointermove",e=>{
-   if(!drag||drag.item!==el.dataset.item||drag.pointerId!==e.pointerId)return;
-   const r=stage.getBoundingClientRect();
-   draft[drag.item]=[clamp((e.clientX-r.left-drag.dx)/r.width*100,3,97),clamp((e.clientY-r.top-drag.dy)/r.height*100,5,95)];
-   placePreview();
-  });
-  const stop=e=>{if(drag&&drag.item===el.dataset.item&&drag.pointerId===e.pointerId)drag=null};
-  el.addEventListener("pointerup",stop);el.addEventListener("pointercancel",stop);
- });
- window.addEventListener("resize",()=>{if(!modal.hidden)placePreview();apply()});
- document.addEventListener("keydown",e=>{if(!modal.hidden&&e.key==="Escape")close()});
- apply();
- const observer=new MutationObserver(()=>{if(document.querySelector(".layout.view-game"))apply()});
- observer.observe(document.body,{attributes:true,subtree:true,attributeFilter:["class"]});
-})();
-</script>
+
 
 </body>';
   };
@@ -6409,6 +6281,137 @@ body.swiper-offline-mode .layout.view-game>main>.arena {
 $("reset")?.addEventListener("click",async()=>{const email=String($("email")?.value||"").trim();if(!email||!email.includes("@")){const m=$("authMessage");if(m){m.textContent="Enter the email address on your Swiper account first.";m.className="message error"}return}const b=$("reset");b.disabled=true;try{const client=window.__swiperSupabaseClient;if(!client?.auth)throw Error("Authentication is not ready. Refresh and try again.");const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:"https://playswiper.com/"});if(error)throw error;const m=$("authMessage");if(m){m.textContent="Password reset email sent. Open its link to return to Swiper and choose a new password.";m.className="message good"}}catch(e){const m=$("authMessage");if(m){m.textContent="Password reset failed: "+(e.message||"Try again.");m.className="message error"}}finally{b.disabled=false}});
 let toast,timer;const notifySong=()=>{if(document.querySelector(".layout.view-game"))return;const media=$("songVideo")?.src?$("songVideo"):$("songAudio");if(!media?.src)return;const label=String($("songFile")?.files?.[0]?.name||"New radio song").replace(/\.[^.]+$/,"");if(!toast){toast=document.createElement("div");toast.id="swiperSongToast";toast.style.cssText="position:fixed;z-index:99999;top:calc(env(safe-area-inset-top) + 14px);left:50%;transform:translateX(-50%);max-width:calc(100vw - 24px);padding:12px 18px;border:1px solid #40516b;border-radius:14px;background:#151b27;color:#f4f7ff;font:700 14px Fredoka,sans-serif;box-shadow:0 12px 35px #0009";document.body.append(toast)}toast.textContent="♫ New radio song: "+label;toast.hidden=false;clearTimeout(timer);timer=setTimeout(()=>toast.hidden=true,4000)};$("songAudio")?.addEventListener("loadedmetadata",notifySong);$("songVideo")?.addEventListener("loadedmetadata",notifySong);
 const overlay=$("overlay"),inner=overlay?.querySelector(".overlay-inner");if(overlay&&inner){const mo=new MutationObserver(()=>{const title=$("overlayTitle")?.textContent||"";if(!/won|lost|tie|match ended/i.test(title)||inner.querySelector("#swiperRematch"))return;const b=document.createElement("button");b.id="swiperRematch";b.className="primary";b.type="button";b.textContent="Rematch — Find a new match";b.style.cssText="width:100%;margin:8px 0";b.addEventListener("click",()=>{overlay.hidden=true;$("menuQuick")?.click()});const start=$("overlayStart");start?.parentElement?.insertBefore(b,start)});mo.observe(overlay,{attributes:true,attributeFilter:["hidden"]});mo.observe($("overlayTitle"),{childList:true,characterData:true,subtree:true})}
+})();
+</script>
+
+
+<style id="swiper-layout-editor-styles">
+#swiperLayoutEditor[hidden]{display:none!important}
+#swiperLayoutEditor{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;gap:12px;padding:max(12px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom));background:#080d14f5;backdrop-filter:blur(12px);color:#f4f7ff;overflow:auto}
+#swiperLayoutEditor .sle-top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1100px;width:100%;margin:0 auto}
+#swiperLayoutEditor h2{font:700 22px Fredoka,sans-serif;margin:0}
+#swiperLayoutEditor .sle-sub{font:12px/1.45 Fredoka,sans-serif;color:#9aa8bd;margin:3px 0 0}
+#swiperLayoutEditor .sle-stage{position:relative;isolation:isolate;width:min(100%,1100px);height:min(68dvh,680px);min-height:340px;margin:0 auto;border:1px solid #35465d;border-radius:18px;overflow:hidden;background:radial-gradient(ellipse at 25% 20%,#202a36,#0b111b 65%);touch-action:pan-y}
+#swiperLayoutEditor .sle-stage:before{content:"";position:absolute;inset:50% 0 auto;border-top:1px dashed #71809755}
+#swiperLayoutEditor .sle-label{position:absolute;left:14px;top:12px;color:#71839b;font:700 9px Fredoka,sans-serif;letter-spacing:2px}
+#swiperLayoutEditor .sle-player{position:absolute;left:22%;top:50%;width:22px;height:22px;transform:translate(-50%,-50%);border-radius:7px;background:#ff402b;box-shadow:0 0 20px #ff402b66;pointer-events:none}
+#swiperLayoutEditor .sle-spike{position:absolute;right:15%;top:26%;width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-bottom:25px solid #ff6d91;filter:drop-shadow(0 0 8px #ff6d9155);pointer-events:none}
+#swiperLayoutEditor .sle-spike.s2{top:auto;bottom:22%;right:35%;transform:rotate(180deg)}
+#swiperLayoutEditor .sle-item{position:absolute;z-index:3;display:flex;align-items:center;justify-content:center;gap:6px;min-width:54px;min-height:34px;padding:7px 10px;border:1px dashed #8fa8c9;border-radius:10px;background:#151f2eeF;color:#f4f7ff;font:700 12px Fredoka,sans-serif;box-shadow:0 5px 16px #0008;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;white-space:nowrap}
+#swiperLayoutEditor .sle-item:active{cursor:grabbing;border-color:#ffd078;background:#273349}
+#swiperLayoutEditor .sle-item[data-item="title"]{font-size:13px}
+#swiperLayoutEditor .sle-item[data-item="fps"]{font-size:11px;color:#b9c9df}
+#swiperLayoutEditor .sle-controls{display:flex;gap:5px}
+#swiperLayoutEditor .sle-controls span{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:#263449}
+#swiperLayoutEditor .sle-actions{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;width:min(100%,1100px);margin:0 auto}
+#swiperLayoutEditor .sle-actions button{min-width:112px}
+#swiperLayoutEditor .sle-tip{text-align:center;color:#9aa8bd;font:11px Fredoka,sans-serif;margin:0}
+@media(max-width:600px){#swiperLayoutEditor .sle-stage{height:58dvh;min-height:330px}#swiperLayoutEditor .sle-top{align-items:flex-start}#swiperLayoutEditor h2{font-size:19px}#swiperLayoutEditor .sle-actions button{flex:1;min-width:0}}
+</style>
+<div id="swiperLayoutEditor" hidden role="dialog" aria-modal="true" aria-labelledby="swiperLayoutEditorTitle">
+  <div class="sle-top"><div><h2 id="swiperLayoutEditorTitle">Gameplay layout editor</h2><p class="sle-sub">Practice arena preview · Drag the outlined items to reposition them.</p></div><button type="button" class="secondary" id="swiperLayoutEditorClose" aria-label="Close layout editor">✕</button></div>
+  <div class="sle-stage" id="swiperLayoutEditorStage" aria-label="Draggable practice arena layout preview">
+    <span class="sle-label">PRACTICE AREA PREVIEW</span><span class="sle-player"></span><span class="sle-spike"></span><span class="sle-spike s2"></span>
+    <div class="sle-item" data-item="title">PRACTICE RUN</div>
+    <div class="sle-item" data-item="score">SCORE&nbsp; 000</div>
+    <div class="sle-item" data-item="best">BEST&nbsp; 120</div>
+    <div class="sle-item" data-item="options">••• MENU</div>
+    <div class="sle-item" data-item="menu">OPTIONS PANEL</div>
+    <div class="sle-item" data-item="fps">FPS&nbsp; 60</div>
+    <div class="sle-item" data-item="swipe">SWIPE FEEDBACK</div>
+    <div class="sle-item" data-item="controls"><span class="sle-controls"><span>↑</span><span>↓</span></span> MOVE</div>
+    <div class="sle-item" data-item="team">MATCH HUD</div>
+  </div>
+  <p class="sle-tip">Drag any item. Positions are saved on this device and used during gameplay.</p>
+  <div class="sle-actions"><button type="button" class="secondary" id="swiperLayoutReset">Reset positions</button><button type="button" class="secondary" id="swiperLayoutCancel">Cancel</button><button type="button" class="primary" id="swiperLayoutSave">Save layout</button></div>
+</div>
+<script id="swiper-gameplay-layout-editor">
+(()=> {
+ const $=id=>document.getElementById(id);
+ const KEY="swiper-gameplay-layout-v1";
+ const modal=$("swiperLayoutEditor"),stage=$("swiperLayoutEditorStage");
+ const defaults={title:[18,10],score:[72,10],best:[88,10],options:[94,22],menu:[84,35],fps:[88,88],swipe:[50,50],controls:[90,68],team:[50,91]};
+ let positions={},draft={},drag=null;
+ const targets={
+  title:()=>document.querySelector(".layout.view-game .game-title"),
+  score:()=>document.querySelector(".layout.view-game .scores .scorebox:nth-child(1)"),
+  best:()=>document.querySelector(".layout.view-game .scores .scorebox:nth-child(2)"),
+  options:()=>$("optionsButton"),
+  menu:()=>$("optionsMenu"),
+  fps:()=>$("betaGameplayHud"),
+  swipe:()=>$("betaSwipeEffect"),
+  controls:()=>$("laneControlButtons"),
+  team:()=>$("teamHud")
+ };
+ const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+ const read=()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||"{}");return v&&typeof v==="object"?v:{}}catch{return {}}};
+ function placePreview(){
+  const rect=stage.getBoundingClientRect();
+  stage.querySelectorAll(".sle-item").forEach(el=>{
+   const [x,y]=draft[el.dataset.item]||defaults[el.dataset.item];
+   el.style.left=(clamp(x,3,97)/100*rect.width)+"px";
+   el.style.top=(clamp(y,5,95)/100*rect.height)+"px";
+   el.style.transform="translate(-50%,-50%)";
+  });
+ }
+ function apply(){
+  positions=read();
+  for(const [key,get] of Object.entries(targets)){
+   const el=get();if(!el)continue;
+   const point=positions[key]||defaults[key];
+   if(!point)continue;
+   el.style.setProperty("position","fixed","important");
+   el.style.setProperty("left",point[0]+"vw","important");
+   el.style.setProperty("top",point[1]+"vh","important");
+   el.style.setProperty("right","auto","important");
+   el.style.setProperty("bottom","auto","important");
+   el.style.setProperty("margin","0","important");
+   el.style.setProperty("transform","translate(-50%,-50%)","important");
+   el.style.setProperty("z-index","1105","important");
+   el.style.setProperty("max-width","min(92vw,520px)","important");
+  }
+ }
+ function clearApplied(){
+  for(const get of Object.values(targets)){
+   const el=get();if(!el)continue;
+   ["position","left","top","right","bottom","margin","transform","z-index","max-width"].forEach(k=>el.style.removeProperty(k));
+  }
+ }
+ function open(){
+  positions=read();draft={...defaults,...positions};modal.hidden=false;document.body.style.overflow="hidden";requestAnimationFrame(placePreview);
+ }
+ function close(){modal.hidden=true;document.body.style.overflow="";drag=null}
+ $("swiperLayoutEditorButton")?.addEventListener("click",open);
+ $("swiperLayoutEditorClose")?.addEventListener("click",close);
+ $("swiperLayoutCancel")?.addEventListener("click",close);
+ modal?.addEventListener("click",e=>{if(e.target===modal)close()});
+ $("swiperLayoutReset")?.addEventListener("click",()=>{draft={...defaults};placePreview()});
+ $("swiperLayoutSave")?.addEventListener("click",()=>{
+  const clean={};for(const [k,v] of Object.entries(draft))clean[k]=[clamp(Number(v[0])||50,3,97),clamp(Number(v[1])||50,5,95)];
+  try{localStorage.setItem(KEY,JSON.stringify(clean));positions=clean;apply();close();const b=$("swiperLayoutEditorButton");if(b){const old=b.textContent;b.textContent="Saved ✓";setTimeout(()=>b.textContent=old,1500)}}catch(e){alert("Could not save your layout on this device.")}
+ });
+ stage?.querySelectorAll(".sle-item").forEach(el=>{
+  el.addEventListener("pointerdown",e=>{
+   if(e.button!==undefined&&e.button!==0)return;
+   e.preventDefault();const r=stage.getBoundingClientRect();const item=el.dataset.item;
+   const p=draft[item]||defaults[item];
+   drag={item,pointerId:e.pointerId,dx:e.clientX-r.left-p[0]/100*r.width,dy:e.clientY-r.top-p[1]/100*r.height};
+   el.setPointerCapture?.(e.pointerId);
+  });
+  el.addEventListener("pointermove",e=>{
+   if(!drag||drag.item!==el.dataset.item||drag.pointerId!==e.pointerId)return;
+   const r=stage.getBoundingClientRect();
+   draft[drag.item]=[clamp((e.clientX-r.left-drag.dx)/r.width*100,3,97),clamp((e.clientY-r.top-drag.dy)/r.height*100,5,95)];
+   placePreview();
+  });
+  const stop=e=>{if(drag&&drag.item===el.dataset.item&&drag.pointerId===e.pointerId)drag=null};
+  el.addEventListener("pointerup",stop);el.addEventListener("pointercancel",stop);
+ });
+ window.addEventListener("resize",()=>{if(!modal.hidden)placePreview();apply()});
+ document.addEventListener("keydown",e=>{if(!modal.hidden&&e.key==="Escape")close()});
+ apply();
+ const observer=new MutationObserver(()=>{if(document.querySelector(".layout.view-game"))apply()});
+ observer.observe(document.body,{attributes:true,subtree:true,attributeFilter:["class"]});
 })();
 </script>
 </body>
