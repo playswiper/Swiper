@@ -1901,6 +1901,7 @@ window.addEventListener("keydown",event=>{
   }
 },true);
 function move(direction,sourceEvent=null){
+  if(swiperAutopilotExtensionDetected&&sourceEvent?.type==="keydown")return;
   if(!sourceEvent||sourceEvent.isTrusted!==true)return;
   if(running&&!paused){
     const nextLane=direction===undefined?1-lane:(direction<0?0:1);
