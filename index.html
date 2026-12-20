@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en">
 <head>
-<link rel="icon" type="image/jpeg" href="/Images/FalviconMainImage.jpeg?v=20261220-2">
-<link rel="shortcut icon" type="image/jpeg" href="/Images/FalviconMainImage.jpeg?v=20261220-2">
-<link rel="apple-touch-icon" href="/Images/FalviconMainImage.jpeg?v=20261220-2">
+<link rel="icon" type="image/jpeg" href="/Images/Swiper%20Image%20Logo.jpg?v=20261220-3">
+<link rel="shortcut icon" type="image/jpeg" href="/Images/Swiper%20Image%20Logo.jpg?v=20261220-3">
+<link rel="apple-touch-icon" href="/Images/Swiper%20Image%20Logo.jpg?v=20261220-3">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#10131b">
@@ -3735,7 +3735,7 @@ document.addEventListener("visibilitychange",()=>{const v=$("arenaVideo");if(doc
     overlay.id="swiperTransitionLoader";
     overlay.setAttribute("role","status");
     overlay.setAttribute("aria-live","polite");
-    overlay.innerHTML='<div class="swiper-transition-card"><img class="swiper-transition-logo" src="https://raw.githubusercontent.com/playswiper/Swiper/2bf599e6c43d38185e9ab65b22b96b8208a8db9a/Images/FalviconMainImage.jpeg?v=20261119-1" alt="Swiper"><div class="swiper-transition-line"><span class="swiper-transition-word">Loading.</span></div></div>';
+    overlay.innerHTML='<div class="swiper-transition-card"><img class="swiper-transition-logo" src="https://playswiper.com/Images/Swiper%20Image%20Logo.jpg?v=20261220-3" alt="Swiper"><div class="swiper-transition-line"><span class="swiper-transition-word">Loading.</span></div></div>';
     document.body.appendChild(overlay);
     return overlay;
   }
@@ -3780,7 +3780,7 @@ document.addEventListener("visibilitychange",()=>{const v=$("arenaVideo");if(doc
   showScreen=function(name){
     // All non-game destinations use the same loading transition, including Settings.
     // Queue navigation instead of interrupting an active transition.
-    if(name!=="game"&&name!==screen&&["menu","match","online","account","leaderboard","avatar","friends","messages","community","settings","shop","song","trade","membership"].includes(name)){
+    if(name!=="game"&&(name==="settings"||name!==screen)&&["menu","match","online","account","leaderboard","avatar","friends","messages","community","settings","shop","song","trade","membership"].includes(name)){
       const receiver=this,args=arguments;
       showTransitionLoading(()=>originalShowScreen.apply(receiver,args));
       return;
