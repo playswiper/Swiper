@@ -3778,18 +3778,8 @@ document.addEventListener("visibilitychange",()=>{const v=$("arenaVideo");if(doc
   }
   const originalShowScreen=showScreen;
   showScreen=function(name){
-    // Settings must open immediately. Do not route it through the cosmetic
-    // transition queue: queued transitions can leave the settings screen
-    // waiting behind an already-running animation.
-    if(name==="settings"){
-      clearTimeout(midpointTimer);
-      clearTimeout(hideTimer);
-      clearInterval(tickTimer);
-      pendingNavigations.length=0;
-      if(overlay){overlay.classList.remove("swiper-transition-visible","swiper-transition-exit");}
-      active=false;
-      return originalShowScreen.call(this,name);
-    }
+    // All non-game destinations use the same loading transition, including Settings.
+    // Queue navigation instead of interrupting an active transition.
     if(name!=="game"&&name!==screen&&["menu","match","online","account","leaderboard","avatar","friends","messages","community","settings","shop","song","trade","membership"].includes(name)){
       const receiver=this,args=arguments;
       showTransitionLoading(()=>originalShowScreen.apply(receiver,args));
@@ -3797,7 +3787,7 @@ document.addEventListener("visibilitychange",()=>{const v=$("arenaVideo");if(doc
     }
     return originalShowScreen.apply(this,arguments);
   };
-})();
+})();;
 function updateEquippedEmojiOrbit(){if(!player)return;player.querySelectorAll(".swiper-equipped-emoji-orbit").forEach(node=>node.remove())}
 let swiperShopEquippedItems=[];
 const swiperShopOriginalApplyAvatar=applyAvatar;
