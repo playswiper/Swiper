@@ -1889,6 +1889,13 @@ window.addEventListener("keydown",e=>{
  const typing=target instanceof HTMLElement&&(target.isContentEditable||["INPUT","TEXTAREA","SELECT"].includes(target.tagName));
  if(typing)return;
  const laneKey=["ArrowUp","ArrowDown","w","W","s","S"].includes(e.key);
+ // Competitive input integrity: ignore script-dispatched lane keys in Quick Play
+ // and active online matches. Real keyboard events have isTrusted === true.
+ // Practice and Bot Play retain support for local input tooling and accessibility.
+ if(laneKey&&(mode==="quick"||!!matchRoomId)&&!e.isTrusted){
+  e.preventDefault();
+  return;
+ }
  const smallScreen=window.innerWidth<=760;
  if(screen!=="game"){
   if(smallScreen&&(e.key==="ArrowUp"||e.key==="ArrowDown")){
