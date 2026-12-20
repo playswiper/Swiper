@@ -1870,25 +1870,25 @@ arena.addEventListener("pointerdown",()=>{const video=$("arenaVideo");if(!video.
    Chrome debugger input can be isTrusted=true, so trust flags alone are not a defense. */
 let swiperAutopilotExtensionDetected=false;
 function swiperDetectAutopilotExtension(){
-  if(swiperAutopilotExtensionDetected)return;
   const root=document.documentElement;
-  const found=!!(
-    document.getElementById("swiper-autopilot-hud")||
-    document.getElementById("swiper-autopilot-overlay")||
-    root?.dataset?.swiperAutopilot
-  );
+  const hud=document.getElementById("swiper-autopilot-hud");
+  const layer=document.getElementById("swiper-autopilot-overlay");
+  const found=!!(hud||layer||root?.dataset?.swiperAutopilot);
   if(!found)return;
-  swiperAutopilotExtensionDetected=true;
-  document.body?.classList.add("swiper-autopilot-detected");
-  const notice=document.createElement("div");
-  notice.id="swiperAutopilotBlockedNotice";
-  notice.setAttribute("role","status");
-  notice.setAttribute("aria-live","polite");
-  notice.textContent="AutoPilot extension detected and blocked. Keyboard automation is disabled; use normal swipes or touch controls.";
-  notice.style.cssText="position:fixed;z-index:2147483647;top:calc(env(safe-area-inset-top) + 12px);left:50%;transform:translateX(-50%);width:min(560px,calc(100vw - 24px));padding:12px 16px;border:1px solid #8b5360;border-radius:13px;background:#21151b;color:#ffe2e8;text-align:center;font:600 13px/1.4 Fredoka,sans-serif;box-shadow:0 12px 36px #000b;pointer-events:none";
-  document.body?.append(notice);
-  document.getElementById("swiper-autopilot-hud")?.remove();
-  document.getElementById("swiper-autopilot-overlay")?.remove();
+  if(!swiperAutopilotExtensionDetected){
+    swiperAutopilotExtensionDetected=true;
+    document.body?.classList.add("swiper-autopilot-detected");
+    const notice=document.createElement("div");
+    notice.id="swiperAutopilotBlockedNotice";
+    notice.setAttribute("role","status");
+    notice.setAttribute("aria-live","polite");
+    notice.textContent="AutoPilot extension detected and blocked. Keyboard automation is disabled; use normal swipes or touch controls.";
+    notice.style.cssText="position:fixed;z-index:2147483647;top:calc(env(safe-area-inset-top) + 12px);left:50%;transform:translateX(-50%);width:min(560px,calc(100vw - 24px));padding:12px 16px;border:1px solid #8b5360;border-radius:13px;background:#21151b;color:#ffe2e8;text-align:center;font:600 13px/1.4 Fredoka,sans-serif;box-shadow:0 12px 36px #000b;pointer-events:none";
+    document.body?.append(notice);
+  }
+  // Keep removing the markers if the extension recreates its HUD after a settings change.
+  hud?.remove();
+  layer?.remove();
 }
 swiperDetectAutopilotExtension();
 const swiperAutopilotObserver=new MutationObserver(swiperDetectAutopilotExtension);
