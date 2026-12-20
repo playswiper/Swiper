@@ -1865,8 +1865,8 @@ $("horrorMute").addEventListener("click",()=>{horrorMuted=!horrorMuted;if(horror
 $("horrorFullscreen").addEventListener("click",()=>{const el=$("horrorCinema");if(!document.fullscreenElement)el.requestFullscreen?.().catch(()=>{});else document.exitFullscreen?.()});
 function endRun(botLost=false,reason=""){if(!running)return;if(recordingPracticeRunId&&mode==="practice"){recordingPracticeFrameBuffer.push(makePracticeReplayFrame("death",reason||"Spike collision"));void flushPracticeReplayFrames().catch(error=>console.warn("Death frame is waiting to sync:",error?.message||error))}if(recordingLeaderboardRunId&&recordingLeaderboardRunId===activeScoreRunId){leaderboardReplayFrameBuffer.push(makeLeaderboardReplayFrame(botLost?"frame":"death",reason||(botLost?"Bot collision":"Spike collision")));void flushLeaderboardReplayFrames().catch(error=>console.warn("Leaderboard death frame is waiting to sync:",error?.message||error))}const previousBest=best;if(mode==="bot"&&botLost)explodeCharacter(bot,"#ff405b");else explodeCharacter(player,profile?.avatar_explosion_color||"#ff405b");running=false;paused=false;cancelAnimationFrame(raf);if(songLevelMode&&songMedia)songMedia.pause();if(mode!=="bot"&&mode!=="quick"&&score>best){best=score;localStorage.setItem(bestKey,String(best))}$("best").textContent=best;$("start").textContent="Play again";if(mode==="bot"){const result=botLost?"You won! The bot died.":"You lost! You died.";ready(result,"Your score: "+score+" Bot score: "+botScore+". "+(score>previousBest?"New personal best!":"Play another round?"))}else if(reason)ready("Try again!","Your score: "+score+". You hit a spike. Switch to the other lane to avoid the spikes.");else ready("Run over","You scored "+score+". "+(score>previousBest?"New personal best!":"Try again to beat your record."));if(document.body.classList.contains("swiper-practice-only")){const reconnectButton=$("swiperReconnectUnlock");if(reconnectButton)reconnectButton.hidden=false}if(mode==="quick"&&matchRoomId)handleQuickRunEnd();if(mode!=="community"&&mode!=="quick")sendScore()}
 arena.addEventListener("pointerdown",()=>{const video=$("arenaVideo");if(!video.classList.contains("hidden")&&video.paused){video.muted=false;video.volume=1;video.play().catch(()=>{})}},{passive:true});async function pauseGame(){if(mode==="quick"&&matchRoomId)return;if(running){scoreRunPauseStartedAt=performance.now();if(activeScoreRunId){const pausedRun=await db.rpc("swiper_pause_score_run",{p_run_id:activeScoreRunId});if(pausedRun.error)console.warn("Could not pause server-owned score timer:",pausedRun.error.message)}running=false;paused=true;cancelAnimationFrame(raf);if(songLevelMode&&songMedia)songMedia.pause();$("overlayTitle").textContent="Paused";$("overlayText").textContent="Your run is waiting."; $("overlayStart").textContent="Resume";overlay.hidden=false;if($("pause"))$("pause").textContent="Resume"}else if(paused)startGame()}
-function move(direction,sourceEvent=null,internal=false){
-  if(!internal&&(!sourceEvent||sourceEvent.isTrusted!==true))return;
+function move(direction,sourceEvent=null){
+  if(!sourceEvent||sourceEvent.isTrusted!==true)return;
   if(running&&!paused){
     const nextLane=direction===undefined?1-lane:(direction<0?0:1);
     if(nextLane!==lane&&activeScoreRunId&&performance.now()-lastScoreRunMoveAt>=150){
@@ -1878,18 +1878,9 @@ function move(direction,sourceEvent=null,internal=false){
       };
       queueScoreRunStateEvent(()=>callScoreRunEvent("swiper_record_score_run_move",moveArgs,"Practice lane change"));
     }
-    setLane(nextLane,sourceEvent,internal);centerSince=0;
+    setLane(nextLane,sourceEvent);centerSince=0;
   }
 }
-// Local AutoPilot bridge: deliberately limited to non-competitive Practice and Bot Play.
-// It routes through move() so normal run movement bookkeeping remains active.
-window.addEventListener("message",e=>{
-  const d=e.data;
-  if(e.source!==window||e.origin!==location.origin||!d||d.channel!=="playswiper-autopilot"||d.type!=="MOVE_LANE")return;
-  if((mode!=="practice"&&mode!=="bot")||!running||paused)return;
-  if(d.lane!==0&&d.lane!==1)return;
-  move(d.lane===0?-1:1,null,true);
-});
 let pointerStart=null;
 arena.addEventListener("pointerdown",e=>{if(e.isTrusted!==true)return;if(!running||paused)return;pointerStart={x:e.clientX,y:e.clientY,id:e.pointerId};try{arena.setPointerCapture(e.pointerId)}catch(err){}});
 arena.addEventListener("pointerup",e=>{if(e.isTrusted!==true){pointerStart=null;return}if(!running||paused||!pointerStart)return;const dy=e.clientY-pointerStart.y,dx=e.clientX-pointerStart.x,start=pointerStart;pointerStart=null;if(Math.abs(dy)>=18&&Math.abs(dy)>Math.abs(dx)*0.8){const distance=Math.abs(dy);betaLastSwipeDistance=distance;betaLastSwipeAt=performance.now();betaShowSwipe(distance,dy<0?"UP":"DOWN");move(dy<0?-1:1,e)}});
