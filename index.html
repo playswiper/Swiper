@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en">
 <head>
-<link rel="icon" type="image/jpeg" href="/Images/Swiper%20Image%20Logo.jpg?v=20261220-3">
-<link rel="shortcut icon" type="image/jpeg" href="/Images/Swiper%20Image%20Logo.jpg?v=20261220-3">
-<link rel="apple-touch-icon" href="/Images/Swiper%20Image%20Logo.jpg?v=20261220-3">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261220-4">
+<link rel="shortcut icon" href="/favicon.svg?v=20261220-4">
+<link rel="apple-touch-icon" href="/favicon.svg?v=20261220-4">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#10131b">
@@ -3735,7 +3735,7 @@ document.addEventListener("visibilitychange",()=>{const v=$("arenaVideo");if(doc
     overlay.id="swiperTransitionLoader";
     overlay.setAttribute("role","status");
     overlay.setAttribute("aria-live","polite");
-    overlay.innerHTML='<div class="swiper-transition-card"><img class="swiper-transition-logo" src="https://playswiper.com/Images/Swiper%20Image%20Logo.jpg?v=20261220-3" alt="Swiper"><div class="swiper-transition-line"><span class="swiper-transition-word">Loading.</span></div></div>';
+    overlay.innerHTML='<div class="swiper-transition-card"><img class="swiper-transition-logo" src="https://playswiper.com/favicon.svg?v=20261220-4" alt="Swiper"><div class="swiper-transition-line"><span class="swiper-transition-word">Loading.</span></div></div>';
     document.body.appendChild(overlay);
     return overlay;
   }
@@ -6311,7 +6311,30 @@ const overlay=$("overlay"),inner=overlay?.querySelector(".overlay-inner");if(ove
 @media(max-width:600px){#swiperLayoutEditor .sle-stage{height:54dvh!important;min-height:300px!important}#swiperLayoutEditor .sle-top{align-items:flex-start!important}#swiperLayoutEditor h2{font-size:19px!important}#swiperLayoutEditor .sle-actions button{flex:1!important;min-width:0!important}}
 </style>
 <div id="swiperLayoutEditor" hidden role="dialog" aria-modal="true" aria-labelledby="swiperLayoutEditorTitle">
-  <div class="sle-top"><div><h2 id="swiperLayoutEditorTitle">Gameplay layout editor</h2><p class="sle-sub">Practice are<script id="swiper-gameplay-layout-editor">
+  <div class="sle-top">
+    <div><h2 id="swiperLayoutEditorTitle">Gameplay layout editor</h2><p class="sle-sub">Practice area preview. Drag each item to position it.</p></div>
+    <button class="secondary" id="swiperLayoutEditorClose" type="button">Close</button>
+  </div>
+  <div class="sle-stage" id="swiperLayoutEditorStage" aria-label="Gameplay layout preview">
+    <span class="sle-label">PRACTICE PREVIEW</span>
+    <div class="sle-player" aria-hidden="true"></div><div class="sle-spike" aria-hidden="true"></div>
+    <button class="sle-item" data-item="title" type="button">SWIPER</button>
+    <div class="sle-item" data-item="score" role="button" tabindex="0">SCORE<br><b>120</b></div>
+    <div class="sle-item" data-item="best" role="button" tabindex="0">BEST<br><b>240</b></div>
+    <button class="sle-item" data-item="options" type="button">OPTIONS</button>
+    <div class="sle-item" data-item="menu" role="button" tabindex="0">MENU</div>
+    <div class="sle-item" data-item="fps" role="button" tabindex="0">FPS 60</div>
+    <div class="sle-item" data-item="swipe" role="button" tabindex="0">SWIPE</div>
+    <div class="sle-item" data-item="controls" role="button" tabindex="0">↑　↓</div>
+    <div class="sle-item" data-item="team" role="button" tabindex="0">TEAM</div>
+  </div>
+  <div class="sle-top">
+    <p class="sle-sub">Changes apply to your gameplay HUD and are saved on this device.</p>
+    <div><button class="secondary" id="swiperLayoutReset" type="button">Reset</button> <button class="secondary" id="swiperLayoutCancel" type="button">Cancel</button> <button class="primary" id="swiperLayoutSave" type="button">Save layout</button></div>
+  </div>
+</div>
+<script id="swiper-gameplay-layout-editor">
+
 (()=>{
  const init=()=>{
   const $=id=>document.getElementById(id);
@@ -6386,31 +6409,5 @@ const overlay=$("overlay"),inner=overlay?.querySelector(".overlay-inner");if(ove
  };
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
-</script>b){const old=b.textContent;b.textContent="Saved ✓";setTimeout(()=>b.textContent=old,1500)}}catch(e){alert("Could not save your layout on this device.")}
- });
- stage?.querySelectorAll(".sle-item").forEach(el=>{
-  el.addEventListener("pointerdown",e=>{
-   if(e.button!==undefined&&e.button!==0)return;
-   e.preventDefault();const r=stage.getBoundingClientRect();const item=el.dataset.item;
-   const p=draft[item]||defaults[item];
-   drag={item,pointerId:e.pointerId,dx:e.clientX-r.left-p[0]/100*r.width,dy:e.clientY-r.top-p[1]/100*r.height};
-   el.setPointerCapture?.(e.pointerId);
-  });
-  el.addEventListener("pointermove",e=>{
-   if(!drag||drag.item!==el.dataset.item||drag.pointerId!==e.pointerId)return;
-   const r=stage.getBoundingClientRect();
-   draft[drag.item]=[clamp((e.clientX-r.left-drag.dx)/r.width*100,3,97),clamp((e.clientY-r.top-drag.dy)/r.height*100,5,95)];
-   placePreview();
-  });
-  const stop=e=>{if(drag&&drag.item===el.dataset.item&&drag.pointerId===e.pointerId)drag=null};
-  el.addEventListener("pointerup",stop);el.addEventListener("pointercancel",stop);
- });
- window.addEventListener("resize",()=>{if(!modal.hidden)placePreview();apply()});
- document.addEventListener("keydown",e=>{if(!modal.hidden&&e.key==="Escape")close()});
- apply();
- const observer=new MutationObserver(()=>{if(document.querySelector(".layout.view-game"))apply()});
- observer.observe(document.body,{attributes:true,subtree:true,attributeFilter:["class"]});
-})();
+
 </script>
-</body>
-</html>
