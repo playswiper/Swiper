@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en">
 <head>
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261220-1">
-<link rel="alternate icon" type="image/jpeg" href="/Images/FalviconMainImage.jpeg?v=20261220-1">
-<link rel="apple-touch-icon" href="/Images/FalviconMainImage.jpeg?v=20261220-1">
+<link rel="icon" type="image/jpeg" href="/Images/FalviconMainImage.jpeg?v=20261220-2">
+<link rel="shortcut icon" type="image/jpeg" href="/Images/FalviconMainImage.jpeg?v=20261220-2">
+<link rel="apple-touch-icon" href="/Images/FalviconMainImage.jpeg?v=20261220-2">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#10131b">
@@ -3778,6 +3778,18 @@ document.addEventListener("visibilitychange",()=>{const v=$("arenaVideo");if(doc
   }
   const originalShowScreen=showScreen;
   showScreen=function(name){
+    // Settings must open immediately. Do not route it through the cosmetic
+    // transition queue: queued transitions can leave the settings screen
+    // waiting behind an already-running animation.
+    if(name==="settings"){
+      clearTimeout(midpointTimer);
+      clearTimeout(hideTimer);
+      clearInterval(tickTimer);
+      pendingNavigations.length=0;
+      if(overlay){overlay.classList.remove("swiper-transition-visible","swiper-transition-exit");}
+      active=false;
+      return originalShowScreen.call(this,name);
+    }
     if(name!=="game"&&name!==screen&&["menu","match","online","account","leaderboard","avatar","friends","messages","community","settings","shop","song","trade","membership"].includes(name)){
       const receiver=this,args=arguments;
       showTransitionLoading(()=>originalShowScreen.apply(receiver,args));
