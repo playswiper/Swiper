@@ -1554,7 +1554,95 @@ body.playing-fullscreen .layout.view-game #laneControlButtons .lane-control{
 <div id="swiperCornerHub" aria-label="Global chat"><button id="swiperGlobalChatLauncher" type="button" aria-label="Open chat" aria-controls="swiperGlobalChat" aria-expanded="false"><img src="https://raw.githubusercontent.com/playswiper/Swiper/2bf599e6c43d38185e9ab65b22b96b8208a8db9a/Images/ChatIcon.jpeg" alt="Open Swiper chat" draggable="false"><span id="swiperGlobalChatUnreadBadge" aria-label="Unread chat messages"></span></button></div>
 <script>
 window.__bootSwiper = function(){
-(()=> {
+(()=>{
+/*
+ * Settings must remain reachable even if an unrelated startup listener later
+ * throws. Register this delegated capture handler before the large boot sequence.
+ * It calls the real screen controller when available, then normalizes the DOM
+ * as a safe fallback. The existing theme/background styles are left untouched.
+ */
+document.addEventListener("click",function swiperSettingsNavigation(event){
+  const trigger=event.target instanceof Element?event.target.closest("#menuSettings"):null;
+  if(!trigger)return;
+  event.preventDefault();
+  event.stopPropagation();
+  event.stopImmediatePropagation();
+
+  try{showScreen("settings")}catch(error){
+    console.error("[Swiper] Settings screen controller failed; using DOM fallback.",error);
+  }
+
+  const body=document.body;
+  const layout=document.querySelector(".layout");
+  const aside=layout?.querySelector(":scope > aside");
+  const panel=document.getElementById("settingsPanel");
+  const otherPanels=[
+    "accountPanel","avatarPanel","friendsPage","leaderPanel","communityPanel",
+    "shopPanel","songPanel","messagesPage","tradePanel","membershipPanel"
+  ];
+
+  body.classList.remove("screen-menu","playing-fullscreen","swiper-screen-messages");
+  body.style.removeProperty("overflow");
+  body.style.removeProperty("height");
+  document.documentElement.style.removeProperty("overflow");
+
+  const footer=document.querySelector(".site-footer");
+  if(footer)footer.hidden=true;
+  const mainMenu=document.getElementById("mainMenu");
+  if(mainMenu){mainMenu.hidden=true;mainMenu.classList.add("hidden")}
+  const matchScreen=document.getElementById("matchScreen");
+  if(matchScreen){matchScreen.hidden=true;matchScreen.classList.add("hidden")}
+  const onlineScreen=document.getElementById("onlineLobbyScreen");
+  if(onlineScreen){onlineScreen.hidden=true;onlineScreen.classList.add("hidden")}
+  const restricted=document.getElementById("restrictedScreen");
+  if(restricted)restricted.classList.add("hidden");
+
+  if(layout){
+    layout.hidden=false;
+    layout.classList.remove(
+      "hidden","menu-hidden","view-game","view-account","view-leaderboard",
+      "view-avatar","view-friends","view-community","view-shop","view-song",
+      "view-messages","view-trade","view-membership"
+    );
+    layout.classList.add("view-settings");
+    layout.style.setProperty("visibility","visible","important");
+    layout.style.setProperty("opacity","1","important");
+  }
+  const gameMain=layout?.querySelector(":scope > main");
+  if(gameMain){
+    gameMain.hidden=true;
+    gameMain.setAttribute("aria-hidden","true");
+    gameMain.style.setProperty("display","none","important");
+  }
+  if(aside){
+    aside.hidden=false;
+    aside.style.setProperty("display","block","important");
+    aside.style.setProperty("visibility","visible","important");
+    aside.style.setProperty("opacity","1","important");
+  }
+  for(const id of otherPanels){
+    const other=document.getElementById(id);
+    if(other){other.hidden=true;other.style.setProperty("display","none","important")}
+  }
+  if(panel){
+    panel.hidden=false;
+    panel.setAttribute("aria-hidden","false");
+    panel.style.setProperty("display","block","important");
+    panel.style.setProperty("visibility","visible","important");
+    panel.style.setProperty("opacity","1","important");
+    panel.querySelectorAll(".settings-row").forEach(row=>{
+      row.hidden=false;
+      row.style.setProperty("display","flex","important");
+      row.style.setProperty("visibility","visible","important");
+      row.style.setProperty("opacity","1","important");
+    });
+    const staleLoader=document.getElementById("swiperTransitionLoader");
+    if(staleLoader)staleLoader.remove();
+    requestAnimationFrame(()=>panel.scrollIntoView({block:"start",behavior:"instant"}));
+  }else{
+    console.error("[Swiper] #settingsPanel is missing from the document.");
+  }
+},true);
 // Some browsers, private tabs, embedded views, and restricted contexts throw
 // SecurityError when localStorage is accessed. Keep the game bootable with a
 // small in-memory fallback while preserving normal persistent storage when available.
