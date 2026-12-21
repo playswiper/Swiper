@@ -6611,16 +6611,16 @@ const overlay=$("overlay"),inner=overlay?.querySelector(".overlay-inner");if(ove
   };
   const keys=Object.keys(selectors);
   const presets=[
-   {name:"Classic",p:{title:[18,8],score:[75,8],best:[89,8],options:[95,8],menu:[86,27],fps:[10,19],swipe:[50,50],controls:[94,76],player:[18,50],arena:[50,50]}},
-   {name:"Minimal",p:{title:[50,7],score:[43,14],best:[58,14],options:[94,7],menu:[90,24],fps:[10,18],swipe:[50,50],controls:[92,82],player:[18,50],arena:[50,50]}},
-   {name:"Top Bar",p:{title:[20,7],score:[67,7],best:[82,7],options:[95,7],menu:[90,25],fps:[12,18],swipe:[50,50],controls:[94,76],player:[18,50],arena:[50,50]}},
-   {name:"Bottom Bar",p:{title:[50,7],score:[34,90],best:[49,90],options:[91,90],menu:[83,76],fps:[10,80],swipe:[50,48],controls:[94,58],player:[18,50],arena:[50,50]}},
-   {name:"Left Stack",p:{title:[13,9],score:[13,22],best:[13,32],options:[13,43],menu:[13,56],fps:[13,69],swipe:[50,50],controls:[91,80],player:[18,50],arena:[50,50]}},
-   {name:"Right Stack",p:{title:[87,9],score:[87,22],best:[87,32],options:[87,43],menu:[87,56],fps:[87,69],swipe:[50,50],controls:[13,80],player:[18,50],arena:[50,50]}},
-   {name:"Corner Setup",p:{title:[15,8],score:[79,8],best:[93,8],options:[94,24],menu:[80,24],fps:[10,86],swipe:[50,50],controls:[94,86],player:[18,50],arena:[50,50]}},
-   {name:"Centered",p:{title:[50,7],score:[44,16],best:[56,16],options:[91,7],menu:[91,23],fps:[12,18],swipe:[50,52],controls:[88,80],player:[18,50],arena:[50,50]}},
-   {name:"Streamer",p:{title:[14,7],score:[14,20],best:[14,30],options:[94,8],menu:[94,23],fps:[14,43],swipe:[50,50],controls:[94,78],player:[18,50],arena:[50,50]}},
-   {name:"Arena Edge",p:{title:[50,6],score:[8,17],best:[8,28],options:[92,6],menu:[92,20],fps:[8,41],swipe:[50,50],controls:[92,87],player:[18,50],arena:[50,50]}}
+   {name:"Classic",p:{title:[18,8],score:[75,8],best:[89,8],options:[95,8],menu:[86,27],fps:[10,19],swipe:[50,50],controls:[94,76],player:[18,50]}},
+   {name:"Minimal",p:{title:[50,7],score:[43,14],best:[58,14],options:[94,7],menu:[90,24],fps:[10,18],swipe:[50,50],controls:[92,82],player:[18,50]}},
+   {name:"Top Bar",p:{title:[20,7],score:[67,7],best:[82,7],options:[95,7],menu:[90,25],fps:[12,18],swipe:[50,50],controls:[94,76],player:[18,50]}},
+   {name:"Bottom Bar",p:{title:[50,7],score:[34,90],best:[49,90],options:[91,90],menu:[83,76],fps:[10,80],swipe:[50,48],controls:[94,58],player:[18,50]}},
+   {name:"Left Stack",p:{title:[13,9],score:[13,22],best:[13,32],options:[13,43],menu:[13,56],fps:[13,69],swipe:[50,50],controls:[91,80],player:[18,50]}},
+   {name:"Right Stack",p:{title:[87,9],score:[87,22],best:[87,32],options:[87,43],menu:[87,56],fps:[87,69],swipe:[50,50],controls:[13,80],player:[18,50]}},
+   {name:"Corner Setup",p:{title:[15,8],score:[79,8],best:[93,8],options:[94,24],menu:[80,24],fps:[10,86],swipe:[50,50],controls:[94,86],player:[18,50]}},
+   {name:"Centered",p:{title:[50,7],score:[44,16],best:[56,16],options:[91,7],menu:[91,23],fps:[12,18],swipe:[50,52],controls:[88,80],player:[18,50]}},
+   {name:"Streamer",p:{title:[14,7],score:[14,20],best:[14,30],options:[94,8],menu:[94,23],fps:[14,43],swipe:[50,50],controls:[94,78],player:[18,50]}},
+   {name:"Arena Edge",p:{title:[50,6],score:[8,17],best:[8,28],options:[92,6],menu:[92,20],fps:[8,41],swipe:[50,50],controls:[92,87],player:[18,50]}}
   ];
   const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
   const viewport=()=>({w:Math.max(320,window.innerWidth||375),h:Math.max(320,window.innerHeight||700)});
