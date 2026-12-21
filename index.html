@@ -6485,7 +6485,7 @@ const overlay=$("overlay"),inner=overlay?.querySelector(".overlay-inner");if(ove
 <style id="swiper-layout-editor-styles">
 #swiperLayoutEditor[hidden]{display:none!important}
 #swiperLayoutEditor:not([hidden]){
- position:fixed!important;inset:0!important;z-index:2147483000!important;
+ position:fixed!important;inset:0!important;z-index:2147483647!important;
  display:flex!important;flex-direction:column!important;gap:10px!important;
  padding:max(12px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom))!important;
  background:#080d14f7!important;color:#f4f7ff!important;overflow:auto!important;
@@ -6513,6 +6513,7 @@ const overlay=$("overlay"),inner=overlay?.querySelector(".overlay-inner");if(ove
 #swiperLayoutEditor .sle-grid-overlay{position:absolute!important;inset:0!important;z-index:2147483000!important;pointer-events:none!important;display:none!important;background-image:linear-gradient(to right,#a9c5e426 1px,transparent 1px),linear-gradient(to bottom,#a9c5e426 1px,transparent 1px)!important;background-size:5% 5%!important}
 #swiperLayoutEditor .sle-grid-overlay.is-visible{display:block!important}
 #swiperLayoutEditor .sle-preview-item{touch-action:none!important;cursor:grab!important;user-select:none!important;-webkit-user-select:none!important}
+#swiperLayoutEditor .sle-preview-item.sle-anchor{position:relative!important}
 #swiperLayoutEditor .sle-preview-item.sle-selected{outline:2px solid #ffd078!important;outline-offset:3px!important;filter:drop-shadow(0 0 7px #ffd07855)!important;cursor:grabbing!important}
 #swiperLayoutEditor .sle-resize-handle{position:absolute!important;right:-7px!important;bottom:-7px!important;z-index:2147483001!important;width:17px!important;height:17px!important;border:2px solid #08111d!important;border-radius:5px!important;background:#ffd078!important;box-shadow:0 0 0 1px #ffd078!important;cursor:nwse-resize!important;touch-action:none!important}
 #swiperLayoutEditor .sle-bottom{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;flex-wrap:wrap!important;width:min(100%,1100px)!important;margin:0 auto!important;flex:none!important}
@@ -6763,6 +6764,8 @@ const overlay=$("overlay"),inner=overlay?.querySelector(".overlay-inner");if(ove
    for(const [name,element] of Object.entries(previewItems)){
     element.classList.toggle("sle-selected",name===key);
     const old=element.querySelector(":scope > .sle-resize-handle");if(old)old.remove();
+    const naturalPosition=window.getComputedStyle(element).position;
+    element.classList.toggle("sle-anchor",name===key&&!draft[name]&&naturalPosition==="static");
     if(name===key){
      const handle=document.createElement("span");
      handle.className="sle-resize-handle";handle.setAttribute("aria-label","Resize "+name);
