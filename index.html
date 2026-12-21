@@ -6605,6 +6605,13 @@ const overlay=$("overlay"),inner=overlay?.querySelector(".overlay-inner");if(ove
 #swiperLayoutPresetPopup .sle-preset-card img{display:block!important;width:100%!important;aspect-ratio:16/9!important;object-fit:cover!important;border:1px solid #40536e!important;border-radius:8px!important;background:#07131d!important}
 #swiperLayoutPresetPopup .sle-preset-card strong{font:700 13px Fredoka,sans-serif!important}
 #swiperLayoutPresetPopup .sle-preset-card small{font:11px/1.35 Fredoka,sans-serif!important;color:#9aa8bd!important}
+/* Apply saved coordinates to the actual Practice HUD as well as the editor clone. */
+.layout.view-game .swiper-layout-customized{
+ position:fixed!important;left:var(--swiper-layout-x)!important;top:var(--swiper-layout-y)!important;
+ right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;
+ margin:0!important;z-index:1105!important;max-width:94vw!important;
+ width:var(--swiper-layout-width,auto)!important;height:var(--swiper-layout-height,auto)!important
+}
 #swiperLayoutEditor .sle-screen-shell .layout.view-game .swiper-layout-customized{
  position:fixed!important;left:var(--swiper-layout-x)!important;top:var(--swiper-layout-y)!important;
  right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;
