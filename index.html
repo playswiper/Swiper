@@ -1537,7 +1537,7 @@ body.playing-fullscreen .layout.view-game #laneControlButtons .lane-control{
  <div class="sectionhead"><h3>Trade notifications</h3></div>
  <div id="tradeNotifications" class="trade-notifications"><div class="empty">No notifications yet.</div></div>
 </section>
-<section class="panel" id="songPanel"><button class="secondary nav-back" data-back>← Main menu</button><div class="sectionhead"><h2>Song</h2><span class="small">Your own audio</span></div><p class="small">Choose an MP3 to play, or choose a video to play its audio track.</p><div class="field"><label for="songFile">MP3 or video file</label><input id="songFile" type="file" accept="audio/*,video/*,.mp3,.mp4,.webm,.mov"><button class="primary" id="loadSong">Load song</button><p class="small" id="songStatus">Choose an MP3 or video. Swiper will build a level with obstacles timed to the beat.</p><button class="primary" id="songPlayLevel" disabled>Build level from song</button><p class="small">Start the level to analyze the audio and spawn spikes in rhythm. Your file stays on this device.</p></div><div class="controls"><button class="secondary" id="playSong">Play</button><button class="secondary" id="pauseSong">Pause</button><button class="secondary" id="clearSong">Clear song</button></div><audio id="songAudio" controls preload="metadata" style="width:100%;margin-top:14px"></audio><video id="songVideo" playsinline preload="metadata" style="width:100%;max-height:220px;margin-top:14px;display:none"></video></section><section class="panel" id="settingsPanel"><button class="secondary nav-back" data-back>← Main menu</button><div class="sectionhead"><h2>Settings</h2></div><div class="settings-row" id="swiperLayoutEditorSetting"><div><strong>Customize gameplay layout</strong><small>Open a practice-area preview and drag your gameplay HUD and controls wherever you want.</small></div><button class="primary" id="swiperLayoutEditorButton" type="button">Customize layout</button></div><div class="settings-row"><div><strong>How to play</strong><small>Replay the tutorial.</small></div><button class="primary" id="redoTutorial">Replay tutorial</button></div><div class="settings-row"><div><strong>Movement style</strong><small>Choose how your character switches lanes.</small></div><select id="movementStyle" aria-label="Movement style"><option value="smooth">Smooth slide</option><option value="dash">Quick dash</option><option value="snap">Instant switch</option></select></div><div class="settings-row"><div><strong>Personal-best ghost</strong><small>Show a faint replay of your best practice run.</small></div><label class="switch-label"><input type="checkbox" id="showBestGhost" checked> Show ghost</label></div><div class="settings-row"><div><strong>On-screen movement buttons</strong><small>Show up and down buttons during gameplay instead of using only swipes.</small></div><label class="switch-label"><input type="checkbox" id="showLaneButtons"> Show buttons</label></div><div class="settings-row beta-settings-heading"><div><strong>Beta gameplay settings</strong><small>Experimental visual features. Saved on this device.</small></div><span class="small">BETA</span></div>
+<section class="panel" id="songPanel"><button class="secondary nav-back" data-back>← Main menu</button><div class="sectionhead"><h2>Song</h2><span class="small">Your own audio</span></div><p class="small">Choose an MP3 to play, or choose a video to play its audio track.</p><div class="field"><label for="songFile">MP3 or video file</label><input id="songFile" type="file" accept="audio/*,video/*,.mp3,.mp4,.webm,.mov"><button class="primary" id="loadSong">Load song</button><p class="small" id="songStatus">Choose an MP3 or video. Swiper will build a level with obstacles timed to the beat.</p><button class="primary" id="songPlayLevel" disabled>Build level from song</button><p class="small">Start the level to analyze the audio and spawn spikes in rhythm. Your file stays on this device.</p></div><div class="controls"><button class="secondary" id="playSong">Play</button><button class="secondary" id="pauseSong">Pause</button><button class="secondary" id="clearSong">Clear song</button></div><audio id="songAudio" controls preload="metadata" style="width:100%;margin-top:14px"></audio><video id="songVideo" playsinline preload="metadata" style="width:100%;max-height:220px;margin-top:14px;display:none"></video></section><section class="panel" id="settingsPanel"><button class="secondary nav-back" data-back>← Main menu</button><div class="sectionhead"><h2>Settings</h2></div><div class="settings-row" id="swiperLayoutEditorSetting"><div><strong>Customize gameplay layout</strong><small>Move and resize the real gameplay HUD in a practice preview. Choose a preset or place every element exactly where you want.</small></div><button class="primary" id="swiperLayoutEditorButton" type="button">Customize layout</button></div><div class="settings-row"><div><strong>How to play</strong><small>Replay the tutorial.</small></div><button class="primary" id="redoTutorial">Replay tutorial</button></div><div class="settings-row"><div><strong>Movement style</strong><small>Choose how your character switches lanes.</small></div><select id="movementStyle" aria-label="Movement style"><option value="smooth">Smooth slide</option><option value="dash">Quick dash</option><option value="snap">Instant switch</option></select></div><div class="settings-row"><div><strong>Personal-best ghost</strong><small>Show a faint replay of your best practice run.</small></div><label class="switch-label"><input type="checkbox" id="showBestGhost" checked> Show ghost</label></div><div class="settings-row"><div><strong>On-screen movement buttons</strong><small>Show up and down buttons during gameplay instead of using only swipes.</small></div><label class="switch-label"><input type="checkbox" id="showLaneButtons"> Show buttons</label></div><div class="settings-row beta-settings-heading"><div><strong>Beta gameplay settings</strong><small>Experimental visual features. Saved on this device.</small></div><span class="small">BETA</span></div>
 <div class="settings-row"><div><strong>Swiper Animate</strong><small>Show an animated swipe indicator and live distance feedback while you swipe.</small></div><label class="switch-label"><input type="checkbox" id="betaSwiperAnimate"> Enable</label></div>
 <div class="settings-row"><div><strong>Custom Gameplay UI</strong><small>Show a simple live FPS counter during gameplay.</small></div><label class="switch-label"><input type="checkbox" id="betaCustomGameplayUI"> Enable</label></div>
 <div class="settings-row"><div><strong>Vibrant Glow</strong><small>Add a soft fading glow to spikes and your avatar.</small></div><label class="switch-label"><input type="checkbox" id="betaVibrantGlow"> Enable</label></div><div class="settings-row"><div><strong>Account</strong><small>Manage your player profile.</small></div><button class="secondary" id="settingsAccount">Account</button></div><div class="settings-row"><div><strong>Custom triangle image</strong><small>Replace the normal spike triangles with your own image.</small></div><div class="field"><label for="triangleImageUrl">Image URL</label><input id="triangleImageUrl" type="url" maxlength="1000" placeholder="https://example.com/triangle.png"><label for="triangleImageFile">Or upload an image</label><input id="triangleImageFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif"><button class="secondary" id="saveTriangleImage">Apply triangle image</button><button class="secondary" id="clearTriangleImage">Remove custom image</button><div class="field"><label for="spikeColor">Spike color</label><input id="spikeColor" type="color" value="#ff7895"></div><div class="field"><label for="spikeShape">Spike shape</label><select id="spikeShape"><option value="triangle">Triangle (default)</option><option value="circle">Circle</option><option value="square">Square</option><option value="diamond">Diamond</option></select></div><button class="secondary" id="saveSpikeStyle">Save spike style</button><button class="secondary" id="resetSpikeStyle">Reset spikes to default</button><p class="small" id="triangleImageStatus"></p></div></div><div class="settings-row"><div><strong>Play background video</strong><small>Use a looping video behind the map. This is saved on this device.</small></div><div class="field"><label for="arenaVideoUrl">Video URL</label><input id="arenaVideoUrl" type="url" maxlength="1000" placeholder="https://example.com/background.mp4"><label for="arenaVideoFile">Or choose a video file</label><input id="arenaVideoFile" type="file" accept="video/mp4,video/webm,video/ogg"><span class="small">Upload a video while signed in, or paste a direct file URL (not a YouTube/watch page). Uploaded videos are stored in your Swiper account.</span><small class="small" id="arenaVideoStatus" role="status">No background video checked yet.</small><button class="secondary" id="saveArenaVideo">Save and test video</button><button class="secondary" id="clearArenaVideo">Remove video</button></div></div><div class="settings-row"><div><strong>Background music</strong><small id="musicStatus">Looping MP3 Tries autoplay, with a Play button if blocked.</small></div><button class="secondary" id="musicToggle" aria-pressed="false">Music: Off</button></div><div class="settings-row"><div><strong>Theme</strong><small>Swiper always uses dark mode.</small></div><span class="small">Dark mode Fixed</span></div></section><section class="panel" id="membershipPanel" aria-labelledby="membershipTitle">
@@ -6484,128 +6484,473 @@ const overlay=$("overlay"),inner=overlay?.querySelector(".overlay-inner");if(ove
 
 <style id="swiper-layout-editor-styles">
 #swiperLayoutEditor[hidden]{display:none!important}
-#swiperLayoutEditor:not([hidden]){position:fixed!important;inset:0!important;z-index:2147483000!important;display:flex!important;flex-direction:column!important;gap:12px!important;padding:max(12px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom))!important;background:#080d14f5!important;color:#f4f7ff!important;overflow:auto!important;visibility:visible!important;opacity:1!important}
+#swiperLayoutEditor:not([hidden]){
+ position:fixed!important;inset:0!important;z-index:2147483000!important;
+ display:flex!important;flex-direction:column!important;gap:10px!important;
+ padding:max(12px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom))!important;
+ background:#080d14f7!important;color:#f4f7ff!important;overflow:auto!important;
+ visibility:visible!important;opacity:1!important;box-sizing:border-box!important
+}
 #swiperLayoutEditor .sle-top{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;max-width:1100px!important;width:100%!important;margin:0 auto!important;flex:none!important}
 #swiperLayoutEditor h2{font:700 22px Fredoka,sans-serif!important;margin:0!important;color:#f4f7ff!important}
 #swiperLayoutEditor .sle-sub{font:12px/1.45 Fredoka,sans-serif!important;color:#9aa8bd!important;margin:3px 0 0!important}
-#swiperLayoutEditor .sle-stage{display:block!important;position:relative!important;isolation:isolate!important;flex:none!important;width:min(100%,1100px)!important;height:min(58dvh,600px)!important;min-height:330px!important;margin:0 auto!important;border:1px solid #536985!important;border-radius:18px!important;overflow:hidden!important;background:radial-gradient(ellipse at 25% 20%,#202a36,#0b111b 65%)!important;touch-action:none!important}
-#swiperLayoutEditor .sle-stage:before{content:"";position:absolute;inset:50% 0 auto!important;border-top:1px dashed #71809755!important;pointer-events:none!important;z-index:0!important}
-#swiperLayoutEditor .sle-label{position:absolute!important;left:14px!important;top:12px!important;color:#9aabc2!important;font:700 10px Fredoka,sans-serif!important;letter-spacing:2px!important;z-index:1!important}
-#swiperLayoutEditor .sle-player{position:absolute!important;left:22%!important;top:50%!important;width:22px!important;height:22px!important;transform:translate(-50%,-50%)!important;border-radius:7px!important;background:#ff402b!important;box-shadow:0 0 20px #ff402b66!important;pointer-events:none!important;z-index:1!important}
-#swiperLayoutEditor .sle-spike{position:absolute!important;right:15%!important;top:26%!important;width:0!important;height:0!important;border-left:13px solid transparent!important;border-right:13px solid transparent!important;border-bottom:25px solid #ff6d91!important;filter:drop-shadow(0 0 8px #ff6d9155)!important;pointer-events:none!important;z-index:1!important}
-#swiperLayoutEditor .sle-spike.s2{top:auto!important;bottom:22%!important;right:35%!important;transform:rotate(180deg)!important}
-#swiperLayoutEditor .sle-item{position:absolute!important;z-index:5!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;min-width:64px!important;min-height:38px!important;padding:8px 11px!important;border:1px solid #8fa8c9!important;border-radius:10px!important;background:#18263a!important;color:#fff!important;font:700 12px Fredoka,sans-serif!important;box-shadow:0 5px 18px #000b!important;touch-action:none!important;user-select:none!important;-webkit-user-select:none!important;cursor:grab!important;white-space:nowrap!important;visibility:visible!important;opacity:1!important}
-#swiperLayoutEditor .sle-item:active{cursor:grabbing!important;border-color:#ffd078!important;background:#273349!important}
-#swiperLayoutEditor .sle-item[data-item="title"]{font-size:13px!important}
-#swiperLayoutEditor .sle-item[data-item="fps"]{font-size:11px!important;color:#d0def0!important}
-#swiperLayoutEditor .sle-controls{display:flex!important;gap:5px!important}
-#swiperLayoutEditor .sle-controls span{display:grid!important;place-items:center!important;width:24px!important;height:24px!important;border-radius:7px!important;background:#263449!important}
-#swiperLayoutEditor .sle-actions{display:flex!important;justify-content:center!important;align-items:center!important;gap:8px!important;flex-wrap:wrap!important;width:min(100%,1100px)!important;margin:0 auto!important;flex:none!important}
-#swiperLayoutEditor .sle-actions button{min-width:112px!important}
-#swiperLayoutEditor .sle-tip{text-align:center!important;color:#c0ccdc!important;font:11px Fredoka,sans-serif!important;margin:0!important}
-@media(max-width:600px){#swiperLayoutEditor .sle-stage{height:54dvh!important;min-height:300px!important}#swiperLayoutEditor .sle-top{align-items:flex-start!important}#swiperLayoutEditor h2{font-size:19px!important}#swiperLayoutEditor .sle-actions button{flex:1!important;min-width:0!important}}
+#swiperLayoutEditor .sle-toolbar{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;flex-wrap:wrap!important;width:min(100%,1100px)!important;margin:0 auto!important}
+#swiperLayoutEditor .sle-toolbar-group{display:flex!important;align-items:center!important;gap:8px!important;flex-wrap:wrap!important}
+#swiperLayoutEditor .sle-toolbar button,#swiperLayoutEditor .sle-bottom button{min-height:40px!important}
+#swiperLayoutEditor .sle-quick{border:1px solid #425b7c!important;background:#18263a!important;color:#e8f2ff!important}
+#swiperLayoutEditor .sle-quick.is-on{border-color:#ffd078!important;color:#ffd078!important;box-shadow:0 0 0 1px #ffd07833,0 0 18px #ffd07822!important}
+#swiperLayoutEditor .sle-stage{display:block!important;position:relative!important;isolation:isolate!important;flex:none!important;width:min(100%,1100px)!important;height:min(57dvh,620px)!important;min-height:270px!important;margin:0 auto!important;border:1px solid #536985!important;border-radius:18px!important;overflow:hidden!important;background:radial-gradient(ellipse at 25% 20%,#202a36,#0b111b 65%)!important;touch-action:none!important}
+#swiperLayoutEditor .sle-screen-shell{position:absolute!important;overflow:hidden!important;border:1px solid #6d829f!important;border-radius:8px!important;box-shadow:0 20px 60px #000a!important;background:#06171d!important;transform-origin:top left!important}
+#swiperLayoutEditor .sle-screen-shell .sle-preview-layout{position:relative!important;inset:auto!important;display:block!important;overflow:hidden!important;margin:0!important;padding:0!important;min-height:0!important;max-height:none!important;box-sizing:border-box!important;background:#06171d!important;isolation:isolate!important}
+#swiperLayoutEditor .sle-screen-shell .sle-main-preview{display:flex!important;flex-direction:column!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-height:none!important;overflow:hidden!important;box-sizing:border-box!important;border:0!important;border-radius:0!important;margin:0!important}
+#swiperLayoutEditor .sle-screen-shell .arena{flex:1 1 0!important;min-height:0!important;height:auto!important;overflow:hidden!important}
+#swiperLayoutEditor .sle-screen-shell .runner.sle-preview-player{display:block!important;top:8%!important;left:18%!important;opacity:1!important}
+#swiperLayoutEditor .sle-screen-shell .runner.sle-preview-bot{display:block!important;top:92%!important;opacity:.72!important}
+#swiperLayoutEditor .sle-screen-shell .lane-control-buttons.sle-preview-controls{display:flex!important;visibility:visible!important;opacity:1!important}
+#swiperLayoutEditor .sle-screen-shell .beta-gameplay-hud.sle-preview-visible,
+#swiperLayoutEditor .sle-screen-shell .beta-swipe-effect.sle-preview-visible{display:flex!important;visibility:visible!important;opacity:1!important}
+#swiperLayoutEditor .sle-screen-shell .team-hud.sle-preview-visible{display:flex!important;visibility:visible!important;opacity:1!important}
+#swiperLayoutEditor .sle-grid-overlay{position:absolute!important;inset:0!important;z-index:2147483000!important;pointer-events:none!important;display:none!important;background-image:linear-gradient(to right,#a9c5e426 1px,transparent 1px),linear-gradient(to bottom,#a9c5e426 1px,transparent 1px)!important;background-size:5% 5%!important}
+#swiperLayoutEditor .sle-grid-overlay.is-visible{display:block!important}
+#swiperLayoutEditor .sle-preview-item{touch-action:none!important;cursor:grab!important;user-select:none!important;-webkit-user-select:none!important}
+#swiperLayoutEditor .sle-preview-item.sle-selected{outline:2px solid #ffd078!important;outline-offset:3px!important;filter:drop-shadow(0 0 7px #ffd07855)!important;cursor:grabbing!important}
+#swiperLayoutEditor .sle-resize-handle{position:absolute!important;right:-7px!important;bottom:-7px!important;z-index:2147483001!important;width:17px!important;height:17px!important;border:2px solid #08111d!important;border-radius:5px!important;background:#ffd078!important;box-shadow:0 0 0 1px #ffd078!important;cursor:nwse-resize!important;touch-action:none!important}
+#swiperLayoutEditor .sle-bottom{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;flex-wrap:wrap!important;width:min(100%,1100px)!important;margin:0 auto!important;flex:none!important}
+#swiperLayoutEditor .sle-bottom-actions{display:flex!important;gap:8px!important;flex-wrap:wrap!important}
+#swiperLayoutEditor .sle-tip{color:#c0ccdc!important;font:11px/1.45 Fredoka,sans-serif!important;margin:0!important}
+#swiperLayoutPresetPopup[hidden]{display:none!important}
+#swiperLayoutPresetPopup:not([hidden]){position:absolute!important;inset:0!important;z-index:2147483002!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:18px!important;background:#050a12ed!important;backdrop-filter:blur(10px)!important}
+#swiperLayoutPresetPopup .sle-preset-window{width:min(100%,980px)!important;max-height:100%!important;overflow:auto!important;padding:16px!important;border:1px solid #354761!important;border-radius:18px!important;background:#101927!important;box-shadow:0 24px 80px #000b!important}
+#swiperLayoutPresetPopup .sle-preset-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;margin-bottom:12px!important}
+#swiperLayoutPresetPopup h3{margin:0!important;color:#f4f7ff!important;font:700 19px Fredoka,sans-serif!important}
+#swiperLayoutPresetPopup .sle-preset-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+#swiperLayoutPresetPopup .sle-preset-card{display:flex!important;flex-direction:column!important;gap:7px!important;min-width:0!important;padding:9px!important;text-align:left!important;border:1px solid #30415a!important;border-radius:13px!important;background:#151f2e!important;color:#f4f7ff!important}
+#swiperLayoutPresetPopup .sle-preset-card:active{transform:scale(.985)!important}
+#swiperLayoutPresetPopup .sle-preset-card img{display:block!important;width:100%!important;aspect-ratio:16/9!important;object-fit:cover!important;border:1px solid #40536e!important;border-radius:8px!important;background:#07131c!important}
+#swiperLayoutPresetPopup .sle-preset-card strong{font:700 13px Fredoka,sans-serif!important}
+#swiperLayoutPresetPopup .sle-preset-card small{font:11px/1.35 Fredoka,sans-serif!important;color:#9aa8bd!important}
+@media(max-width:620px){
+ #swiperLayoutEditor .sle-top{align-items:flex-start!important}
+ #swiperLayoutEditor h2{font-size:19px!important}
+ #swiperLayoutEditor .sle-stage{height:55dvh!important;min-height:250px!important}
+ #swiperLayoutEditor .sle-toolbar{align-items:stretch!important}
+ #swiperLayoutEditor .sle-toolbar-group{width:100%!important}
+ #swiperLayoutEditor .sle-toolbar-group button{flex:1!important}
+ #swiperLayoutEditor .sle-bottom{align-items:stretch!important}
+ #swiperLayoutEditor .sle-bottom-actions{width:100%!important}
+ #swiperLayoutEditor .sle-bottom-actions button{flex:1!important;min-width:0!important;padding-inline:8px!important}
+ #swiperLayoutPresetPopup .sle-preset-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(prefers-reduced-motion:reduce){#swiperLayoutPresetPopup *,#swiperLayoutEditor *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+/* The saved positions are applied to the real live HUD elements, not editor-only mock buttons. */
+.layout.view-game .swiper-layout-customized{
+ position:fixed!important;left:var(--swiper-layout-x)!important;top:var(--swiper-layout-y)!important;
+ right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;
+ margin:0!important;z-index:1105!important;max-width:92vw!important;
+ width:var(--swiper-layout-width,auto)!important;height:var(--swiper-layout-height,auto)!important;
+}
 </style>
 <div id="swiperLayoutEditor" hidden role="dialog" aria-modal="true" aria-labelledby="swiperLayoutEditorTitle">
-  <div class="sle-top">
-    <div><h2 id="swiperLayoutEditorTitle">Gameplay layout editor</h2><p class="sle-sub">Practice area preview. Drag each item to position it.</p></div>
-    <button class="secondary" id="swiperLayoutEditorClose" type="button">Close</button>
+ <div class="sle-top">
+  <div><h2 id="swiperLayoutEditorTitle">Practice layout studio</h2><p class="sle-sub">Move the real gameplay HUD in a live-size practice preview. Drag an item; pull its gold corner to resize.</p></div>
+  <button class="secondary" id="swiperLayoutEditorClose" type="button">Close</button>
+ </div>
+ <div class="sle-toolbar">
+  <div class="sle-toolbar-group"><button class="secondary" id="swiperLayoutPresetsOpen" type="button">Preset layouts</button><button class="secondary sle-quick" id="swiperLayoutQuickPlace" type="button" aria-pressed="false">QuickPlace: Off</button></div>
+  <p class="sle-tip" id="swiperLayoutQuickHint">Free placement · QuickPlace snaps to a 5% grid</p>
+ </div>
+ <div class="sle-stage" id="swiperLayoutEditorStage" aria-label="Practice gameplay preview">
+  <div class="sle-screen-shell" id="swiperLayoutScreenShell"></div>
+ </div>
+ <div class="sle-bottom">
+  <p class="sle-tip" id="swiperLayoutEditorStatus" aria-live="polite">Select and move any visible HUD element. The gold corner resizes it.</p>
+  <div class="sle-bottom-actions"><button class="secondary" id="swiperLayoutReset" type="button">Reset to normal</button><button class="secondary" id="swiperLayoutCancel" type="button">Cancel</button><button class="primary" id="swiperLayoutSave" type="button">Save layout</button></div>
+ </div>
+ <div id="swiperLayoutPresetPopup" hidden role="dialog" aria-modal="true" aria-labelledby="swiperLayoutPresetTitle">
+  <div class="sle-preset-window">
+   <div class="sle-preset-head"><div><h3 id="swiperLayoutPresetTitle">Choose a layout</h3><p class="sle-sub">Each preview shows where your actual HUD elements will sit.</p></div><button class="secondary" id="swiperLayoutPresetsClose" type="button">Close</button></div>
+   <div class="sle-preset-grid" id="swiperLayoutPresetGrid"></div>
   </div>
-  <div class="sle-stage" id="swiperLayoutEditorStage" aria-label="Gameplay layout preview">
-    <span class="sle-label">PRACTICE PREVIEW</span>
-    <div class="sle-player" aria-hidden="true"></div><div class="sle-spike" aria-hidden="true"></div>
-    <button class="sle-item" data-item="title" type="button">SWIPER</button>
-    <div class="sle-item" data-item="score" role="button" tabindex="0">SCORE<br><b>120</b></div>
-    <div class="sle-item" data-item="best" role="button" tabindex="0">BEST<br><b>240</b></div>
-    <button class="sle-item" data-item="options" type="button">OPTIONS</button>
-    <div class="sle-item" data-item="menu" role="button" tabindex="0">MENU</div>
-    <div class="sle-item" data-item="fps" role="button" tabindex="0">FPS 60</div>
-    <div class="sle-item" data-item="swipe" role="button" tabindex="0">SWIPE</div>
-    <div class="sle-item" data-item="controls" role="button" tabindex="0">↑　↓</div>
-    <div class="sle-item" data-item="team" role="button" tabindex="0">TEAM</div>
-  </div>
-  <div class="sle-top">
-    <p class="sle-sub">Changes apply to your gameplay HUD and are saved on this device.</p>
-    <div><button class="secondary" id="swiperLayoutReset" type="button">Reset</button> <button class="secondary" id="swiperLayoutCancel" type="button">Cancel</button> <button class="primary" id="swiperLayoutSave" type="button">Save layout</button></div>
-  </div>
+ </div>
 </div>
 <script id="swiper-gameplay-layout-editor">
-
 (()=>{
  const init=()=>{
   const $=id=>document.getElementById(id);
-  const KEY="swiper-gameplay-layout-v1";
-  const modal=$("swiperLayoutEditor"),stage=$("swiperLayoutEditorStage");
-  if(!modal||!stage){console.error("Swiper layout editor: preview markup missing");return}
-  const defaults={title:[18,10],score:[72,10],best:[88,10],options:[94,22],menu:[84,35],fps:[88,88],swipe:[50,50],controls:[90,68],team:[50,91]};
-  let draft={},drag=null;
-  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
-  const read=()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||"{}");return v&&typeof v==="object"?v:{}}catch{return {}}};
-  function placePreview(){
-   const rect=stage.getBoundingClientRect();
-   if(!rect.width||!rect.height)return;
-   stage.querySelectorAll(".sle-item").forEach(el=>{
-    const point=draft[el.dataset.item]||defaults[el.dataset.item];if(!point)return;
-    el.style.setProperty("left",(clamp(Number(point[0])||50,3,97)/100*rect.width)+"px","important");
-    el.style.setProperty("top",(clamp(Number(point[1])||50,5,95)/100*rect.height)+"px","important");
-    el.style.setProperty("transform","translate(-50%,-50%)","important");
-   });
+  const KEY="swiper-gameplay-layout-v2";
+  const QUICK_KEY="swiper-gameplay-quickplace-v1";
+  const modal=$("swiperLayoutEditor"),stage=$("swiperLayoutEditorStage"),shell=$("swiperLayoutScreenShell");
+  const presetPopup=$("swiperLayoutPresetPopup"),presetGrid=$("swiperLayoutPresetGrid");
+  if(!modal||!stage||!shell||!presetPopup||!presetGrid){console.error("Swiper layout editor: required studio elements missing");return}
+  const itemSelectors={
+   title:".game-title",score:".scores .scorebox:nth-child(1)",best:".scores .scorebox:nth-child(2)",
+   options:".options-trigger",menu:".options-menu",fps:".beta-gameplay-hud",
+   swipe:".beta-swipe-effect",controls:".lane-control-buttons",team:".team-hud"
+  };
+  const presets=[
+   {id:"classic",name:"Classic",desc:"Title and scores across the top; controls on the right.",p:{title:[17,8],score:[73,8],best:[87,8],options:[95,19],menu:[85,34],fps:[9,18],swipe:[50,50],controls:[94,72],team:[50,93]}},
+   {id:"minimal",name:"Minimal",desc:"Compact top score strip with open arena space.",p:{title:[50,6],score:[42,13],best:[58,13],options:[94,7],menu:[90,20],fps:[10,17],swipe:[50,50],controls:[92,80],team:[50,94]}},
+   {id:"topbar",name:"Top bar",desc:"Keep the main HUD grouped at the top edge.",p:{title:[20,7],score:[66,7],best:[82,7],options:[95,7],menu:[90,20],fps:[12,19],swipe:[50,50],controls:[94,75],team:[50,93]}},
+   {id:"bottombar",name:"Bottom bar",desc:"Move score and actions below the arena.",p:{title:[50,8],score:[34,91],best:[49,91],options:[91,91],menu:[83,77],fps:[10,82],swipe:[50,48],controls:[94,58],team:[50,98]}},
+   {id:"leftstack",name:"Left stack",desc:"Put the HUD in a tidy column along the left.",p:{title:[13,9],score:[13,22],best:[13,32],options:[13,43],menu:[13,57],fps:[13,69],swipe:[51,50],controls:[91,80],team:[50,94]}},
+   {id:"rightstack",name:"Right stack",desc:"Move the HUD to the right and keep the center clear.",p:{title:[87,9],score:[87,22],best:[87,32],options:[87,43],menu:[87,57],fps:[87,69],swipe:[49,50],controls:[13,80],team:[50,94]}},
+   {id:"corners",name:"Corner setup",desc:"Separate score, options, and movement controls.",p:{title:[15,8],score:[79,8],best:[93,8],options:[94,24],menu:[80,24],fps:[10,87],swipe:[50,50],controls:[94,86],team:[50,96]}},
+   {id:"centered",name:"Centered",desc:"Centered title and score with balanced side controls.",p:{title:[50,7],score:[44,16],best:[56,16],options:[91,7],menu:[91,22],fps:[12,17],swipe:[50,52],controls:[88,80],team:[50,94]}},
+   {id:"streamer",name:"Streamer",desc:"Keep labels to the left and controls away from the middle.",p:{title:[14,7],score:[14,20],best:[14,30],options:[94,8],menu:[94,23],fps:[14,43],swipe:[50,50],controls:[94,78],team:[50,94]}},
+   {id:"arenaedge",name:"Arena edge",desc:"Tuck controls and information against the outer edges.",p:{title:[50,6],score:[8,17],best:[8,28],options:[92,6],menu:[92,20],fps:[8,41],swipe:[50,50],controls:[92,87],team:[50,96]}}
+  ];
+  const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
+  const safeRead=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key)||"null")||fallback}catch(e){return fallback}};
+  const readSaved=()=>{
+   const value=safeRead(KEY,{});
+   if(!value||typeof value!=="object"||Array.isArray(value))return {};
+   const clean={};
+   for(const [key,p] of Object.entries(value)){
+    if(!itemSelectors[key]||!p||typeof p!=="object")continue;
+    const x=Number(p.x),y=Number(p.y);
+    if(!Number.isFinite(x)||!Number.isFinite(y))continue;
+    const next={x:clamp(x,0,100),y:clamp(y,0,100)};
+    if(Number.isFinite(Number(p.w))&&Number(p.w)>0)next.w=clamp(Number(p.w),2,95);
+    if(Number.isFinite(Number(p.h))&&Number(p.h)>0)next.h=clamp(Number(p.h),2,95);
+    clean[key]=next;
+   }
+   return clean;
+  };
+  let draft={},drag=null,selected=null,quickPlace=false,previewLayout=null,previewMain=null,previewItems={};
+  let previousBodyOverflow="";
+  function getViewport(){return {w:Math.max(320,window.innerWidth||320),h:Math.max(320,window.innerHeight||320)}}
+  function toPosition(point){
+   return {x:clamp(Number(point.x),0,100),y:clamp(Number(point.y),0,100),w:Number.isFinite(Number(point.w))?Number(point.w):null,h:Number.isFinite(Number(point.h))?Number(point.h):null};
   }
-  function apply(){
-   const positions=read();
+  function applyPoint(element,key,point){
+   if(!element)return;
+   element.classList.remove("sle-preview-item");
+   element.classList.remove("sle-selected");
+   const handle=element.querySelector(":scope > .sle-resize-handle");
+   if(handle)handle.remove();
+   element.classList.remove("swiper-layout-customized");
+   ["--swiper-layout-x","--swiper-layout-y","--swiper-layout-width","--swiper-layout-height"].forEach(name=>element.style.removeProperty(name));
+   if(!point)return;
+   element.classList.add("swiper-layout-customized");
+   element.style.setProperty("--swiper-layout-x",clamp(point.x,0,100)+"%");
+   element.style.setProperty("--swiper-layout-y",clamp(point.y,0,100)+"%");
+   if(point.w)element.style.setProperty("--swiper-layout-width",clamp(point.w,2,95)+"vw");
+   if(point.h)element.style.setProperty("--swiper-layout-height",clamp(point.h,2,95)+"vh");
+  }
+  function liveTargets(){
+   const root=document.querySelector(".layout");
+   if(!root)return {};
    const targets={
-    title:()=>document.querySelector(".layout.view-game .game-title"),
-    score:()=>document.querySelector(".layout.view-game .scores .scorebox:nth-child(1)"),
-    best:()=>document.querySelector(".layout.view-game .scores .scorebox:nth-child(2)"),
-    options:()=>$("optionsButton"),menu:()=>$("optionsMenu"),fps:()=>$("betaGameplayHud"),
-    swipe:()=>$("betaSwipeEffect"),controls:()=>$("laneControlButtons"),team:()=>$("teamHud")
+    title:root.querySelector(".game-title"),score:root.querySelector(".scores .scorebox:nth-child(1)"),
+    best:root.querySelector(".scores .scorebox:nth-child(2)"),options:root.querySelector(".options-trigger"),
+    menu:root.querySelector(".options-menu"),fps:root.querySelector(".beta-gameplay-hud"),
+    swipe:root.querySelector(".beta-swipe-effect"),controls:root.querySelector(".lane-control-buttons"),
+    team:root.querySelector(".team-hud")
    };
-   for(const [key,get] of Object.entries(targets)){
-    const el=get(),point=positions[key]||defaults[key];if(!el||!point)continue;
-    el.style.setProperty("position","fixed","important");
-    el.style.setProperty("left",point[0]+"vw","important");
-    el.style.setProperty("top",point[1]+"vh","important");
-    el.style.setProperty("right","auto","important");el.style.setProperty("bottom","auto","important");
-    el.style.setProperty("margin","0","important");el.style.setProperty("transform","translate(-50%,-50%)","important");
-    el.style.setProperty("z-index","1105","important");el.style.setProperty("max-width","min(92vw,520px)","important");
+   return targets;
+  }
+  function applyStored(){
+   const saved=readSaved(),targets=liveTargets();
+   for(const key of Object.keys(itemSelectors))applyPoint(targets[key],key,saved[key]||null);
+  }
+  function makePreview(){
+   const source=document.querySelector(".layout > main");
+   if(!source){$("swiperLayoutEditorStatus").textContent="The practice arena is not available yet. Reload Swiper and reopen Customize gameplay layout.";return false}
+   shell.replaceChildren();
+   const size=getViewport();
+   previewLayout=document.createElement("div");
+   previewLayout.className="layout view-game sle-preview-layout";
+   previewLayout.style.setProperty("position","relative","important");
+   previewLayout.style.setProperty("inset","auto","important");
+   previewLayout.style.setProperty("width",size.w+"px","important");
+   previewLayout.style.setProperty("height",size.h+"px","important");
+   previewLayout.style.setProperty("min-height","0","important");
+   previewLayout.style.setProperty("overflow","hidden","important");
+   previewLayout.style.setProperty("margin","0","important");
+   const clone=source.cloneNode(true);
+   clone.classList.add("sle-main-preview");
+   clone.hidden=false;
+   clone.removeAttribute("aria-hidden");
+   clone.style.removeProperty("display");
+   clone.style.setProperty("display","flex","important");
+   clone.style.setProperty("width","100%","important");
+   clone.style.setProperty("height","100%","important");
+   clone.style.setProperty("min-height","0","important");
+   clone.style.setProperty("max-height","none","important");
+   const remove=clone.querySelectorAll(".overlay,.game-controls,.tournament-hud,.best-ghost");
+   remove.forEach(node=>node.remove());
+   const ghost=clone.querySelector(".ghost-runner");if(ghost)ghost.remove();
+   const player=clone.querySelector(".runner:not(.bot)");
+   if(player){player.classList.remove("hidden");player.classList.add("sle-preview-player");player.style.setProperty("display","block","important");player.style.setProperty("top","8%","important")}
+   const bot=clone.querySelector(".runner.bot");
+   if(bot){bot.classList.remove("hidden");bot.classList.add("sle-preview-bot");bot.style.setProperty("display","block","important")}
+   const controls=clone.querySelector(".lane-control-buttons");
+   if(controls){controls.classList.add("enabled","sle-preview-controls");controls.style.setProperty("display","flex","important")}
+   const fps=clone.querySelector(".beta-gameplay-hud");
+   if(fps){fps.classList.remove("hidden");fps.classList.add("sle-preview-visible");fps.style.setProperty("display","grid","important")}
+   const swipe=clone.querySelector(".beta-swipe-effect");
+   if(swipe){swipe.classList.remove("hidden");swipe.classList.add("sle-preview-visible");swipe.style.setProperty("display","flex","important");swipe.style.setProperty("animation","none","important")}
+   const team=clone.querySelector(".team-hud");
+   if(team){team.classList.remove("hidden");team.classList.add("sle-preview-visible");team.style.setProperty("display","flex","important");const board=team.querySelector(".team-board");if(board&&!board.children.length)board.textContent="TEAM 1     TEAM 2"}
+   const menu=clone.querySelector(".options-menu");
+   if(menu){menu.classList.remove("hidden");menu.hidden=false;menu.style.setProperty("display","grid","important")}
+   const gameArena=clone.querySelector(".arena");
+   if(gameArena){
+    const demoA=document.createElement("div");demoA.className="spike";demoA.style.left="72%";demoA.style.top="24%";
+    const demoB=document.createElement("div");demoB.className="spike";demoB.style.left="58%";demoB.style.top="76%";demoB.style.transform="rotate(180deg)";
+    gameArena.append(demoA,demoB);
+   }
+   previewLayout.appendChild(clone);
+   shell.appendChild(previewLayout);
+   previewMain=clone;
+   previewItems={};
+   for(const [key,selector] of Object.entries(itemSelectors)){
+    const item=clone.querySelector(selector);
+    if(!item)continue;
+    item.dataset.sleItem=key;
+    item.classList.add("sle-preview-item");
+    previewItems[key]=item;
+    item.addEventListener("pointerdown",onPointerDown);
+    item.addEventListener("click",e=>{e.preventDefault();e.stopPropagation()});
+   }
+   const grid=document.createElement("div");
+   grid.id="slePreviewGrid";
+   grid.className="sle-grid-overlay";
+   shell.appendChild(grid);
+   fitPreview();
+   renderDraft();
+   selectItem(selected&&previewItems[selected]?selected:null);
+   return true;
+  }
+  function fitPreview(){
+   if(!previewLayout||!previewMain)return;
+   const v=getViewport(),r=stage.getBoundingClientRect();
+   const maxW=Math.max(100,r.width-24),maxH=Math.max(100,r.height-24);
+   const scale=Math.min(maxW/v.w,maxH/v.h);
+   const w=v.w*scale,h=v.h*scale;
+   shell.style.width=v.w+"px";shell.style.height=v.h+"px";
+   shell.style.left=Math.round((r.width-w)/2)+"px";
+   shell.style.top=Math.round((r.height-h)/2)+"px";
+   shell.style.transform="scale("+scale+")";
+   previewLayout.style.width=v.w+"px";previewLayout.style.height=v.h+"px";
+   previewMain.style.width=v.w+"px";previewMain.style.height=v.h+"px";
+   shell.dataset.scale=String(scale);
+   const grid=shell.querySelector(".sle-grid-overlay");
+   if(grid){grid.style.width=v.w+"px";grid.style.height=v.h+"px"}
+  }
+  function snap(value){return quickPlace?Math.round(value/5)*5:value}
+  function renderDraft(){
+   if(!previewMain)return;
+   for(const [key,element] of Object.entries(previewItems)){
+    applyPoint(element,key,draft[key]||null);
+    const p=draft[key];
+    if(!p)continue;
+    element.classList.add("sle-preview-item");
+    element.style.setProperty("position","fixed","important");
+    element.style.setProperty("left",p.x+"%","important");
+    element.style.setProperty("top",p.y+"%","important");
+    element.style.setProperty("right","auto","important");
+    element.style.setProperty("bottom","auto","important");
+    element.style.setProperty("transform","translate(-50%,-50%)","important");
+    element.style.setProperty("z-index","1105","important");
+    if(p.w)element.style.setProperty("width",p.w+"vw","important");
+    if(p.h)element.style.setProperty("height",p.h+"vh","important");
+   }
+   updateGrid();
+  }
+  function selectItem(key){
+   selected=key;
+   for(const [name,element] of Object.entries(previewItems)){
+    element.classList.toggle("sle-selected",name===key);
+    const old=element.querySelector(":scope > .sle-resize-handle");if(old)old.remove();
+    if(name===key){
+     const handle=document.createElement("span");
+     handle.className="sle-resize-handle";handle.setAttribute("aria-label","Resize "+name);
+     handle.addEventListener("pointerdown",e=>onPointerDown(e,name,"resize"));
+     element.appendChild(handle);
+    }
    }
   }
-  function open(){draft={...defaults,...read()};modal.hidden=false;document.body.style.overflow="hidden";requestAnimationFrame(()=>requestAnimationFrame(placePreview))}
-  function close(){modal.hidden=true;document.body.style.overflow="";drag=null}
+  function localPointer(e){
+   const r=shell.getBoundingClientRect(),scale=Number(shell.dataset.scale)||1;
+   return {x:(e.clientX-r.left)/scale,y:(e.clientY-r.top)/scale};
+  }
+  function onPointerDown(e,key,mode){
+   if(e.button!==undefined&&e.button!==0)return;
+   e.preventDefault();e.stopPropagation();
+   const element=previewItems[key];if(!element)return;
+   selectItem(key);
+   const p=localPointer(e),r=element.getBoundingClientRect(),scale=Number(shell.dataset.scale)||1;
+   const centerX=(r.left+r.width/2-shell.getBoundingClientRect().left)/scale;
+   const centerY=(r.top+r.height/2-shell.getBoundingClientRect().top)/scale;
+   const current=draft[key]||null;
+   if(!current){
+    const w=element.offsetWidth,h=element.offsetHeight;
+    draft[key]={x:clamp(centerX/getViewport().w*100,0,100),y:clamp(centerY/getViewport().h*100,0,100)};
+   }
+   drag={
+    key:key,mode:mode||"move",pointerId:e.pointerId,
+    dx:p.x-centerX,dy:p.y-centerY,
+    startX:p.x,startY:p.y,
+    startW:element.offsetWidth,startH:element.offsetHeight,
+    startWPct:draft[key].w||null,startHPct:draft[key].h||null
+   };
+   try{element.setPointerCapture(e.pointerId)}catch(error){}
+  }
+  function onPointerMove(e){
+   if(!drag||drag.pointerId!==e.pointerId)return;
+   e.preventDefault();
+   const p=localPointer(e),v=getViewport(),item=previewItems[drag.key];
+   if(drag.mode==="resize"){
+    const width=clamp(drag.startW+(p.x-drag.startX),36,v.w*.72);
+    const height=clamp(drag.startH+(p.y-drag.startY),28,v.h*.6);
+    draft[drag.key].w=width/v.w*100;
+    draft[drag.key].h=height/v.h*100;
+   }else{
+    draft[drag.key].x=clamp(snap((p.x-drag.dx)/v.w*100),0,100);
+    draft[drag.key].y=clamp(snap((p.y-drag.dy)/v.h*100),0,100);
+   }
+   renderDraft();
+   if(item){item.classList.add("sle-selected")}
+  }
+  function onPointerUp(e){if(drag&&drag.pointerId===e.pointerId)drag=null}
+  stage.addEventListener("pointermove",onPointerMove);
+  stage.addEventListener("pointerup",onPointerUp);
+  stage.addEventListener("pointercancel",onPointerUp);
+  function updateGrid(){
+   const grid=shell.querySelector(".sle-grid-overlay");
+   if(grid)grid.classList.toggle("is-visible",quickPlace);
+   const button=$("swiperLayoutQuickPlace");
+   if(button){button.textContent="QuickPlace: "+(quickPlace?"On":"Off");button.classList.toggle("is-on",quickPlace);button.setAttribute("aria-pressed",String(quickPlace))}
+   const hint=$("swiperLayoutQuickHint");
+   if(hint)hint.textContent=quickPlace?"Grid snapping ON · 5% steps":"Free placement · QuickPlace snaps to a 5% grid";
+  }
+  function open(){
+   draft=readSaved();selected=null;quickPlace=safeRead(QUICK_KEY,false)===true;
+   if(!makePreview())return;
+   previousBodyOverflow=document.body.style.overflow;
+   document.body.style.overflow="hidden";
+   modal.hidden=false;
+   requestAnimationFrame(()=>{fitPreview();renderDraft()});
+  }
+  function close(){
+   presetPopup.hidden=true;modal.hidden=true;drag=null;selected=null;
+   document.body.style.overflow=previousBodyOverflow;
+  }
   $("swiperLayoutEditorButton")?.addEventListener("click",open);
   $("swiperLayoutEditorClose")?.addEventListener("click",close);
   $("swiperLayoutCancel")?.addEventListener("click",close);
   modal.addEventListener("click",e=>{if(e.target===modal)close()});
-  $("swiperLayoutReset")?.addEventListener("click",()=>{draft={...defaults};placePreview()});
+  $("swiperLayoutReset")?.addEventListener("click",()=>{
+   draft={};selected=null;renderDraft();selectItem(null);
+   $("swiperLayoutEditorStatus").textContent="Preview reset to the normal Practice layout. Save to apply it.";
+  });
   $("swiperLayoutSave")?.addEventListener("click",()=>{
-   const clean={};for(const [k,v] of Object.entries(draft))clean[k]=[clamp(Number(v[0])||50,3,97),clamp(Number(v[1])||50,5,95)];
-   try{localStorage.setItem(KEY,JSON.stringify(clean));apply();close();const b=$("swiperLayoutEditorButton");if(b){b.textContent="Saved ✓";setTimeout(()=>b.textContent="Customize layout",1500)}}catch(e){alert("Could not save your layout on this device.")}
+   try{
+    const clean={};
+    for(const [key,p] of Object.entries(draft)){
+     if(!itemSelectors[key])continue;
+     clean[key]={x:clamp(Number(p.x),0,100),y:clamp(Number(p.y),0,100)};
+     if(p.w)clean[key].w=clamp(Number(p.w),2,95);
+     if(p.h)clean[key].h=clamp(Number(p.h),2,95);
+    }
+    if(Object.keys(clean).length)localStorage.setItem(KEY,JSON.stringify(clean));
+    else localStorage.removeItem(KEY);
+    applyStored();close();
+    const button=$("swiperLayoutEditorButton");
+    if(button){button.textContent="Saved ✓";setTimeout(()=>button.textContent="Customize layout",1400)}
+   }catch(error){alert("Could not save your gameplay layout on this device.")}
   });
-  stage.querySelectorAll(".sle-item").forEach(el=>{
-   el.addEventListener("pointerdown",e=>{
-    if(e.button!==undefined&&e.button!==0)return;
-    e.preventDefault();const r=stage.getBoundingClientRect(),item=el.dataset.item,p=draft[item]||defaults[item];
-    drag={item,pointerId:e.pointerId,dx:e.clientX-r.left-p[0]/100*r.width,dy:e.clientY-r.top-p[1]/100*r.height};
-    try{el.setPointerCapture(e.pointerId)}catch{}
-   });
-   el.addEventListener("pointermove",e=>{
-    if(!drag||drag.item!==el.dataset.item||drag.pointerId!==e.pointerId)return;
-    const r=stage.getBoundingClientRect();
-    draft[drag.item]=[clamp((e.clientX-r.left-drag.dx)/r.width*100,3,97),clamp((e.clientY-r.top-drag.dy)/r.height*100,5,95)];
-    placePreview();
-   });
-   const stop=e=>{if(drag&&drag.item===el.dataset.item&&drag.pointerId===e.pointerId)drag=null};
-   el.addEventListener("pointerup",stop);el.addEventListener("pointercancel",stop);
+  $("swiperLayoutQuickPlace")?.addEventListener("click",()=>{
+   quickPlace=!quickPlace;
+   try{localStorage.setItem(QUICK_KEY,JSON.stringify(quickPlace))}catch(error){}
+   updateGrid();
   });
-  window.addEventListener("resize",()=>{if(!modal.hidden)placePreview();apply()});
-  document.addEventListener("keydown",e=>{if(!modal.hidden&&e.key==="Escape")close()});
-  apply();
-  const observer=new MutationObserver(()=>{if(document.querySelector(".layout.view-game"))apply()});
-  observer.observe(document.body,{attributes:true,subtree:true,attributeFilter:["class"]});
+  function svgForPreset(preset){
+   const items=[
+    ["title",preset.p.title],["score",preset.p.score],["best",preset.p.best],
+    ["options",preset.p.options],["menu",preset.p.menu],["fps",preset.p.fps],
+    ["swipe",preset.p.swipe],["controls",preset.p.controls],["team",preset.p.team]
+   ];
+   const marks=items.map((item,index)=>{
+    const x=item[1][0],y=item[1][1];
+    const w=index===0?24:index===1||index===2?13:index===5?13:index===7?12:15;
+    const h=index===0?6:index===5?9:5;
+    const color=index===0?"#90b7ff":index===1||index===2?"#ffd078":index===7?"#5fb8ff":"#93a5bc";
+    return '<rect x="'+(x-w/2)+'" y="'+(y*.9-h/2)+'" width="'+w+'" height="'+h+'" rx="2.5" fill="'+color+'" opacity=".95"/>';
+   }).join("");
+   const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 90"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#162538"/><stop offset="1" stop-color="#07121d"/></linearGradient></defs><rect width="100" height="90" rx="7" fill="url(#g)"/><rect x="3" y="3" width="94" height="84" rx="5" fill="none" stroke="#49617f" stroke-width=".8"/><path d="M4 45H96" stroke="#8aa0bb" stroke-dasharray="2 2" opacity=".3"/><rect x="17" y="13" width="66" height="64" rx="3" fill="none" stroke="#6b829f" opacity=".28"/>'+marks+'<circle cx="28" cy="47" r="2.2" fill="#ff746c"/><path d="M72 33l3 6h-6z" fill="#ff7895"/><path d="M58 61l3 6h-6z" fill="#ff7895"/></svg>';
+   return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+  }
+  function buildPresetCards(){
+   presetGrid.replaceChildren();
+   for(const preset of presets){
+    const button=document.createElement("button");
+    button.type="button";button.className="sle-preset-card";
+    const image=document.createElement("img");image.alt=preset.name+" gameplay layout preview";image.src=svgForPreset(preset);
+    const title=document.createElement("strong");title.textContent=preset.name;
+    const desc=document.createElement("small");desc.textContent=preset.desc;
+    button.append(image,title,desc);
+    button.addEventListener("click",()=>{
+     draft={};
+     for(const [key,value] of Object.entries(preset.p))draft[key]={x:value[0],y:value[1]};
+     selected=null;renderDraft();selectItem(null);
+     presetPopup.hidden=true;
+     $("swiperLayoutEditorStatus").textContent=preset.name+" preset loaded. Drag anything or resize it before saving.";
+    });
+    presetGrid.append(button);
+   }
+  }
+  buildPresetCards();
+  $("swiperLayoutPresetsOpen")?.addEventListener("click",()=>{presetPopup.hidden=false});
+  $("swiperLayoutPresetsClose")?.addEventListener("click",()=>{presetPopup.hidden=true});
+  presetPopup.addEventListener("click",e=>{if(e.target===presetPopup)presetPopup.hidden=true});
+  window.addEventListener("resize",()=>{if(!modal.hidden){fitPreview();renderDraft()}});
+  document.addEventListener("keydown",e=>{
+   if(modal.hidden)return;
+   if(e.key==="Escape"){
+    if(!presetPopup.hidden)presetPopup.hidden=true;
+    else close();
+   }
+  });
+  applyStored();
+  const gameLayout=document.querySelector(".layout");
+  if(gameLayout){
+   const observer=new MutationObserver(()=>{if(gameLayout.classList.contains("view-game"))requestAnimationFrame(applyStored)});
+   observer.observe(gameLayout,{attributes:true,attributeFilter:["class"]});
+  }
  };
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
-
 </script>
+<style id="swiper-gameplay-motion-and-glow-fix">
+/* The game loop already eases lane movement. A second CSS top transition made the runner trail behind input. */
+.layout.view-game .runner,
+.layout.view-game #player,
+.layout.view-game #bot{
+ transition:none!important;
+ will-change:top!important;
+ backface-visibility:hidden!important;
+}
+/* Keep glow stable and cheap to paint while the character and spikes move. */
+.beta-glow-enabled #player{
+ animation:none!important;
+ filter:drop-shadow(0 0 7px rgba(80,220,255,.85)) drop-shadow(0 0 14px rgba(80,220,255,.48))!important;
+}
+.beta-glow-enabled .spike{
+ animation:none!important;
+ filter:drop-shadow(0 0 5px rgba(255,80,130,.78)) drop-shadow(0 0 11px rgba(255,80,130,.38))!important;
+}
+/* Give the score bars, movement buttons and live HUD panels a visible matching glow. */
+.beta-glow-enabled .layout.view-game .scorebox,
+.beta-glow-enabled .layout.view-game .team-board,
+.beta-glow-enabled .layout.view-game .lane-control,
+.beta-glow-enabled .layout.view-game .beta-gameplay-hud>div,
+.beta-glow-enabled .layout.view-game .beta-swipe-effect{
+ border-color:#648bc0!important;
+ box-shadow:0 0 0 1px #6da8ed25,0 0 14px #408cff3b,0 5px 20px #0008!important;
+}
+</style>
 <style id="swiper-settings-overlay-guard">
 /*
  * Settings is a local preferences page, not a modal. While it is active,
