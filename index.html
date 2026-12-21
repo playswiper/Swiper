@@ -6742,19 +6742,19 @@ const overlay=$("overlay"),inner=overlay?.querySelector(".overlay-inner");if(ove
   function renderDraft(){
    if(!previewMain)return;
    for(const [key,element] of Object.entries(previewItems)){
-    applyPoint(element,key,draft[key]||null);
     const p=draft[key];
-    if(!p)continue;
-    element.classList.add("sle-preview-item");
-    element.style.setProperty("position","fixed","important");
-    element.style.setProperty("left",p.x+"%","important");
-    element.style.setProperty("top",p.y+"%","important");
-    element.style.setProperty("right","auto","important");
-    element.style.setProperty("bottom","auto","important");
-    element.style.setProperty("transform","translate(-50%,-50%)","important");
-    element.style.setProperty("z-index","1105","important");
-    if(p.w)element.style.setProperty("width",p.w+"vw","important");
-    if(p.h)element.style.setProperty("height",p.h+"vh","important");
+    if(!p){
+     element.classList.remove("swiper-layout-customized");
+     ["--swiper-layout-x","--swiper-layout-y","--swiper-layout-width","--swiper-layout-height"].forEach(name=>element.style.removeProperty(name));
+     continue;
+    }
+    element.classList.add("sle-preview-item","swiper-layout-customized");
+    element.style.setProperty("--swiper-layout-x",clamp(p.x,0,100)+"%");
+    element.style.setProperty("--swiper-layout-y",clamp(p.y,0,100)+"%");
+    if(p.w)element.style.setProperty("--swiper-layout-width",clamp(p.w,2,95)+"vw");
+    else element.style.removeProperty("--swiper-layout-width");
+    if(p.h)element.style.setProperty("--swiper-layout-height",clamp(p.h,2,95)+"vh");
+    else element.style.removeProperty("--swiper-layout-height");
    }
    updateGrid();
   }
