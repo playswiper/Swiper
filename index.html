@@ -1574,6 +1574,7 @@ document.addEventListener("click",function swiperSettingsNavigation(event){
   }
 
   const body=document.body;
+  body.classList.add("swiper-settings-open");
   const backgroundBlockers=["swiperLoading","swiperPracticeOnlyRecovery","swiperTransitionLoader","tutorialModal","swiperRadioRequestScreen"];
   for(const id of backgroundBlockers){
     const blocker=document.getElementById(id);
@@ -3881,6 +3882,9 @@ document.addEventListener("visibilitychange",()=>{const v=$("arenaVideo");if(doc
   }
   const originalShowScreen=showScreen;
   showScreen=function(name){
+    // Keep transient app-wide backdrops from covering the Settings page.
+    // The class is removed automatically for every other screen.
+    document.body.classList.toggle("swiper-settings-open",name==="settings");
     // Settings is a simple local panel. Open it immediately so a stale cosmetic
     // transition can never cover the controls or leave the screen in a loading state.
     if(name==="settings"){
@@ -6564,3 +6568,25 @@ const overlay=$("overlay"),inner=overlay?.querySelector(".overlay-inner");if(ove
 })();
 
 </script>
+<style id="swiper-settings-overlay-guard">
+/*
+ * Settings is a local preferences page, not a modal. While it is active,
+ * full-screen app dialogs and startup/transition backdrops must not intercept
+ * its controls. The page's own layout editor is deliberately excluded.
+ */
+body.swiper-settings-open #swiperLoading,
+body.swiper-settings-open #swiperTransitionLoader,
+body.swiper-settings-open #swiperPracticeOnlyRecovery,
+body.swiper-settings-open #swiperRadioRequestScreen,
+body.swiper-settings-open .duel-request-overlay,
+body.swiper-settings-open .swiper-confirm-modal,
+body.swiper-settings-open .swiper-replay-backdrop,
+body.swiper-settings-open .orb-reveal-overlay,
+body.swiper-settings-open #shopRevealOverlay,
+body.swiper-settings-open [role="dialog"][aria-modal="true"]:not(#swiperLayoutEditor) {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+</style>
