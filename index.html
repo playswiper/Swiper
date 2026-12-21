@@ -1565,7 +1565,6 @@ document.addEventListener("click",function swiperSettingsNavigation(event){
   const trigger=event.target instanceof Element?event.target.closest("#menuSettings"):null;
   if(!trigger)return;
   const settingsLayout=document.querySelector(".layout");
-  if(settingsLayout)settingsLayout.classList.add("swiper-settings-foreground");
   event.preventDefault();
   event.stopPropagation();
   event.stopImmediatePropagation();
@@ -3882,8 +3881,6 @@ document.addEventListener("visibilitychange",()=>{const v=$("arenaVideo");if(doc
   }
   const originalShowScreen=showScreen;
   showScreen=function(name){
-    const currentLayout=document.querySelector(".layout");
-    if(currentLayout)currentLayout.classList.toggle("swiper-settings-foreground",name==="settings");
     // Settings is a simple local panel. Open it immediately so a stale cosmetic
     // transition can never cover the controls or leave the screen in a loading state.
     if(name==="settings"){
@@ -4036,21 +4033,11 @@ showScreen("menu");
 };
 </script>
 <style id="swiper-settings-foreground-style">
-/* Settings is a foreground screen; stale page/loading backdrops must not cover it. */
-.layout.swiper-settings-foreground{
-  position:fixed!important;inset:0!important;
-  width:100vw!important;height:100dvh!important;max-height:100dvh!important;
-  overflow:auto!important;z-index:2147483646!important;
-  isolation:isolate!important;pointer-events:auto!important;
-}
+/* Settings remains in the normal app layer; don't put the whole layout
+   above true modal/backdrop layers or create a new stacking context. */
+.layout.swiper-settings-foreground{isolation:auto!important;z-index:auto!important}
 .layout.swiper-settings-foreground>aside,
-.layout.swiper-settings-foreground #settingsPanel{
-  position:relative!important;z-index:1!important;
-  visibility:visible!important;pointer-events:auto!important;
-}
-.layout.swiper-settings-foreground #settingsPanel .settings-row{
-  pointer-events:auto!important;
-}
+.layout.swiper-settings-foreground #settingsPanel{pointer-events:auto!important}
 </style>
 <style id="swiper-transition-loader-style">
 #swiperTransitionLoader{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(135deg,#3f434a 0%,#777d86 48%,#343941 100%);opacity:0;visibility:hidden;pointer-events:none;transform:translate3d(0,100%,0);transition:transform .38s cubic-bezier(.22,.75,.18,1),opacity .34s ease,visibility .38s ease}
