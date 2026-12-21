@@ -3880,11 +3880,49 @@ document.addEventListener("visibilitychange",()=>{const v=$("arenaVideo");if(doc
       },430);
     },1250);
   }
+  // Move Settings out of the game layout so hidden ancestor styles cannot suppress it.
+  let swiperSettingsPortal=null;
+  let swiperSettingsPlaceholder=null;
+  function mountSwiperSettingsPortal(){
+    const panel=document.getElementById("settingsPanel");
+    if(!panel)return null;
+    if(!swiperSettingsPlaceholder&&panel.parentNode){
+      swiperSettingsPlaceholder=document.createComment("swiper-settings-panel-home");
+      panel.parentNode.insertBefore(swiperSettingsPlaceholder,panel);
+    }
+    if(!swiperSettingsPortal){
+      swiperSettingsPortal=document.createElement("div");
+      swiperSettingsPortal.id="swiperSettingsPortal";
+      swiperSettingsPortal.setAttribute("role","region");
+      swiperSettingsPortal.setAttribute("aria-label","Swiper settings");
+      document.body.appendChild(swiperSettingsPortal);
+    }
+    if(panel.parentNode!==swiperSettingsPortal)swiperSettingsPortal.appendChild(panel);
+    panel.hidden=false;
+    panel.setAttribute("aria-hidden","false");
+    panel.style.setProperty("display","block","important");
+    panel.style.setProperty("visibility","visible","important");
+    panel.style.setProperty("opacity","1","important");
+    return panel;
+  }
+  function restoreSwiperSettingsPanel(){
+    if(!swiperSettingsPortal)return;
+    const panel=document.getElementById("settingsPanel");
+    if(panel&&swiperSettingsPlaceholder&&swiperSettingsPlaceholder.parentNode){
+      swiperSettingsPlaceholder.parentNode.insertBefore(panel,swiperSettingsPlaceholder);
+    }
+    if(swiperSettingsPlaceholder)swiperSettingsPlaceholder.remove();
+    swiperSettingsPlaceholder=null;
+    swiperSettingsPortal.remove();
+    swiperSettingsPortal=null;
+  }
   const originalShowScreen=showScreen;
   showScreen=function(name){
     // Keep transient app-wide backdrops from covering the Settings page.
     // The class is removed automatically for every other screen.
     document.body.classList.toggle("swiper-settings-open",name==="settings");
+    if(name==="settings")mountSwiperSettingsPortal();
+    else restoreSwiperSettingsPanel();
     // Settings is a simple local panel. Open it immediately so a stale cosmetic
     // transition can never cover the controls or leave the screen in a loading state.
     if(name==="settings"){
@@ -6596,5 +6634,28 @@ body.swiper-settings-open [role="dialog"][aria-modal="true"]:not(#swiperLayoutEd
   visibility: hidden !important;
   opacity: 0 !important;
   pointer-events: none !important;
+}
+</style>
+
+<style id="swiper-settings-portal-fix">
+/* Settings is rendered at document level, outside the game layout and its stacking contexts. */
+#swiperSettingsPortal{
+ position:fixed!important;inset:0!important;z-index:2147483646!important;
+ display:block!important;visibility:visible!important;opacity:1!important;
+ width:100vw!important;height:100dvh!important;min-height:100vh!important;
+ box-sizing:border-box!important;overflow-x:hidden!important;overflow-y:auto!important;
+ overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;
+ padding:max(12px,env(safe-area-inset-top)) 12px max(20px,env(safe-area-inset-bottom))!important;
+ background:#06171d!important;
+}
+#swiperSettingsPortal #settingsPanel{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ position:relative!important;width:min(760px,100%)!important;max-width:760px!important;
+ min-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;
+ margin:0 auto!important;padding:clamp(14px,3vw,28px)!important;
+ box-sizing:border-box!important;z-index:auto!important;
+}
+#swiperSettingsPortal #settingsPanel .settings-row{
+ display:flex!important;visibility:visible!important;opacity:1!important;
 }
 </style>
