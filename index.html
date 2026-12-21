@@ -6750,6 +6750,7 @@ const overlay=$("overlay"),inner=overlay?.querySelector(".overlay-inner");if(ove
      continue;
     }
     element.classList.add("sle-preview-item","swiper-layout-customized");
+    element.classList.remove("sle-anchor");
     element.style.setProperty("--swiper-layout-x",clamp(p.x,0,100)+"%");
     element.style.setProperty("--swiper-layout-y",clamp(p.y,0,100)+"%");
     if(p.w)element.style.setProperty("--swiper-layout-width",clamp(p.w,2,95)+"vw");
