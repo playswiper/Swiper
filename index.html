@@ -3384,6 +3384,20 @@ async function retryPendingDiscordNotifications(){
   catch(error){console.warn("Pending Discord notifications could not be retried:",error?.message||error)}
   finally{pendingDiscordRetryPromise=null}
 }
+// Keep retrying durable failed notifications while the signed-in game is open.
+// This also picks up repaired/backfilled scores without requiring another game.
+let discordRetryIntervalStarted=false;
+function startDiscordNotificationRetryLoop(){
+  if(discordRetryIntervalStarted)return;
+  discordRetryIntervalStarted=true;
+  setInterval(()=>{
+    if(document.visibilityState==="visible"&&navigator.onLine&&user&&!isSwiperGuestSession()){
+      void retryPendingDiscordNotifications();
+    }
+  },60000);
+}
+startDiscordNotificationRetryLoop();
+window.addEventListener("online",()=>void retryPendingDiscordNotifications());
 const BOARD_MODES=Object.freeze(["all","practice","bot","quick"]);
 const BOARD_MODE_LABELS=Object.freeze({all:"All scores",practice:"Practice leaderboard",bot:"Bot Play leaderboard",quick:"Online leaderboard"});
 let activeBoardMode="all";
