@@ -4914,12 +4914,14 @@ button,input,select,textarea,summary{font-family:"Fredoka",sans-serif!important}
   const popup=$("swiperUpdatesPopup"),content=$("swiperUpdatesContent"),menu=$("menuUpdates");
   if(!popup||!content||!menu)return;
   let rows=null,loading=null;
+  const getUpdatesClient=()=>window.__swiperSupabaseClient||(window.supabase?.createClient?window.supabase.createClient("https://upghyzhawctughyojwpo.supabase.co","sb_publishable_z70GOIzu3F_xdxdJiVa48A_SqvrA6-b"):null);
   const waitForSupabase=()=>new Promise((resolve,reject)=>{
-    if(window.supabase?.createClient&&window.__swiperBooted){resolve();return}
+    const ready=getUpdatesClient();if(ready){resolve(ready);return}
     const started=Date.now(),timer=setInterval(()=>{
-      if(window.supabase?.createClient&&window.__swiperBooted){clearInterval(timer);resolve();return}
-      if(Date.now()-started>30000){clearInterval(timer);reject(new Error("Swiper's online services did not finish starting. Reload the page and try again."))}
-    },100);
+      const client=getUpdatesClient();
+      if(client){clearInterval(timer);resolve(client);return}
+      if(Date.now()-started>30000){clearInterval(timer);reject(new Error("Swiper's update service could not connect. Check your connection and try again."))}
+    },150);
   });
   const dateLabel=value=>{
     const date=new Date(value);
@@ -4955,8 +4957,7 @@ button,input,select,textarea,summary{font-family:"Fredoka",sans-serif!important}
     if(rows)return rows;
     if(loading)return loading;
     loading=(async()=>{
-      await waitForSupabase();
-      const client=window.__swiperSupabaseClient||window.supabase.createClient("https://upghyzhawctughyojwpo.supabase.co","sb_publishable_z70GOIzu3F_xdxdJiVa48A_SqvrA6-b");
+      const client=await waitForSupabase();
       let timeout;
       try{
         const request=client.from("swiper_update_logs").select("id,version,published_at,created_at,image_url,title,description,github_commit").order("published_at",{ascending:false}).limit(100);
@@ -4994,6 +4995,14 @@ button,input,select,textarea,summary{font-family:"Fredoka",sans-serif!important}
     finally{loginCheckInFlight=false}
   };
   window.swiperCheckNewUpdateOnLogin=checkForNewUpdateOnLogin;
+  // Account sync can finish before this late-loaded UI script is registered.
+  // Recheck briefly after startup so first-login update notices are not missed.
+  let loginNoticePolls=0;
+  const loginNoticePoll=setInterval(()=>{
+    loginNoticePolls++;
+    if(window.__swiperActiveUserId){clearInterval(loginNoticePoll);void checkForNewUpdateOnLogin()}
+    else if(loginNoticePolls>=120)clearInterval(loginNoticePoll);
+  },500);
   menu.addEventListener("click",open);
   $("swiperUpdatesClose")?.addEventListener("click",close);
   popup.addEventListener("click",event=>{if(event.target===popup)close()});
