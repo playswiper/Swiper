@@ -127,6 +127,8 @@ AS $function$
 DECLARE
   v_uid uuid := auth.uid();
   v_conversation_id uuid;
+  v_new jsonb := to_jsonb(NEW);
+  v_old jsonb := to_jsonb(OLD);
 BEGIN
   IF v_uid IS NULL THEN
     IF TG_OP = 'DELETE' THEN RETURN OLD; END IF;
@@ -140,31 +142,34 @@ BEGIN
     RETURN NEW;
   END IF;
 
-  -- Let a caller leave/end a call even if their account has since been restricted.
+  -- JSON access is safe across all guarded tables, including those without status.
   IF TG_TABLE_NAME = 'swipe_group_call_members'
      AND TG_OP = 'UPDATE'
-     AND NEW.user_id = v_uid
-     AND NEW.status = 'left'
-     AND (to_jsonb(NEW) - ARRAY['status','updated_at'])
-         = (to_jsonb(OLD) - ARRAY['status','updated_at']) THEN
+     AND v_new->>'user_id' = v_uid::text
+     AND v_new->>'status' = 'left'
+     AND (v_new - ARRAY['status','updated_at'])
+         = (v_old - ARRAY['status','updated_at']) THEN
     RETURN NEW;
   END IF;
 
   IF TG_TABLE_NAME = 'swipe_group_calls'
      AND TG_OP = 'UPDATE'
-     AND NEW.created_by = v_uid
-     AND NEW.status = 'ended'
-     AND (to_jsonb(NEW) - ARRAY['status','ended_at'])
-         = (to_jsonb(OLD) - ARRAY['status','ended_at']) THEN
+     AND v_new->>'created_by' = v_uid::text
+     AND v_new->>'status' = 'ended'
+     AND (v_new - ARRAY['status','ended_at'])
+         = (v_old - ARRAY['status','ended_at']) THEN
     RETURN NEW;
   END IF;
 
   IF TG_TABLE_NAME = 'swipe_call_sessions'
      AND TG_OP = 'UPDATE'
-     AND NEW.status = 'ended'
-     AND (NEW.caller_id = v_uid OR NEW.recipient_id = v_uid)
-     AND (to_jsonb(NEW) - ARRAY['status','ended_at','updated_at'])
-         = (to_jsonb(OLD) - ARRAY['status','ended_at','updated_at']) THEN
+     AND v_new->>'status' = 'ended'
+     AND (
+       v_new->>'caller_id' = v_uid::text
+       OR v_new->>'recipient_id' = v_uid::text
+     )
+     AND (v_new - ARRAY['status','ended_at','updated_at'])
+         = (v_old - ARRAY['status','ended_at','updated_at']) THEN
     RETURN NEW;
   END IF;
 
@@ -174,14 +179,14 @@ BEGIN
   END IF;
 
   IF TG_TABLE_NAME = 'swipe_messages' THEN
-    v_conversation_id := NEW.conversation_id;
+    v_conversation_id := NULLIF(v_new->>'conversation_id','')::uuid;
   ELSIF TG_TABLE_NAME IN ('swipe_call_requests', 'swipe_call_sessions', 'swipe_group_calls') THEN
-    v_conversation_id := NEW.conversation_id;
+    v_conversation_id := NULLIF(v_new->>'conversation_id','')::uuid;
   ELSIF TG_TABLE_NAME = 'swipe_group_call_members' THEN
     SELECT c.conversation_id
       INTO v_conversation_id
     FROM public.swipe_group_calls AS c
-    WHERE c.id = NEW.call_id;
+    WHERE c.id = NULLIF(v_new->>'call_id','')::uuid;
   END IF;
 
   IF v_conversation_id IS NOT NULL
@@ -194,7 +199,6 @@ BEGIN
   RETURN NEW;
 END;
 $function$;
-
 REVOKE ALL ON FUNCTION private.swiper_guard_account_write() FROM PUBLIC, anon, authenticated;
 
 DO $migration$
